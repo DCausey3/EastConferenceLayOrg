@@ -1,5 +1,5 @@
 import { Heart, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
-import eclLogo from "figma:asset/6e93e96bcbb21569ce315b476c8ee9686593892a.png";
+import eclLogo from "../assets/ECLLogo.png";
 
 export function Footer() {
   return (
