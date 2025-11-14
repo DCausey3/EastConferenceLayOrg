@@ -6,6 +6,7 @@ import { Services } from "./components/Services";
 import { Events } from "./components/Events";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
+import {DocumentCenter} from "./components/ImportantDocs";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
         <Officers />
         <Services />
         <Events />
+          <DocumentCenter />
         <Contact />
       </main>
       <Footer />
