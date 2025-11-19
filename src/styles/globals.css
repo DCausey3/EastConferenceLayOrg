@@ -181,6 +181,17 @@
       font-weight: var(--font-weight-normal);
       line-height: 1.5;
     }
+
+      ol[type="A"] {
+          list-style-type: upper-alpha !important;
+          margin-left: 1.5rem; /* matches ml-6 */
+          padding-left: 0.5rem;
+      }
+
+      /* Optional: spacing between list items */
+      ol[type="A"] > li {
+          margin-bottom: 0.5rem;
+      }
   }
 }
 

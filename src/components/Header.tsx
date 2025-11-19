@@ -1,6 +1,8 @@
 import { Button } from "./ui/button";
 import { Menu } from "lucide-react";
 import eclLogo from "../assets/ECLLogo.png";
+import { Link } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
 
 export function Header() {
   return (
@@ -20,12 +22,13 @@ export function Header() {
           </div>
           
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#home" className="text-gray-700 hover:text-primary transition-colors">Home</a>
-            <a href="#about" className="text-gray-700 hover:text-primary transition-colors">About</a>
-            <a href="#officers" className="text-gray-700 hover:text-primary transition-colors">Officers</a>
-            <a href="#services" className="text-gray-700 hover:text-primary transition-colors">Services</a>
-            <a href="#events" className="text-gray-700 hover:text-primary transition-colors">Events</a>
-            <a href="#contact" className="text-gray-700 hover:text-primary transition-colors">Contact</a>
+            <Link to="/" className="text-gray-700 hover:text-primary transition-colors">Home</Link>
+            <Link to="/about" className="text-gray-700 hover:text-primary transition-colors">About</Link>
+              <HashLink smooth to="/#officers" className="text-gray-700 hover:text-primary transition-colors">Officers</HashLink>
+            <HashLink smooth to="/#services" className="text-gray-700 hover:text-primary transition-colors">Services</HashLink>
+            <HashLink smooth to="/#events" className="text-gray-700 hover:text-primary transition-colors">Events</HashLink>
+            <HashLink smooth to="/#contact" className="text-gray-700 hover:text-primary transition-colors">Contact</HashLink>
+              <Link to="/constitution" className="text-gray-700 hover:text-primary transition-colors">Constitution</Link>
           </nav>
           
           <div className="hidden md:flex items-center space-x-4">
