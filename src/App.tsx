@@ -10,6 +10,8 @@ import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { DocumentCenter } from "./components/ImportantDocs";
 import { Constitution } from "./pages/Constitution";
+import {ChurchMission} from "./pages/ChurchMission";
+import {EastConferenceChurchs} from "./pages/EastConferenceChurchs";
 
 export default function App() {
     return (
@@ -36,6 +38,8 @@ export default function App() {
                     {/* Separate Pages */}
                     <Route path="/constitution" element={<Constitution />} />
                     <Route path="/about" element={<About />} />
+                    <Route path="/Mission" element={<ChurchMission />} />
+                    <Route path="/ChurchNearYou" element={<EastConferenceChurchs />} />
                 </Routes>
             </main>
 

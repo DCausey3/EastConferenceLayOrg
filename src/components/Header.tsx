@@ -29,6 +29,8 @@ export function Header() {
             <HashLink smooth to="/#events" className="text-gray-700 hover:text-primary transition-colors">Events</HashLink>
             <HashLink smooth to="/#contact" className="text-gray-700 hover:text-primary transition-colors">Contact</HashLink>
               <Link to="/constitution" className="text-gray-700 hover:text-primary transition-colors">Constitution</Link>
+              <Link to="/Mission" className="text-gray-700 hover:text-primary transition-colors">Mission</Link>
+              <Link to= "/ChurchNearYou" className="text-gray-700 hover:text-primary transition-colors">Our Churches</Link>
           </nav>
           
           <div className="hidden md:flex items-center space-x-4">

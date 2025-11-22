@@ -14,7 +14,7 @@ export function DocumentCenter() {
           </p>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
           <Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">
             <CardContent className="space-y-4">
               <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">
@@ -39,17 +39,17 @@ export function DocumentCenter() {
             </CardContent>
           </Card>
           
-          <Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">
-            <CardContent className="space-y-4">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">
-                <HandHeart className="h-8 w-8 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold">Service</h3>
-              <p className="text-gray-600">
-                Serving others and making a positive impact in our local and global communities.
-              </p>
-            </CardContent>
-          </Card>
+          {/*<Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">*/}
+          {/*  <CardContent className="space-y-4">*/}
+          {/*    <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">*/}
+          {/*      <HandHeart className="h-8 w-8 text-white" />*/}
+          {/*    </div>*/}
+          {/*    <h3 className="text-xl font-semibold">Service</h3>*/}
+          {/*    <p className="text-gray-600">*/}
+          {/*      Serving others and making a positive impact in our local and global communities.*/}
+          {/*    </p>*/}
+          {/*  </CardContent>*/}
+          {/*</Card>*/}
         </div>
       </div>
     </section>

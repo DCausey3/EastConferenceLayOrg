@@ -13,7 +13,7 @@ export function Contact() {
             Get In Touch
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We'd love to hear from you! Whether you have questions, want to visit, 
+            We'd love to hear from you! Whether you have questions,
             or need support, we're here to help.
           </p>
         </div>
@@ -82,74 +82,74 @@ export function Contact() {
                 <CardTitle>Contact Information</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <MapPin className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold">Address</h4>
-                    <p className="text-gray-600 text-sm">
-                      123 Faith Avenue<br />
-                      Community City, CC 12345
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <Phone className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold">Phone</h4>
-                    <p className="text-gray-600 text-sm">(555) 123-4567</p>
-                  </div>
-                </div>
+                {/*<div className="flex items-start space-x-3">*/}
+                {/*  <MapPin className="h-5 w-5 text-primary mt-1" />*/}
+                {/*  <div>*/}
+                {/*    <h4 className="font-semibold">Address</h4>*/}
+                {/*    <p className="text-gray-600 text-sm">*/}
+                {/*      123 Faith Avenue<br />*/}
+                {/*      Community City, CC 12345*/}
+                {/*    </p>*/}
+                {/*  </div>*/}
+                {/*</div>*/}
+                {/*<div className="flex items-start space-x-3">*/}
+                {/*  <Phone className="h-5 w-5 text-primary mt-1" />*/}
+                {/*  <div>*/}
+                {/*    <h4 className="font-semibold">Phone</h4>*/}
+                {/*    <p className="text-gray-600 text-sm">(555) 123-4567</p>*/}
+                {/*  </div>*/}
+                {/*</div>*/}
                 <div className="flex items-start space-x-3">
                   <Mail className="h-5 w-5 text-primary mt-1" />
                   <div>
                     <h4 className="font-semibold">Email</h4>
-                    <p className="text-gray-600 text-sm">info@eastconferencelay.org</p>
-                    <p className="text-gray-600 text-sm">11th Episcopal District - AME Church</p>
+                    <p className="text-gray-600 text-sm">Eastconlay@gmail.com</p>
+                    <p className="text-gray-600 text-sm">11th Episcopal District East Conference Lay Organization - AME Church</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            <Card className="shadow-lg">
-              <CardHeader>
-                <CardTitle>Office Hours</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex items-center space-x-3">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <div>
-                    <h4 className="font-semibold">Weekdays</h4>
-                    <p className="text-gray-600 text-sm">9:00 AM - 5:00 PM</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <div>
-                    <h4 className="font-semibold">Saturday</h4>
-                    <p className="text-gray-600 text-sm">10:00 AM - 2:00 PM</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-3">
-                  <Clock className="h-5 w-5 text-primary" />
-                  <div>
-                    <h4 className="font-semibold">Sunday</h4>
-                    <p className="text-gray-600 text-sm">8:00 AM - 12:00 PM</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+            {/*<Card className="shadow-lg">*/}
+            {/*  <CardHeader>*/}
+            {/*    <CardTitle>Office Hours</CardTitle>*/}
+            {/*  </CardHeader>*/}
+            {/*  <CardContent className="space-y-3">*/}
+            {/*    <div className="flex items-center space-x-3">*/}
+            {/*      <Clock className="h-5 w-5 text-primary" />*/}
+            {/*      <div>*/}
+            {/*        <h4 className="font-semibold">Weekdays</h4>*/}
+            {/*        <p className="text-gray-600 text-sm">9:00 AM - 5:00 PM</p>*/}
+            {/*      </div>*/}
+            {/*    </div>*/}
+            {/*    <div className="flex items-center space-x-3">*/}
+            {/*      <Clock className="h-5 w-5 text-primary" />*/}
+            {/*      <div>*/}
+            {/*        <h4 className="font-semibold">Saturday</h4>*/}
+            {/*        <p className="text-gray-600 text-sm">10:00 AM - 2:00 PM</p>*/}
+            {/*      </div>*/}
+            {/*    </div>*/}
+            {/*    <div className="flex items-center space-x-3">*/}
+            {/*      <Clock className="h-5 w-5 text-primary" />*/}
+            {/*      <div>*/}
+            {/*        <h4 className="font-semibold">Sunday</h4>*/}
+            {/*        <p className="text-gray-600 text-sm">8:00 AM - 12:00 PM</p>*/}
+            {/*      </div>*/}
+            {/*    </div>*/}
+            {/*  </CardContent>*/}
+            {/*</Card>*/}
             
-            <Card className="shadow-lg bg-primary text-white">
-              <CardContent className="p-6">
-                <h3 className="font-semibold mb-2">Emergency Contact</h3>
-                <p className="text-sm text-blue-100 mb-4">
-                  For urgent pastoral care or emergencies, please call our 24/7 helpline.
-                </p>
-                <Button variant="secondary" size="sm" className="w-full">
-                  (555) 911-HELP
-                </Button>
-              </CardContent>
-            </Card>
+            {/*<Card className="shadow-lg bg-primary text-white">*/}
+            {/*  <CardContent className="p-6">*/}
+            {/*    <h3 className="font-semibold mb-2">Emergency Contact</h3>*/}
+            {/*    <p className="text-sm text-blue-100 mb-4">*/}
+            {/*      For urgent pastoral care or emergencies, please call our 24/7 helpline.*/}
+            {/*    </p>*/}
+            {/*    <Button variant="secondary" size="sm" className="w-full">*/}
+            {/*      (555) 911-HELP*/}
+            {/*    </Button>*/}
+            {/*  </CardContent>*/}
+            {/*</Card>*/}
           </div>
         </div>
       </div>
