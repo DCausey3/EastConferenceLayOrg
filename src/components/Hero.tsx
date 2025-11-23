@@ -23,13 +23,13 @@ export function Hero() {
             {/*  </Button>*/}
             {/*</div>*/}
           </div>
-          {/*<div className="relative">*/}
-          {/*  <ImageWithFallback*/}
-          {/*    src="public/lay-logo_4.png"*/}
-          {/*    alt="Church community gathering"*/}
-          {/*    className="rounded-lg shadow-2xl"*/}
-          {/*  />*/}
-          {/*</div>*/}
+          <div className="relative">
+            <ImageWithFallback
+              src="public/lay-logo_4.png"
+              alt="Church community gathering"
+              className="rounded-lg shadow-2xl"
+            />
+          </div>
         </div>
       </div>
     </section>
