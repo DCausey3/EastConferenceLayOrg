@@ -47,7 +47,7 @@ export function Services() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-            Our Services & Programs
+            Our Meetings
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             We offer a variety of programs and services designed to nurture spiritual growth, 
@@ -78,22 +78,22 @@ export function Services() {
           ))}
         </div>
         
-        <div className="bg-primary/5 rounded-lg p-8 text-center">
-          <h3 className="text-2xl font-semibold mb-4">Ready to Join Us?</h3>
-          <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-            Whether you're new to faith or looking for a church home, we welcome you with open arms. 
-            Come as you are and discover how you can grow and serve alongside our community.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="px-8">
-              <Calendar className="h-5 w-5 mr-2" />
-              Plan Your Visit
-            </Button>
-            <Button size="lg" variant="outline" className="px-8">
-              Contact Us
-            </Button>
-          </div>
-        </div>
+        {/*<div className="bg-primary/5 rounded-lg p-8 text-center">*/}
+        {/*  <h3 className="text-2xl font-semibold mb-4">Ready to Join Us?</h3>*/}
+        {/*  <p className="text-gray-600 mb-6 max-w-2xl mx-auto">*/}
+        {/*    Whether you're new to faith or looking for a church home, we welcome you with open arms. */}
+        {/*    Come as you are and discover how you can grow and serve alongside our community.*/}
+        {/*  </p>*/}
+        {/*  <div className="flex flex-col sm:flex-row gap-4 justify-center">*/}
+        {/*    <Button size="lg" className="px-8">*/}
+        {/*      <Calendar className="h-5 w-5 mr-2" />*/}
+        {/*      Plan Your Visit*/}
+        {/*    </Button>*/}
+        {/*    <Button size="lg" variant="outline" className="px-8">*/}
+        {/*      Contact Us*/}
+        {/*    </Button>*/}
+        {/*  </div>*/}
+        {/*</div>*/}
       </div>
     </section>
   );

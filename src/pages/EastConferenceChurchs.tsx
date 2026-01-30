@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { Clock, MapPin, } from "lucide-react";
+import {Clock, Globe, MapPin,} from "lucide-react";
 
 export function EastConferenceChurchs() {
     const suwanneeNorthServices = [
@@ -81,15 +81,24 @@ export function EastConferenceChurchs() {
         {
             title: "St. Paul AME, Jacksonville",
             location: "6910 New Kings Road, Jacksonville, FL 32219",
-            time: "",
-            description: ""
+            time: "9:30am EST Sunday Online and in-person",
+            website: "https://stpaulamejax.com/",
+            description: "Bible Study\n" +
+                "\n" +
+                "Wednesdays at 12pm\n" +
+                "\n" +
+                "1st Wednesdays 7pm\n" +
+                "\n" +
+                "(October-May)"
         },
         {
             title: "Greater Bethel AME, Gainesville",
             location: "701 SE 43rd St, Gainesville, FL 32641",
-            time: "",
+            time: "10:45am EST Sunday Online and in-person",
+            website: "https://www.gbgville.com/",
             description: ""
         },
+
         {
             title: "New Bethel AME-Tyler Street, Jacksonville",
             location: "1231 Tyler St, Jacksonville, FL 32209",
@@ -213,9 +222,11 @@ export function EastConferenceChurchs() {
                         You can serve and Join a church near you
                     </p>
                 </div>
-                <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                <div className="bg-primary/5 rounded-lg p-8 text-center">
+                    <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
                     Suwannee-North District
                 </h2>
+                </div>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
@@ -256,21 +267,50 @@ export function EastConferenceChurchs() {
                         <CardHeader>
                             <CardTitle className="text-lg">{service.title}</CardTitle>
                         </CardHeader>
+
                         <CardContent className="space-y-3">
-                            <div className="flex items-center text-sm text-gray-600">
-                                <Clock className="h-4 w-4 mr-2 text-primary" />
-                                {service.time}
-                            </div>
-                            <div className="flex items-center text-sm text-gray-600">
-                                <MapPin className="h-4 w-4 mr-2 text-primary" />
-                                {service.location}
-                            </div>
-                            <p className="text-gray-600 text-sm">
-                                {service.description}
-                            </p>
+
+                            {/* Time */}
+                            {service.time && (
+                                <div className="flex items-center text-sm text-gray-600">
+                                    <Clock className="h-4 w-4 mr-2 text-primary" />
+                                    {service.time}
+                                </div>
+                            )}
+
+                            {/* Location */}
+                            {service.location && (
+                                <div className="flex items-center text-sm text-gray-600">
+                                    <MapPin className="h-4 w-4 mr-2 text-primary" />
+                                    {service.location}
+                                </div>
+                            )}
+
+
+
+                            {/* Website — Only show if present */}
+                            {service.website && (
+                                <a
+                                    href={service.website}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center text-sm text-primary hover:underline"
+                                >
+                                    <Globe className="h-4 w-4 mr-2" />
+                                    Visit Website
+                                </a>
+                            )}
+                            {/* Description */}
+                            {service.description && (
+                                <p className="text-gray-600 text-sm">
+                                    {service.description}
+                                </p>
+                            )}
+
                         </CardContent>
                     </Card>
                 ))}
+
             </div>
 
             {/*<div className="bg-primary/5 rounded-lg p-8 text-center">*/}

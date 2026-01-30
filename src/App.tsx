@@ -12,10 +12,12 @@ import { DocumentCenter } from "./components/ImportantDocs";
 import { Constitution } from "./pages/Constitution";
 import {ChurchMission} from "./pages/ChurchMission";
 import {EastConferenceChurchs} from "./pages/EastConferenceChurchs";
+import DevBanner from "./components/DevBanner";
 
 export default function App() {
     return (
         <Router>
+            <DevBanner />
             <Header />
 
             <main className="min-h-screen">

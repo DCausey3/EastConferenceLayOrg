@@ -7,7 +7,7 @@ export function ChurchMission() {
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                        AME Church Mission
+                         Lay Organization Mission
                     </h2>
                     <p>
                         The Mission of the AME Church is to minister to the social, spiritual, and physical development of all people.

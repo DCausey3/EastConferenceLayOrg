@@ -100,12 +100,24 @@ export function Contact() {
                 {/*  </div>*/}
                 {/*</div>*/}
                 <div className="flex items-start space-x-3">
-                  <Mail className="h-5 w-5 text-primary mt-1" />
-                  <div>
-                    <h4 className="font-semibold">Email</h4>
-                    <p className="text-gray-600 text-sm">Eastconlay@gmail.com</p>
-                    <p className="text-gray-600 text-sm">11th Episcopal District East Conference Lay Organization - AME Church</p>
-                  </div>
+                    <div className="flex items-start gap-4">
+                        <Mail className="h-5 w-5 text-primary mt-1" />
+
+                        <div>
+                            <h4 className="font-semibold">Email</h4>
+
+                            <a
+                                href="mailto:Eastconlay@gmail.com"
+                                className="text-gray-600 text-sm hover:text-primary underline"
+                            >
+                                Eastconlay@gmail.com
+                            </a>
+
+                            <p className="text-gray-600 text-sm">
+                                11th Episcopal District East Conference Lay Organization - AME Church
+                            </p>
+                        </div>
+                    </div>
                 </div>
               </CardContent>
             </Card>

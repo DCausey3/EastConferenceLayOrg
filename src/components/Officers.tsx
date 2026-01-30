@@ -9,7 +9,7 @@ interface Officer {
 
 const officers: Officer[] = [
   { title: "President", name: "Nicholas A. Causey, Sr." },
-  { title: "1st Vice President", name: "Carolyn Floyd" },
+  { title: "1st Vice President", name: "Carolyn Y. Floyd" },
   { title: "2nd Vice President", name: "Vacant", isVacant: true },
   { title: "3rd Vice President", name: "Dessie Mathews" },
   { title: "Recording Secretary", name: "Shirley Green-Brown" },

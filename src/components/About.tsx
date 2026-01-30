@@ -284,8 +284,9 @@ received, we do receive and account canonical.`
                         the communion of saints, the forgiveness of sins, the resurrection of the body and the life everlasting. Amen.
                     </p>
                 </div>
-
+                <div className="bg-white rounded-lg p-8 shadow-lg mb-12">
                 <div className="space-y-4">
+                    <h2 className="text-2xl font-bold">Articles 25</h2>
                     {articles.map((article) => (
                         <div
                             key={article.id}
@@ -336,6 +337,7 @@ received, we do receive and account canonical.`
                             )}
                         </div>
                     ))}
+                </div>
                 </div>
 
 
