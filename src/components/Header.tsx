@@ -9,9 +9,18 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
+import { useState } from "react";
+
 
 export function Header() {
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [aboutOpen, setAboutOpen] = useState(false);
+    const [districtOpen, setDistrictOpen] = useState(false);
+
+
+
     return (
+        <>
         <header className="bg-white border-b shadow-sm sticky top-0 z-50">
             <div className="container mx-auto px-4 py-4">
                 <div className="flex items-center justify-between">
@@ -67,7 +76,7 @@ export function Header() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-52">
                                 <DropdownMenuItem asChild>
-                                    <Link to="/AllDisctricts">View All Districts</Link>
+                                    <Link to="/AllDistricts">View All Districts</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link to="/AlachuaCentral">Alachua-Central District</Link>
@@ -101,11 +110,103 @@ export function Header() {
                     </div>
 
                     {/* Mobile Menu Toggle */}
-                    <Button variant="ghost" size="icon" className="md:hidden">
+                    <Button variant="ghost"
+                            size="icon"
+                            className="md:hidden"
+                            onClick={() => setMobileOpen(!mobileOpen)}>
                         <Menu className="h-6 w-6" />
                     </Button>
                 </div>
             </div>
+            {mobileOpen && (
+                <div className="md:hidden mt-4 space-y-4 pb-4 border-t pt-4">
+
+                    {/* Home */}
+                    <Link
+                        to="/"
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-lg text-gray-700"
+                    >
+                        Home
+                    </Link>
+
+                    {/* About Accordion */}
+                    <button
+                        onClick={() => setAboutOpen(!aboutOpen)}
+                        className="flex justify-between items-center w-full text-lg text-gray-700"
+                    >
+                        About Us
+                        <ChevronDown
+                            className={`h-4 w-4 transition-transform ${
+                                aboutOpen ? "rotate-180" : ""
+                            }`}
+                        />
+                    </button>
+
+                    {aboutOpen && (
+                        <div className="pl-4 space-y-2">
+                            <Link to="/about" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                Beliefs of AME Church
+                            </Link>
+                            <Link to="/mission" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                Lay Mission
+                            </Link>
+                            <Link to="/constitution" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                East Conference Constitution
+                            </Link>
+                            <Link to="/churchnearyou" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                Our Churches
+                            </Link>
+                        </div>
+                    )}
+
+                    {/* Districts Accordion */}
+                    <button
+                        onClick={() => setDistrictOpen(!districtOpen)}
+                        className="flex justify-between items-center w-full text-lg text-gray-700"
+                    >
+                        Districts
+                        <ChevronDown
+                            className={`h-4 w-4 transition-transform ${
+                                districtOpen ? "rotate-180" : ""
+                            }`}
+                        />
+                    </button>
+
+                    {districtOpen && (
+                        <div className="pl-4 space-y-2">
+                            <Link to="/AllDistricts" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                View All Districts
+                            </Link>
+                            <Link to="/AlachuaCentral" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                Alachua-Central District
+                            </Link>
+                            <Link to="/SuwanneeNorth" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                Suwannee-North District
+                            </Link>
+                            <Link to="/South" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                                South District
+                            </Link>
+                        </div>
+                    )}
+
+                    {/* Contact */}
+                    <Link
+                        to="/contact"
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-lg text-gray-700"
+                    >
+                        Contact
+                    </Link>
+
+                    <div className="flex gap-3 pt-2">
+                        <Button size="sm" className="w-full">Join Us</Button>
+                        <Button size="sm" className="w-full">Donate</Button>
+                    </div>
+                </div>
+            )}
         </header>
+            </>
+
     );
 }

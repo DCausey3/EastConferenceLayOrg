@@ -53,7 +53,7 @@ export default function App() {
                     <Route path="/about" element={<About />} />
                     <Route path="/Mission" element={<ChurchMission />} />
                     <Route path="/ChurchNearYou" element={<EastConferenceChurchs />} />
-                    <Route path="/AllDisctricts" element={<DistrictsLanding />} />
+                    <Route path="/AllDistricts" element={<DistrictsLanding />} />
                     <Route path="/AlachuaCentral" element ={<AlachuaCentral />} />
                     <Route path="/SuwanneeNorth" element ={<SuwanneeNorthDistrict />} />
                     <Route path="/South" element={<SouthDistrict />} />
