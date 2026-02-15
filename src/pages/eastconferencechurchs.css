@@ -1,0 +1,132 @@
+.district-header-container {
+    margin-bottom: 6rem; /* mb-24 */
+}
+
+.district-header-flex {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end; /* items-end */
+    margin-bottom: 2.5rem; /* mb-10 */
+    border-bottom: 1px solid #f3f4f6; /* border-gray-100 */
+    padding-bottom: 1.5rem; /* pb-6 */
+}
+
+/* On medium screens and up, change direction to row */
+@media (min-width: 768px) {
+    .district-header-flex {
+        flex-direction: row;
+    }
+}
+
+.district-title {
+    font-size: 1.875rem; /* text-3xl */
+    font-weight: 700;
+    color: #1B365D;
+    margin-bottom: 0.5rem; /* mb-2 */
+}
+
+.district-subtitle {
+    color: #6b7280; /* text-gray-500 */
+    font-style: italic;
+    margin: 0;
+}
+
+.district-link {
+    color: #D4AF37;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 1rem; /* mt-4 */
+    transition: color 0.2s ease;
+}
+
+.district-link:hover {
+    text-decoration: underline;
+    color: #B8941F;
+}
+
+@media (min-width: 768px) {
+    .district-link {
+        margin-top: 0;
+    }
+}
+/* Container and Wrapper */
+.welcome-section {
+    padding: 5rem 0; /* py-20 */
+    background-color: #F8FAFC;
+}
+
+.welcome-hero {
+    position: relative;
+    background-color: #1B365D;
+    border-radius: 1.5rem; /* rounded-3xl */
+    padding: 3rem; /* p-12 */
+    margin-bottom: 5rem; /* mb-20 */
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* shadow-2xl */
+    color: white;
+}
+
+/* Decorative Circles */
+.circle-decoration {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-top {
+    top: -10%;
+    right: -5%;
+    width: 16rem;
+    height: 16rem;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.circle-bottom {
+    bottom: -10%;
+    left: -5%;
+    width: 12rem;
+    height: 12rem;
+    background-color: rgba(212, 175, 55, 0.1);
+}
+
+/* Content Styles */
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 42rem; /* max-w-2xl */
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 2.5rem; /* text-4xl */
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+    .hero-title { font-size: 3rem; } /* lg:text-5xl */
+}
+
+.hero-description {
+    color: #DBEAFE; /* text-blue-100 */
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    line-height: 1.625;
+}
+
+/* Badges */
+.badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.hero-badge {
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    color: white;
+    font-size: 0.875rem;
+}

@@ -13,12 +13,22 @@ import { Constitution } from "./pages/Constitution";
 import {ChurchMission} from "./pages/ChurchMission";
 import {EastConferenceChurchs} from "./pages/EastConferenceChurchs";
 import DevBanner from "./components/DevBanner";
+import {AlachuaCentral} from "./pages/ACDistrict";
+import {SuwanneeNorthDistrict} from "./pages/SNDistrict";
+import {SouthDistrict} from "./pages/SouthDistrict";
+import {RegionalPresence} from "./components/RegionalPresence";
+import {DistrictsLanding} from "./components/DistrictsLanding";
+import {AnalyticsTracker} from "./AnalyticsTracker";
 
 export default function App() {
+
+
     return (
         <Router>
+            <AnalyticsTracker />
             <DevBanner />
             <Header />
+
 
             <main className="min-h-screen">
                 <Routes>
@@ -28,6 +38,7 @@ export default function App() {
                         element={
                             <>
                                 <Hero />
+                                <RegionalPresence />
                                 <Officers />
                                 <Services />
                                 <Events />
@@ -42,6 +53,10 @@ export default function App() {
                     <Route path="/about" element={<About />} />
                     <Route path="/Mission" element={<ChurchMission />} />
                     <Route path="/ChurchNearYou" element={<EastConferenceChurchs />} />
+                    <Route path="/AllDisctricts" element={<DistrictsLanding />} />
+                    <Route path="/AlachuaCentral" element ={<AlachuaCentral />} />
+                    <Route path="/SuwanneeNorth" element ={<SuwanneeNorthDistrict />} />
+                    <Route path="/South" element={<SouthDistrict />} />
                 </Routes>
             </main>
 

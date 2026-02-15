@@ -290,7 +290,7 @@ received, we do receive and account canonical.`
                     {articles.map((article) => (
                         <div
                             key={article.id}
-                            className="border rounded-lg p-4 bg-gray-50 cursor-pointer"
+                            className="border rounded-lg py-4 px-8 bg-gray-50 cursor-pointer"
                             onClick={() => toggleArticle(article.id)}
                         >
                             <h4 className="font-semibold text-lg flex justify-between items-center">

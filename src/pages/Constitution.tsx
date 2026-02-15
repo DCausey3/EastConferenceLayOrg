@@ -1,6 +1,4 @@
-import { Card, CardContent } from "../components/ui/card";
-import { Heart, Users, HandHeart } from "lucide-react";
-import styles from "./constitution.styles.module.scss"
+
 
 export function Constitution() {
     return (
