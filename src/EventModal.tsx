@@ -31,7 +31,7 @@ export function EventAnnouncementModal() {
                 {/* Left Side: Flyer / Image Section */}
                 <div className="w-full md:w-[45%] bg-[#1B365D] relative flex items-center justify-center">
                     <img
-                        src="../public/ConferenceConvention2026.png"
+                        src="../ConferenceConvention2026.png"
                         alt="Convention Flyer"
                         className="w-full h-full object-cover opacity-80"
                     />
