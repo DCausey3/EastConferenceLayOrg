@@ -6,7 +6,7 @@ import {Badge} from "./ui/badge";
 
 export function Registrations() {
     // This makes it easy to swap links for different events
-    const regfoxLink = "https://your-regfox-link-here.com";
+    const regfoxLink = "https://eastconferencelayorganizationi.regfox.com/east-conference-lay-organization-2nd-annual-convention";
 
     return (
         <section className="py-20 bg-white min-h-[80vh] flex items-center">
@@ -74,6 +74,7 @@ export function Registrations() {
                                         <a href={regfoxLink} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2">
                                             Register via Regfox <ArrowRight size={20} />
                                         </a>
+
                                     </Button>
 
                                     <div className="grid grid-cols-2 gap-4">

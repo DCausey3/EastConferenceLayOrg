@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Calendar, MapPin } from 'lucide-react';
+import {X, Calendar, MapPin, DollarSign, Banknote} from 'lucide-react';
 import { Button } from "./components/ui/button";
 import {Link} from "react-router-dom";
 
@@ -18,7 +18,7 @@ export function EventAnnouncementModal() {
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in duration-300">
+            <div className="flex flex-col md:flex-row w-full max-w-5xl overflow-hidden bg-white rounded-xl">
 
                 {/* Close Button */}
                 <button
@@ -29,9 +29,9 @@ export function EventAnnouncementModal() {
                 </button>
 
                 {/* Left Side: Flyer / Image Section */}
-                <div className="w-full md:w-1/2 h-64 md:h-auto relative bg-[#1B365D]">
+                <div className="w-full md:w-[45%] bg-[#1B365D] relative flex items-center justify-center">
                     <img
-                        src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=1000"
+                        src="../public/Conference  Convention 2026 - Banner Template.png"
                         alt="Convention Flyer"
                         className="w-full h-full object-cover opacity-80"
                     />
@@ -45,21 +45,25 @@ export function EventAnnouncementModal() {
 
                 {/* Right Side: Details & Actions */}
                 <div className="w-full md:w-1/2 p-8 flex flex-col justify-center">
-                    <h2 className="text-3xl font-bold text-[#1B365D] mb-2" style={{ fontFamily: 'Lora, serif' }}>
-                        Annual East Conference Lay Convention
-                    </h2>
+                    {/*<h2 className="text-3xl font-bold text-[#1B365D] mb-2" style={{ fontFamily: 'Lora, serif' }}>*/}
+                    {/*    Annual East Conference Lay Convention*/}
+                    {/*</h2>*/}
                     <p className="text-gray-600 mb-6 leading-relaxed">
-                        Join us for our signature gathering as we equip the laity for excellence in service and faith. Registration is now officially open!
+                        Join us for our Action-Packed Convention. Registration is now officially open!
                     </p>
 
                     <div className="space-y-4 mb-8">
                         <div className="flex items-center gap-3 text-sm text-gray-700">
                             <Calendar size={18} className="text-[#D4AF37]" />
-                            <span>March 20-22, 2026</span>
+                            <span>March 13-14, 2026</span>
                         </div>
                         <div className="flex items-center gap-3 text-sm text-gray-700">
                             <MapPin size={18} className="text-[#D4AF37]" />
-                            <span>Jacksonville, FL (Hosted by East Conference)</span>
+                            <span>New Mt. Moriah AME Church 880 Melson Ave Jacksonville, FL 32254 (Hosted by East Conference)</span>
+                        </div>
+                        <div className="flex items-center gap-3 text-sm text-gray-700">
+                            <Banknote size={18} className="text-[#D4AF37]" />
+                            <span>$50</span>
                         </div>
                     </div>
 
