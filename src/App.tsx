@@ -4,7 +4,7 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
 import { Officers } from "./components/Officers";
-import { Services } from "./components/Services";
+import { Meetings } from "./components/Meetings";
 import { Events } from "./components/Events";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
@@ -19,6 +19,9 @@ import {SouthDistrict} from "./pages/SouthDistrict";
 import {RegionalPresence} from "./components/RegionalPresence";
 import {DistrictsLanding} from "./components/DistrictsLanding";
 import {AnalyticsTracker} from "./AnalyticsTracker";
+import {AllEvents} from "./components/AllEvents";
+import {EventAnnouncementModal} from "./EventModal";
+import {Registrations} from "./components/Registrations";
 
 export default function App() {
 
@@ -28,6 +31,7 @@ export default function App() {
             <AnalyticsTracker />
             <DevBanner />
             <Header />
+            <EventAnnouncementModal />
 
 
             <main className="min-h-screen">
@@ -40,7 +44,7 @@ export default function App() {
                                 <Hero />
                                 <RegionalPresence />
                                 <Officers />
-                                <Services />
+                                <Meetings />
                                 <Events />
                                 <DocumentCenter />
                                 <Contact />
@@ -57,6 +61,8 @@ export default function App() {
                     <Route path="/AlachuaCentral" element ={<AlachuaCentral />} />
                     <Route path="/SuwanneeNorth" element ={<SuwanneeNorthDistrict />} />
                     <Route path="/South" element={<SouthDistrict />} />
+                    <Route path="/AllEvents" element={<AllEvents />} />
+                    <Route path="/Registration" element={<Registrations />} />
                 </Routes>
             </main>
 

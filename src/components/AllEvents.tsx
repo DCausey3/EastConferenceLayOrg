@@ -1,0 +1,240 @@
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
+import {Calendar, Clock, MapPin, ExternalLink, Map, Info} from "lucide-react";
+
+export function AllEvents() {
+    const events = [
+        {
+            title: "11th Episcopal District Lay Executive Board",
+            date: "January 9-10, 2026",
+            month: "January",
+            time: "TBD",
+            location: "Tallahassee, Florida",
+            category: "Lay",
+            host: "Episcopal District",
+            description: "Executive leadership planning session for the 11th Episcopal District Lay Organization.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Lay Retreat",
+            date: "February 27-28, 2026",
+            month: "February",
+            time: "Virtual",
+            location: "Zoom",
+            category: "Lay",
+            host: "Episcopal District",
+            description: "District-wide virtual retreat focused on spiritual renewal and leadership development.",
+            isRegistrationOpen: true,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Mid-Year Convocation",
+            date: "March 2026 (TBD)",
+            month: "March",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "Episcopal",
+            host: "Episcopal District",
+            description: "Mid-year gathering for planning, alignment, and ministry updates across the district.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District WIM Retreat",
+            date: "April 2026 (TBD)",
+            month: "April",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "WIM",
+            host: "Episcopal District",
+            description: "Women in Ministry retreat for empowerment, fellowship, and leadership development.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Lay Convention",
+            date: "June 8-10, 2026",
+            month: "June",
+            time: "TBD",
+            location: "Tallahassee, Florida",
+            category: "Lay",
+            host: "Episcopal District",
+            description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
+            isRegistrationOpen: true,
+            featured: true
+        },
+        {
+            title: "AME Bishops’ Council & General Board Meeting",
+            date: "June 22-24, 2026",
+            month: "June",
+            time: "TBD",
+            location: "Orlando, Florida",
+            category: "Connectional",
+            host: "AME Church",
+            description: "Connectional leadership gathering including the Bishops’ Council and General Board.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "Connectional Christian Education Meeting",
+            date: "June 24-27, 2026",
+            month: "June",
+            time: "TBD",
+            location: "Orlando, Florida",
+            category: "Christian Education",
+            host: "Connectional",
+            description: "Connectional training and development meeting for Christian Education leaders.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Debutante and Masters Ceremony",
+            date: "July 12, 2026",
+            month: "July",
+            time: "TBD",
+            location: "TBD",
+            category: "District",
+            host: "Episcopal District",
+            description: "Annual ceremony recognizing young leaders and scholarship participants.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Christian Education & Youth Leadership Congress",
+            date: "July 13-16, 2026",
+            month: "July",
+            time: "TBD",
+            location: "TBD",
+            category: "Christian Education",
+            host: "Episcopal District",
+            description: "Leadership congress focused on youth development and Christian education training.",
+            isRegistrationOpen: true,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Planning Convocation",
+            date: "November 18-20, 2026",
+            month: "November",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "Episcopal",
+            host: "Episcopal District",
+            description: "Strategic planning convocation for vision casting, ministry alignment, and district preparation.",
+            isRegistrationOpen: false,
+            featured: true
+        },
+        {
+            title: "3rd Annual Alachua-Central District Lay Convention",
+            date: "August 21-22, 2026",
+            time: "TBD",
+            month: "August",
+            location: "TBD",
+            category: "District",
+            host: "District",
+            description: "TBD",
+            isRegistrationOpen: true,
+            featured: false
+        }
+    ];
+
+    // Helper to group events by month
+    const months = ["March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    const categoryStyles = {
+        Conference: "bg-[#1B365D] text-white",
+        District: "bg-[#D4AF37] text-[#1B365D]",
+        Episcopal: "bg-gray-800 text-white"
+    };
+
+    return (
+        <section id="Allevents" className="py-20 bg-gray-50 min-h-screen">
+            <div className="container mx-auto px-4">
+                {/* Header Section */}
+                <div className="text-center mb-16">
+                    <h1 className="text-4xl md:text-5xl font-bold text-[#1B365D] mb-6" style={{ fontFamily: 'Lora, serif' }}>
+                        2026 Connectional Calendar
+                    </h1>
+                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                        A comprehensive guide to all East Conference, District, and Episcopal events. Plan your year of service and fellowship.
+                    </p>
+                </div>
+
+                {/* Monthly Sections */}
+                {months.map((month) => {
+                    const monthlyEvents = events.filter(e => e.month === month);
+                    if (monthlyEvents.length === 0) return null;
+
+                    return (
+                        <div key={month} className="mb-16">
+                            <div className="flex items-center gap-4 mb-8">
+                                <h2 className="text-2xl font-bold text-[#1B365D] tracking-tight uppercase" style={{ fontFamily: 'Inter, sans-serif' }}>
+                                    {month}
+                                </h2>
+                                <div className="h-[1px] flex-grow bg-gray-200"></div>
+                            </div>
+
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {monthlyEvents.map((event, index) => (
+                                    <Card key={index} className={`relative flex flex-col h-full border-t-4 border-t-[#D4AF37] transition-all hover:shadow-2xl ${event.featured ? 'ring-2 ring-[#D4AF37]' : ''}`}>
+                                        <CardHeader>
+                                            <div className="flex justify-between items-start mb-2">
+                                                <Badge className={`${categoryStyles[event.category]} border-0 text-[10px]`}>
+                                                    {event.category}
+                                                </Badge>
+                                                <div className="flex items-center gap-1 text-[10px] font-bold text-gray-500 uppercase">
+                                                    <Map size={12} className="text-[#D4AF37]" />
+                                                    {event.host.split(' ')[0]}
+                                                </div>
+                                            </div>
+                                            <CardTitle className="text-xl text-[#1B365D]" style={{ fontFamily: 'Lora, serif' }}>
+                                                {event.title}
+                                            </CardTitle>
+                                        </CardHeader>
+
+                                        <CardContent className="space-y-4 flex-grow">
+                                            <div className="space-y-2 text-sm">
+                                                <div className="flex items-center font-semibold text-gray-800">
+                                                    <Calendar className="h-4 w-4 mr-3 text-[#D4AF37]" />
+                                                    {event.date}
+                                                </div>
+                                                <div className="flex items-center text-gray-600">
+                                                    <MapPin className="h-4 w-4 mr-3 text-gray-400" />
+                                                    {event.location}
+                                                </div>
+                                            </div>
+                                            <p className="text-gray-600 text-sm leading-relaxed">
+                                                {event.description}
+                                            </p>
+                                        </CardContent>
+
+                                        <div className="p-6 pt-0 mt-auto">
+                                            <Button
+                                                className={`w-full rounded-full ${event.isRegistrationOpen ? 'bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D]' : 'bg-gray-100 text-gray-400'}`}
+                                                disabled={!event.isRegistrationOpen}
+                                            >
+                                                {event.isRegistrationOpen ? "Register Now" : "Coming Soon"}
+                                            </Button>
+                                        </div>
+                                    </Card>
+                                ))}
+                            </div>
+                        </div>
+                    );
+                })}
+
+                {/* Footer Call to Action */}
+                <div className="mt-20 p-8 bg-white border border-gray-200 rounded-3xl text-center shadow-sm">
+                    <Info className="mx-auto h-8 w-8 text-[#D4AF37] mb-4" />
+                    <h3 className="text-xl font-bold text-[#1B365D] mb-2">Missing an Event?</h3>
+                    <p className="text-gray-600 mb-6">If your local church or district has an event that needs to be added to the conference calendar, please contact the PR committee.</p>
+                    <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white">
+                        Submit Event Details
+                    </Button>
+                </div>
+            </div>
+        </section>
+    );
+}

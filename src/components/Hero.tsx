@@ -1,5 +1,6 @@
 import { Button } from "../components/ui/button"
 import {Link} from "react-router-dom";
+import {HashLink} from "react-router-hash-link";
 
 export function Hero() {
     return (
@@ -114,6 +115,8 @@ export function Hero() {
                             Learn More
                         </Button>
                     </Link>
+                        <HashLink to="#Docs" >
+
 
                         <Button
                             size="lg"
@@ -132,6 +135,7 @@ export function Hero() {
                         >
                             Conference Resources
                         </Button>
+                        </HashLink>
                     </div>
 
                     {/* Tagline */}

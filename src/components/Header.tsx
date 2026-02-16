@@ -9,15 +9,48 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { useState } from "react";
+import {useEffect, useState} from "react";
 
 
 export function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [aboutOpen, setAboutOpen] = useState(false);
     const [districtOpen, setDistrictOpen] = useState(false);
+    const StripeButton = "stripe-buy-button" as any;
 
+    useEffect(() => {
+        const script = document.createElement('script');
+        script.src = "https://js.stripe.com/v3/buy-button.js";
+        script.async = true;
+        document.body.appendChild(script);
 
+        return () => {
+            if (document.body.contains(script)) {
+                document.body.removeChild(script);
+            }
+        };
+    }, []);
+    const stripeDonationLink = "https://donate.stripe.com/dRm00jbAQdgp4A61Kv2Ji00";
+
+    const handleDonateClick = () => {
+        // Option 1: Standard New Tab (Safest for mobile)
+        window.open(stripeDonationLink, '_blank', 'noopener,noreferrer');
+
+        // Option 2: Actual Popup Window (Feels more integrated on Desktop)
+        /*
+        const width = 500;
+        const height = 700;
+        const left = (window.innerWidth - width) / 2;
+        const top = (window.innerHeight - height) / 2;
+        window.open(
+            stripeDonationLink,
+            'StripeDonation',
+            `width=${width},height=${height},top=${top},left=${left},scrollbars=yes`
+        );
+        */
+    };
+    const stripeID = "buy_btn_1T1XYdHPcSs8VTYdLzgbhRd1";
+    const stripeKey = "pk_live_51SyJCjHPcSs8VTYda2PMtrm0RhKTl2gapMTWQPNdDwG6ysfAhwJOAgz6UVGANDX6xRPvUGs6gZVae7q73KAivdtB00dbalrUyV";
 
     return (
         <>
@@ -91,7 +124,7 @@ export function Header() {
                         </DropdownMenu>
 
                         {/* HashLinks for the Landing Page sections */}
-                        {["Officers", "Services", "Events", "Contact"].map((item) => (
+                        {["Officers", "Meetings", "Events", "Contact"].map((item) => (
                             <HashLink
                                 key={item}
                                 smooth
@@ -105,8 +138,19 @@ export function Header() {
 
                     {/* Action Buttons */}
                     <div className="hidden md:flex items-center space-x-3">
+                        <HashLink to="#contact">
+
+
                         <Button variant="outline" size="sm">Join Us</Button>
-                        <Button size="sm">Donate</Button>
+                        </HashLink>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={handleDonateClick}
+                            className="w-full bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D] transition-all font-bold"
+                        >
+                            Give to ECL
+                        </Button>
                     </div>
 
                     {/* Mobile Menu Toggle */}
@@ -202,6 +246,12 @@ export function Header() {
                     <div className="flex gap-3 pt-2">
                         <Button size="sm" className="w-full">Join Us</Button>
                         <Button size="sm" className="w-full">Donate</Button>
+
+                        <div className="min-w-[120px]">
+                            <div className="w-full min-h-[44px]">
+                                <stripe-buy-button buy-button-id={stripeID} publishable-key={stripeKey} />
+                            </div>
+                        </div>
                     </div>
                 </div>
             )}

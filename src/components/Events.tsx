@@ -1,132 +1,276 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import { Calendar, Clock, MapPin, Users } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, Info } from "lucide-react";
+import {Link} from "react-router-dom";
 
 export function Events() {
-  const events = [
-    {
-      title: "Annual Fall Festival",
-      date: "October 15, 2024",
-      time: "2:00 PM - 8:00 PM",
-      location: "Church Grounds",
-      category: "Community",
-      description: "Join us for our annual fall celebration with food, games, live music, and fellowship for the whole family.",
-      attendees: "200+ expected"
-    },
-    {
-      title: "Youth Leadership Conference",
-      date: "November 2-3, 2024",
-      time: "Friday 6 PM - Saturday 5 PM",
-      location: "Conference Center",
-      category: "Youth",
-      description: "A weekend intensive focused on developing leadership skills and spiritual growth for teenagers.",
-      attendees: "50 youth"
-    },
-    {
-      title: "Community Food Drive",
-      date: "November 20, 2024",
-      time: "9:00 AM - 4:00 PM",
-      location: "Main Parking Lot",
-      category: "Outreach",
-      description: "Help us collect non-perishable food items for local families in need this holiday season.",
-      attendees: "Volunteers needed"
-    },
-    {
-      title: "Christmas Concert",
-      date: "December 15, 2024",
-      time: "7:00 PM - 9:00 PM",
-      location: "Main Sanctuary",
-      category: "Worship",
-      description: "Celebrate the season with beautiful music from our choir and special guest performers.",
-      attendees: "300+ expected"
-    },
-    {
-      title: "New Year Prayer Service",
-      date: "December 31, 2024",
-      time: "10:00 PM - 12:30 AM",
-      location: "Main Sanctuary",
-      category: "Worship",
-      description: "Join us as we pray in the new year together with reflection, gratitude, and hope.",
-      attendees: "All welcome"
-    },
-    {
-      title: "Mission Trip Preparation",
-      date: "January 10-12, 2025",
-      time: "Weekend Retreat",
-      location: "Retreat Center",
-      category: "Mission",
-      description: "Prepare for our upcoming mission trip with training, team building, and spiritual preparation.",
-      attendees: "20 participants"
-    }
-  ];
+    // 1. New Event Structure reflecting actual Conference layers
+    const events = [
+        {
+            title: "11th Episcopal District Lay Executive Board",
+            date: "January 9-10, 2026",
+            startDate: "2026-01-09",
+            month: "January",
+            time: "TBD",
+            location: "Tallahassee, Florida",
+            category: "Lay",
+            host: "Episcopal District",
+            description: "Executive leadership planning session for the 11th Episcopal District Lay Organization.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Lay Retreat",
+            date: "February 27-28, 2026",
+            startDate: "2026-02-27",
+            month: "February",
+            time: "Virtual",
+            location: "Zoom",
+            category: "Lay",
+            host: "Episcopal District",
+            description: "District-wide virtual retreat focused on spiritual renewal and leadership development.",
+            isRegistrationOpen: true,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Mid-Year Convocation",
+            date: "March 2026 (TBD)",
+            startDate: "2026-03-01",
+            month: "March",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "Episcopal",
+            host: "Episcopal District",
+            description: "Mid-year gathering for planning, alignment, and ministry updates across the district.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District WIM Retreat",
+            date: "April 2026 (TBD)",
+            startDate: "2026-04-01",
+            month: "April",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "WIM",
+            host: "Episcopal District",
+            description: "Women in Ministry retreat for empowerment, fellowship, and leadership development.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Lay Convention",
+            date: "June 8-10, 2026",
+            startDate: "2026-06-08",
+            month: "June",
+            time: "TBD",
+            location: "Tallahassee, Florida",
+            category: "Lay",
+            host: "Episcopal District",
+            description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
+            isRegistrationOpen: true,
+            featured: true
+        },
+        {
+            title: "AME Bishops’ Council & General Board Meeting",
+            date: "June 22-24, 2026",
+            startDate: "2026-06-22",
+            month: "June",
+            time: "TBD",
+            location: "Orlando, Florida",
+            category: "Connectional",
+            host: "AME Church",
+            description: "Connectional leadership gathering including the Bishops’ Council and General Board.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "Connectional Christian Education Meeting",
+            date: "June 24-27, 2026",
+            startDate: "2026-06-24",
+            month: "June",
+            time: "TBD",
+            location: "Orlando, Florida",
+            category: "Christian Education",
+            host: "Connectional",
+            description: "Connectional training and development meeting for Christian Education leaders.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Debutante and Masters Ceremony",
+            date: "July 12, 2026",
+            startDate: "2026-07-12",
+            month: "July",
+            time: "TBD",
+            location: "TBD",
+            category: "District",
+            host: "Episcopal District",
+            description: "Annual ceremony recognizing young leaders and scholarship participants.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Christian Education & Youth Leadership Congress",
+            date: "July 13-16, 2026",
+            startDate: "2026-07-13",
+            month: "July",
+            time: "TBD",
+            location: "TBD",
+            category: "Christian Education",
+            host: "Episcopal District",
+            description: "Leadership congress focused on youth development and Christian education training.",
+            isRegistrationOpen: true,
+            featured: false
+        },
+        {
+            title: "3rd Annual Alachua-Central District Lay Convention",
+            date: "August 21-22, 2026",
+            startDate: "2026-08-21",
+            month: "August",
+            time: "TBD",
+            location: "TBD",
+            category: "Alachua-Central District",
+            description: "TBD",
+            isRegistrationOpen: true,
+            featured: false
+        },
+        {
+            title: "11th Episcopal District Planning Convocation",
+            date: "November 18-20, 2026",
+            startDate: "2026-11-18",
+            month: "November",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "Episcopal",
+            host: "Episcopal District",
+            description: "Strategic planning convocation for vision casting, ministry alignment, and district preparation.",
+            isRegistrationOpen: false,
+            featured: true
+        }
+    ];
+    const today = new Date();
 
-  const categoryColors = {
-    Community: "bg-green-100 text-green-800",
-    Youth: "bg-purple-100 text-purple-800",
-    Outreach: "bg-orange-100 text-orange-800",
-    Worship: "bg-blue-100 text-blue-800",
-    Mission: "bg-red-100 text-red-800"
-  };
+    const upcomingEvents = events
+        .filter(event => new Date(event.startDate) >= today)
+        .sort(
+            (a, b) =>
+                new Date(a.startDate).getTime() -
+                new Date(b.startDate).getTime()
+        )
+        .slice(0, 5);
 
-  return (
-    <section id="events" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-              Upcoming Events
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Stay connected with our community through special events, workshops, and gatherings 
-            designed to strengthen faith and fellowship.
-          </p>
-        </div>
-        
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {events.map((event, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow bg-white">
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <CardTitle className="text-lg flex-1">{event.title}</CardTitle>
-                  <Badge className={categoryColors[event.category as keyof typeof categoryColors]}>
-                    {event.category}
-                  </Badge>
+
+    // Colors aligned with your Navy/Gold theme and organizational levels
+    const categoryColors = {
+        Conference: "bg-[#1B365D] text-white", // Conference Navy
+        District: "bg-[#D4AF37] text-[#1B365D]", // District Gold
+        Episcopal: "bg-gray-800 text-white"      // Higher Level Dark
+    };
+
+    return (
+        <section id="events" className="py-20 bg-gray-50">
+            <div className="container mx-auto px-4">
+                <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                    <div className="max-w-2xl">
+                        <h2 className="text-3xl lg:text-4xl font-bold text-[#1B365D] mb-4" style={{ fontFamily: 'Lora, serif' }}>
+                            Connectional & Local Events
+                        </h2>
+                        <p className="text-lg text-gray-600">
+                            Stay informed about the latest gatherings across the East Conference, our three Districts, and the 11th Episcopal District.
+                        </p>
+                    </div>
+                    <Link to="/AllEvents">
+                    <Button variant="outline" className="border-[#1B365D] text-[#1B365D]">
+                        View Full Calendar
+                    </Button>
+                    </Link>
                 </div>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Calendar className="h-4 w-4 mr-2 text-primary" />
-                  {event.date}
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    {upcomingEvents.map((event, index) => (
+
+                        <Card key={index} className={`relative flex flex-col h-full transition-all duration-300 hover:shadow-xl ${event.featured ? 'ring-2 ring-[#D4AF37] shadow-lg' : 'bg-white'}`}>
+                            {event.featured && (
+                                <div className="absolute -top-3 left-4 bg-[#D4AF37] text-[#1B365D] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                                    Featured Event
+                                </div>
+                            )}
+
+                            <CardHeader className="pb-2">
+                                <div className="flex justify-between items-start gap-2">
+                                    <Badge className={`${categoryColors[event.category as keyof typeof categoryColors]} border-0 uppercase text-[10px]`}>
+                                        {event.category}
+                                    </Badge>
+                                </div>
+                                <CardTitle className="text-xl mt-3 text-[#1B365D]" style={{ fontFamily: 'Lora, serif' }}>
+                                    {event.title}
+                                </CardTitle>
+                            </CardHeader>
+
+                            <CardContent className="space-y-4 flex-grow">
+                                <div className="space-y-2">
+                                    <div className="flex items-center text-sm font-medium text-gray-700">
+                                        <Calendar className="h-4 w-4 mr-3 text-[#D4AF37]" />
+                                        {event.date}
+                                    </div>
+                                    <div className="flex items-center text-sm text-gray-600">
+                                        <Clock className="h-4 w-4 mr-3 text-gray-400" />
+                                        {event.time}
+                                    </div>
+                                    <div className="flex items-center text-sm text-gray-600">
+                                        <MapPin className="h-4 w-4 mr-3 text-gray-400" />
+                                        {event.location}
+                                    </div>
+                                </div>
+
+                                <p className="text-gray-600 text-sm leading-relaxed line-clamp-3">
+                                    {event.description}
+                                </p>
+                            </CardContent>
+
+                            <div className="p-6 pt-0 mt-auto">
+                                {event.isRegistrationOpen ? (
+                                    <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
+                                        Register Now
+                                        <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                    </Button>
+                                ) : (
+                                    <Button variant="secondary" disabled className="w-full bg-gray-100 text-gray-500">
+                                        Registration Opening Soon
+                                    </Button>
+                                )}
+                            </div>
+                        </Card>
+                    ))}
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Clock className="h-4 w-4 mr-2 text-primary" />
-                  {event.time}
+
+                {/* 2. Special Call-to-Action for General Convention or Registration Module */}
+                <div className="bg-[#1B365D] rounded-2xl p-8 md:p-12 text-white relative overflow-hidden shadow-2xl">
+                    <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                        <div className="text-center lg:text-left">
+                            <h3 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: 'Lora, serif' }}>
+                                Need a specific District schedule?
+                            </h3>
+                            <p className="text-white/80 max-w-xl">
+                                Access detailed itineraries, registration forms, and delegate information for Alachua-Central, South, and Suwannee-North.
+                            </p>
+                        </div>
+                        <div className="flex flex-wrap justify-center gap-4">
+                            <Link to="/AllDistricts">
+                            <Button size="lg" className="bg-[#D4AF37] hover:bg-[#B8941F] text-[#1B365D] border-0">
+                                District Toolkits
+                            </Button>
+                            </Link>
+                        </div>
+                    </div>
+                    {/* Decorative Background Elements */}
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#D4AF37]/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                 </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <MapPin className="h-4 w-4 mr-2 text-primary" />
-                  {event.location}
-                </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <Users className="h-4 w-4 mr-2 text-primary" />
-                  {event.attendees}
-                </div>
-                <p className="text-gray-600 text-sm">
-                  {event.description}
-                </p>
-                <Button variant="outline" size="sm" className="w-full mt-4">
-                  Learn More
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-        
-        <div className="text-center">
-          <Button size="lg" className="px-8">
-            View All Events
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
+            </div>
+        </section>
+    );
 }

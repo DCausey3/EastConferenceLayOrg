@@ -1,5 +1,5 @@
 import { Card, CardContent } from "./ui/card";
-import { Heart, Users, HandHeart,FileDown } from "lucide-react";
+import { FileDown } from "lucide-react";
 
 export function DocumentCenter() {
   return (
