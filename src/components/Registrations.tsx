@@ -24,7 +24,7 @@ export function Registrations() {
                         </p>
                     </div>
                     <Card className="overflow-hidden border-none shadow-2xl rounded-3xl">
-                        <div className="flex flex-row lg:flex-row">
+                        <div className="flex flex-col md:flex-row">
 
                             {/* LEFT SIDE — ALL INFORMATION */}
                             <div className="lg:w-1/2 bg-[#1B365D] p-8 md:p-12 text-white flex flex-col justify-between">
@@ -102,13 +102,14 @@ export function Registrations() {
                             </div>
 
                             {/* RIGHT SIDE — IMAGE ONLY */}
-                            <div className="lg:w-1/2 bg-gray-50 flex items-center justify-center p-8 md:p-12">
+                            <div className="lg:w-1/2 bg-gray-50 flex items-center justify-center p-6 md:p-12">
                                 <img
                                     src="/layorganizationflyer.png"
                                     alt="2026 Annual Lay Convention Flyer"
-                                    className="w-full max-w-md rounded-2xl shadow-2xl"
+                                    className="w-full lg:max-w-md rounded-2xl shadow-2xl"
                                 />
                             </div>
+
 
                         </div>
                     </Card>
