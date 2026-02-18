@@ -1,5 +1,7 @@
 import { Heart, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
 import eclLogo from "../assets/ECLLogo.png";
+import {HashLink} from "react-router-hash-link";
+import {Link} from "react-router-dom";
 
 export function Footer() {
   return (
@@ -42,11 +44,11 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="#home" className="text-gray-400 hover:text-white transition-colors">Home</a></li>
-              <li><a href="#about" className="text-gray-400 hover:text-white transition-colors">About Us</a></li>
-              <li><a href="#services" className="text-gray-400 hover:text-white transition-colors">Services</a></li>
-              <li><a href="#events" className="text-gray-400 hover:text-white transition-colors">Events</a></li>
-              <li><a href="#contact" className="text-gray-400 hover:text-white transition-colors">Contact</a></li>
+              <li><HashLink to="/#home" className="text-gray-400 hover:text-white transition-colors">Home</HashLink></li>
+              <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
+              <li><HashLink to="/#services" className="text-gray-400 hover:text-white transition-colors">Meetings</HashLink></li>
+              <li><HashLink to="/#events" className="text-gray-400 hover:text-white transition-colors">Events</HashLink></li>
+              <li><HashLink to="/#contact" className="text-gray-400 hover:text-white transition-colors">Contact</HashLink></li>
             </ul>
           </div>
           

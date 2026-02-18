@@ -22,6 +22,7 @@ import {AnalyticsTracker} from "./AnalyticsTracker";
 import {AllEvents} from "./components/AllEvents";
 import {EventAnnouncementModal} from "./EventModal";
 import {Registrations} from "./components/Registrations";
+import {ScrollToTop} from "./components/ScrollToTop";
 
 export default function App() {
 
@@ -32,10 +33,12 @@ export default function App() {
             <DevBanner />
             <Header />
             <EventAnnouncementModal />
+            <ScrollToTop />
 
 
             <main className="min-h-screen">
                 <Routes>
+
                     {/* Home Page */}
                     <Route
                         path="/"
