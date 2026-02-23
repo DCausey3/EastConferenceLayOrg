@@ -3,7 +3,7 @@ import { auth } from './auth/resource';
 import { data } from './data/resource';
 import { sendEmailFunc } from './functions/send-email/resource';
 import * as iam from 'aws-cdk-lib/aws-iam';
-import { sendSMSFunc } from './functions/send-sms/resource';
+//import { sendSMSFunc } from './functions/send-sms/resource';
 
 /**
  * @see https://docs.amplify.aws/react/build-a-backend/ to add storage, functions, and more
@@ -12,7 +12,7 @@ const backend = defineBackend({
     auth,
     data,
     sendEmailFunc,
-    sendSMSFunc
+   // sendSMSFunc
 });
 // Grant SES send permissions to your Lambda
 const sesPolicy = new iam.PolicyStatement({
