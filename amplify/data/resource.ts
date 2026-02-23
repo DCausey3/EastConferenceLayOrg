@@ -3,6 +3,7 @@ import { sendEmailFunc } from "../functions/send-email/resource";
 
 const schema = a.schema({
     // The main database for all retreat registrations
+
     RSVP: a.model({
         name: a.string().required(),
         email: a.string().required(),
