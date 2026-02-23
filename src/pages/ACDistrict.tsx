@@ -58,6 +58,9 @@ export function AlachuaCentral() {
             if (response.ok) alert("Message sent successfully!");
         } catch (error) {
             console.error("Error sending email", error);
+            alert("There was an error sending your message. Please try again.");
+        } finally {
+            setIsSubmitting(false); // Stop loading state regardless of outcome
         }
     };
     const heroImages = [
@@ -922,7 +925,7 @@ export function AlachuaCentral() {
                                         />
                                     </div>
                                     <Button type="submit" size="lg" className="w-full"  disabled={isSubmitting}>
-                                        {isSubmitting ? "Sending.." : "Message Sent!"}
+                                        {isSubmitting ? "Sending.." : "Send Message"}
                                     </Button>
                                 </form>
                             </CardContent>
