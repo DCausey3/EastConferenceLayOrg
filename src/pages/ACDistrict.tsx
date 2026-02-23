@@ -8,19 +8,6 @@ import {Input} from "../components/ui/input";
 import {Textarea} from "../components/ui/textarea";
 import {useEffect, useState} from "react";
 
-// Inside your Alachua Page component
-// const handleFormSubmit = async (formData) => {
-//     const payload = {
-//         ...formData,
-//         org: 'alachua' // This tells handle.ts which verified Gmail to use
-//     };
-//
-//     await fetch('/api/handle', {
-//         method: 'POST',
-//         body: JSON.stringify(payload)
-//     });
-// };
-
 export function AlachuaCentral() {
     useEffect(() => {
         document.title = "Alachua Central District | East Conference Lay";
@@ -57,7 +44,17 @@ export function AlachuaCentral() {
                 },
                 body: JSON.stringify(payload)
             });
-            if (response.ok) alert("Message sent successfully!");
+            if (response.ok) {
+                setFormData({
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    phone: '',
+                    subject: '',
+                    message: '',
+                });
+                alert("Message sent successfully!");
+            }
         } catch (error) {
             console.error("Error sending email", error);
             alert("There was an error sending your message. Please try again.");
