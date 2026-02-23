@@ -25,6 +25,7 @@ export function AlachuaCentral() {
     useEffect(() => {
         document.title = "Alachua Central District | East Conference Lay";
     }, []);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     // 1. Create the state for the form
     const [formData, setFormData] = useState({
         firstName: "",
@@ -897,7 +898,7 @@ export function AlachuaCentral() {
                                     </div>
                                     <div>
                                         <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                                            Phone (Optional)
+                                            Phone
                                         </label>
                                         <Input id="phone" type="tel" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} required/>
                                     </div>
@@ -920,8 +921,8 @@ export function AlachuaCentral() {
                                             required
                                         />
                                     </div>
-                                    <Button size="lg" className="w-full">
-                                        Send Message
+                                    <Button type="submit" size="lg" className="w-full"  disabled={isSubmitting}>
+                                        {isSubmitting ? "Sending.." : "Message Sent!"}
                                     </Button>
                                 </form>
                             </CardContent>

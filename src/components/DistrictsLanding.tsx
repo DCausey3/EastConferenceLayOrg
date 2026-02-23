@@ -270,16 +270,7 @@ export function DistrictsLanding() {
                                 <Link to="/">Learn About ECLO</Link>
                             </Button>
 
-                            <Button
-                                asChild
-                                size="lg"
-                                variant="outline"
-                                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-[#1B365D] text-base"
-                                style={{ fontFamily: 'Inter, sans-serif' }}
-                            >
-                                {/* Using a hash link if your contact section is on the home page */}
-                                <Link to="/#contact">Contact Us</Link>
-                            </Button>
+
                         </div>
                     </div>
                 </div>
