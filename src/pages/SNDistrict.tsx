@@ -9,17 +9,17 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "../components/ui/carousel";
+import {useEffect} from "react";
 
 export function SuwanneeNorthDistrict() {
+    useEffect(() => {
+        document.title = "Suwannee-North District | East Conference Lay";
+    }, []);
     const heroImages = [
         {
-            url: "https://images.unsplash.com/photo-1770097005909-97f7ac939dfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaHVyY2glMjBjaG9pciUyMGdvc3BlbHxlbnwxfHx8fDE3NzA1NzQ5MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-            alt: "Gospel choir"
+            url:"/SuwanneeNorth/SuwanneeNorthHero.jpg",
+            alt: "Meeting in church"
         },
-        {
-            url: "https://images.unsplash.com/photo-1729089049887-389a46c99546?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBwcmF5ZXIlMjBoYW5kcyUyMHRvZ2V0aGVyfGVufDF8fHx8MTc3MDU3NDkxOHww&ixlib=rb-4.1.0&q=80&w=1080",
-            alt: "Community prayer"
-        }
     ];
 
     const communityImages = [

@@ -6,11 +6,62 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "../components/ui/carousel";
 import {Input} from "../components/ui/input";
 import {Textarea} from "../components/ui/textarea";
+import {useEffect, useState} from "react";
+
+// Inside your Alachua Page component
+// const handleFormSubmit = async (formData) => {
+//     const payload = {
+//         ...formData,
+//         org: 'alachua' // This tells handle.ts which verified Gmail to use
+//     };
+//
+//     await fetch('/api/handle', {
+//         method: 'POST',
+//         body: JSON.stringify(payload)
+//     });
+// };
 
 export function AlachuaCentral() {
+    useEffect(() => {
+        document.title = "Alachua Central District | East Conference Lay";
+    }, []);
+    // 1. Create the state for the form
+    const [formData, setFormData] = useState({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: ""
+    });
+
+    // 2. Handle input changes
+    const handleChange = (e: { target: { id: any; value: any; }; }) => {
+        setFormData({ ...formData, [e.target.id]: e.target.value });
+    };
+
+    // 3. Update your submit function to use the state
+    const handleSubmit = async (e: { preventDefault: () => void; }) => {
+        e.preventDefault();
+        const payload = {
+            ...formData,
+            org: 'alachua' // This ensures it goes to alachuacentraldeistrict@gmail.com
+        };
+
+        try {
+            const response = await fetch('/api/handle', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (response.ok) alert("Message sent successfully!");
+        } catch (error) {
+            console.error("Error sending email", error);
+        }
+    };
     const heroImages = [
         {
-            url: "https://images.unsplash.com/photo-1644665680841-53ceab28d0bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaXZlcnNlJTIwcGVvcGxlJTIwY2h1cmNoJTIwZmVsbG93c2hpcHxlbnwxfHx8fDE3NzA1NzQ5MTZ8MA&ixlib=rb-4.1.0&",
+            url: "/ACLO/ACLOHero.jpg",
             alt: "Community fellowship"
         }
     ];
@@ -820,41 +871,41 @@ export function AlachuaCentral() {
                     <div className="lg:col-span-2">
                         <Card className="shadow-lg">
                             <CardHeader>
-                                <CardTitle>Send Us a Message</CardTitle>
+                                <CardTitle>Contact the Alachua Central District </CardTitle>
                             </CardHeader>
                             <CardContent>
-                                <form className="space-y-6">
+                                <form className="space-y-6" onSubmit={handleSubmit}>
                                     <div className="grid md:grid-cols-2 gap-4">
                                         <div>
                                             <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
                                                 First Name
                                             </label>
-                                            <Input id="firstName" placeholder="Your first name" />
+                                            <Input id="firstName" value={formData.firstName} onChange={handleChange} required />
                                         </div>
                                         <div>
                                             <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
                                                 Last Name
                                             </label>
-                                            <Input id="lastName" placeholder="Your last name" />
+                                            <Input id="lastName" value={formData.lastName} onChange={handleChange} required />
                                         </div>
                                     </div>
                                     <div>
                                         <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                                             Email
                                         </label>
-                                        <Input id="email" type="email" placeholder="your.email@example.com" />
+                                        <Input id="email" type="email" placeholder="your.email@example.com"  value={formData.email} onChange={handleChange} required/>
                                     </div>
                                     <div>
                                         <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
                                             Phone (Optional)
                                         </label>
-                                        <Input id="phone" type="tel" placeholder="(555) 123-4567" />
+                                        <Input id="phone" type="tel" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} required/>
                                     </div>
                                     <div>
                                         <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
                                             Subject
                                         </label>
-                                        <Input id="subject" placeholder="How can we help you?" />
+                                        <Input id="subject" placeholder="How can we get invovled?"  value={formData.subject} onChange={handleChange} required/>
                                     </div>
                                     <div>
                                         <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
@@ -864,6 +915,9 @@ export function AlachuaCentral() {
                                             id="message"
                                             placeholder="Tell us more about how we can help or what you'd like to know..."
                                             rows={6}
+                                            value={formData.message}
+                                            onChange={handleChange}
+                                            required
                                         />
                                     </div>
                                     <Button size="lg" className="w-full">

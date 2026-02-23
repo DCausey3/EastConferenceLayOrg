@@ -16,7 +16,7 @@ export function DistrictsLanding() {
             description: "Serving the heart of Central Florida with faith and dedication. Our district encompasses diverse communities committed to spiritual growth and community service.",
             coverage: ['Alachua', 'Columbia', 'Duval (portion)'],
             churches: 20,
-            image: "https://images.unsplash.com/photo-1644665680841-53ceab28d0bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaXZlcnNlJTIwcGVvcGxlJTIwY2h1cmNoJTIwZmVsbG93c2hpcHxlbnwxfHx8fDE3NzA1NzQ5MTZ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+            image: "/ACLO/ACLOHero.jpg"
         },
         {
             id: "south",
@@ -24,15 +24,15 @@ export function DistrictsLanding() {
             description: "United in faith across Northeast Florida. From Jacksonville to St. Augustine, we serve our communities with unwavering commitment to excellence and spiritual leadership.",
             coverage: ['Duval (Jacksonville)', 'St. Johns', 'Clay', 'Nassau', 'Flagler', 'Putnam'],
             churches: 8,
-            image: "https://images.unsplash.com/photo-1673062187663-26bf343b1a79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwQW1lcmljYW4lMjB3b3JzaGlwJTIwc2VydmljZXxlbnwxfHx8fDE3NzA1NzQ5MTd8MA&ixlib=rb-4.1.0&q=80&w=1080"
-        },
+            image:"/South/SouthDistrictHero.jpg"         },
         {
             id: "suwannee-north",
             name: "Suwannee-North District",
             description: "Building strong communities through faith in North Florida. We bring together rural and urban congregations in a shared mission of service and spiritual enrichment.",
             coverage: ['Suwannee', 'Hamilton', 'Lafayette', 'Baker', 'Bradford', 'Levy', 'Union', 'Dixie'],
             churches: 29,
-image:"https://images.unsplash.com/photo-1729089049887-389a46c99546?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb21tdW5pdHklMjBwcmF5ZXIlMjBoYW5kcyUyMHRvZ2V0aGVyfGVufDF8fHx8MTc3MDU3NDkxOHww&ixlib=rb-4.1.0&q=80&w=1080"        }
+            image: "/SuwanneeNorth/SuwanneeNorthHero.jpg"
+        }
     ];
 
     return (

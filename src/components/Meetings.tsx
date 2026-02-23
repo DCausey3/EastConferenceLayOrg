@@ -72,7 +72,7 @@ export function Meetings() {
 
         const meetings = fifthSundays.map((date) => ({
             title: "Quarterly 5th Sunday Lay Meeting",
-            date: date.toLocaleDateString(),
+            date: date.toDateString(),
             time: "3:00 PM", // manually adjust if needed
             location: "Host Church TBD",
             description:
