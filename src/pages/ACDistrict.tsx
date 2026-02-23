@@ -50,9 +50,11 @@ export function AlachuaCentral() {
         };
 
         try {
-            const response = await fetch('/api/handle', {
+            const response = await fetch('https://be66w66vol.execute-api.us-east-2.amazonaws.com/prod/handle', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(payload)
             });
             if (response.ok) alert("Message sent successfully!");

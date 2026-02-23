@@ -2,7 +2,7 @@
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 import type { Handler } from 'aws-lambda';
 
-const sesClient = new SESClient({ region: "us-east-1" });
+const sesClient = new SESClient({ region: "us-east-2" });
 
 // This is your "Logic" function
 const handleContactForm = async (body: any) => {
