@@ -587,19 +587,24 @@ export function AlachuaCentral() {
                     <div className="max-w-4xl mx-auto">
                         <Card>
                             <CardContent className="pt-6">
-                                <h2 className="text-3xl font-semibold mb-4 text-primary text-center">Welcome to Alachua-Central District</h2>
+                                <h2 className="text-3xl font-semibold mb-4 text-primary text-center">
+                                    Welcome to the Alachua-Central District
+                                </h2>
+
                                 <p className="text-gray-700 leading-relaxed mb-4">
-                                    Welcome to the Alachua-Central District of the East Conference Lay Organization! We are a vibrant community
-                                    of faithful believers committed to serving our Lord and our communities across Central and North Florida.
+                                    Welcome to the Alachua-Central District of the East Conference Lay Organization of the African Methodist Episcopal Church. We are a devoted body of laypersons committed to supporting the ministry of the Church, strengthening our congregations, and advancing the Kingdom of God through faithful service.
                                 </p>
+
                                 <p className="text-gray-700 leading-relaxed mb-4">
-                                    Our district encompasses the diverse communities of Alachua County, extending to Lake City, Ocala, Archer,
-                                    and portions of Duval County. We are united in our mission to spread the Gospel, support our local churches,
-                                    and make a positive impact through service and fellowship.
+                                    Serving the counties of Alachua, Columbia, and portions of Duval, our district stands united in purpose and mission. In the rich tradition of the AME Church, we are dedicated to educating and equipping the laity through the study of God’s Word, understanding of our Church doctrine and discipline, stewardship, evangelism, and active engagement in the life of the Church.
                                 </p>
+
+                                <p className="text-gray-700 leading-relaxed mb-4">
+                                    We believe that a knowledgeable and spiritually grounded laity strengthens the entire Connection. Through prayer, fellowship, leadership development, and community outreach, we seek to exemplify Christ-centered service and uphold the legacy of our foreparents who labored faithfully before us.
+                                </p>
+
                                 <p className="text-gray-700 leading-relaxed">
-                                    Whether you're a long-time member or new to our district, we invite you to join us in worship, service,
-                                    and community building. Together, we are stronger in faith and purpose.
+                                    Whether you are newly joining the Lay Organization or have served faithfully for many years, we greet you in Christian love. We invite you to grow with us, work with us, and continue steadfast in the faith as we press toward the mark for the prize of the high calling of God in Christ Jesus.
                                 </p>
                             </CardContent>
                         </Card>

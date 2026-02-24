@@ -42,14 +42,18 @@ export function SuwanneeNorthDistrict() {
     ];
 
     const officers = [
-        {position: "District President", name: "To Be Announced"},
-        {position: "Vice President", name: "To Be Announced"},
-        {position: "Secretary", name: "To Be Announced"},
-        {position: "Treasurer", name: "To Be Announced"}
+        {position: "District President", name: "Rhoshonda L. Herring"},
+        {position: "1st Vice President", name: "Gertie Johnson"},
+        {position: "2nd Vice President", name: "Laura Hamilton"},
+        {position: "3rd Vice President", name: "Bonnie Ward"},
+        {position: "Treasurer", name: "Robyne L. Edwards"},
+        {position: "Financial Secretary", name: "Gerald DeLoach"},
+        {position: "Director of Lay Activities", name: "Carolyn Y. Floyd"},
+        {position: "Director of Public Relations", name: "Carla F. Blalock"},
+        {position: "Young Adult Representative", name: "Garian Cason"}
     ];
 
     const churches = [
-        // existing entries …,
 
         {
             title: "Greater Grant Memorial AME, Jacksonville",
@@ -127,16 +131,16 @@ export function SuwanneeNorthDistrict() {
 
     const events = [
         {
-            title: "Monthly District Meeting",
-            date: "First Saturday of each month",
-            time: "10:00 AM",
-            location: "Rotating among district churches"
+            title: "Next Meeting",
+            date: "Thursday, March 19, 2026",
+            time: "7:00 PM",
+            location: "Virtual"
         },
         {
-            title: "Quarterly Fellowship",
-            date: "Quarterly",
-            time: "3:00 PM",
-            location: "To Be Announced"
+            title: "Election Date",
+            date: "Tuesday, April 7, 2026",
+            time: "7:30 PM",
+            location: "Virtual"
         }
     ];
 
@@ -384,7 +388,7 @@ export function SuwanneeNorthDistrict() {
                                          gap: '0.5rem',
                                          justifyContent: 'center'
                                      }}>
-                                    {['Suwannee', 'Baker', 'Bradford', 'Hamilton', 'Lafayette','Nassau','Union'].map((county) => (
+                                    {['Suwannee', 'Duval(portion)', 'Bradford', 'Hamilton','Nassau','Union'].map((county) => (
                                         <span
                                             key={county}
                                             className="px-3 py-1 bg-secondary text-primary text-sm rounded-full border border-primary/20"
@@ -407,17 +411,23 @@ export function SuwanneeNorthDistrict() {
                         <Card>
                             <CardContent className="pt-6">
                                 <h2 className="text-3xl font-semibold mb-4 text-primary text-center">
-                                    Welcome to Suwannee-North District</h2>
-                                <p className="text-gray-700 leading-relaxed mb-4">
-                                    Welcome to the Suwannee-North District of the East Conference Lay Organization! We are a dedicated community of faith serving the beautiful Suwannee and Northern regions, united in our commitment to Christ and to one another.
+                                    Welcome to the Suwannee-North District
+                                </h2>
 
-
-                                </p>
                                 <p className="text-gray-700 leading-relaxed mb-4">
-                                    Our district represents a diverse collection of churches and communities, all working together to advance the Gospel and make a meaningful impact in the lives of those we serve. Through prayer, worship, and active service, we strive to be beacons of hope and love in our region.
+                                    Welcome to the Suwannee-North District of the East Conference Lay Organization of the African Methodist Episcopal Church. We are a body of committed laypersons called to support the ministry of the Church, uphold its doctrine and discipline, and labor faithfully in the vineyard of our Lord.
                                 </p>
+
+                                <p className="text-gray-700 leading-relaxed mb-4">
+                                    In the proud tradition of the AME Church, we are dedicated to educating, training, and empowering the laity for effective Christian service. Through study of the Word of God, understanding of our Church polity, stewardship, evangelism, and active participation in the life of the Church, we seek to strengthen both our local congregations and the connectional body.
+                                </p>
+
+                                <p className="text-gray-700 leading-relaxed mb-4">
+                                    We believe that an informed and spiritually grounded laity is essential to the growth, unity, and mission of the Church. Through prayer, fellowship, and service, we strive to exemplify Christ-like leadership and to advance the Kingdom of God throughout our district and beyond.
+                                </p>
+
                                 <p className="text-gray-700 leading-relaxed">
-                                    Whether you are visiting for the first time or have been part of our district family for years, we are glad you're here. Join us as we continue to grow in faith and service together.
+                                    Whether you are newly joining the Lay Organization or have labored faithfully for many years, we greet you with Christian love. We invite you to grow with us, serve with us, and stand united as we continue to carry out the great commission entrusted to the Church.
                                 </p>
                             </CardContent>
                         </Card>
