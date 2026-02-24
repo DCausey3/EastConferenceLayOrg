@@ -3,8 +3,59 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import {useState} from "react";
 
 export function Contact() {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    // 1. Create the state for the form
+    const [formData, setFormData] = useState({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: ""
+    });
+
+    // 2. Handle input changes
+    const handleChange = (e: { target: { id: any; value: any; }; }) => {
+        setFormData({ ...formData, [e.target.id]: e.target.value });
+    };
+
+    // 3. Update your submit function to use the state
+    const handleSubmit = async (e: { preventDefault: () => void; }) => {
+        e.preventDefault();
+        const payload = {
+            ...formData,
+            org: 'east' // This ensures it goes to alachuacentraldeistrict@gmail.com
+        };
+
+        try {
+            const response = await fetch('https://be66w66vol.execute-api.us-east-2.amazonaws.com/prod/handle', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+            if (response.ok) {
+                setFormData({
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    phone: '',
+                    subject: '',
+                    message: '',
+                });
+                alert("Message sent successfully!");
+            }
+        } catch (error) {
+            console.error("Error sending email", error);
+            alert("There was an error sending your message. Please try again.");
+        } finally {
+            setIsSubmitting(false); // Stop loading state regardless of outcome
+        }
+    };
   return (
     <section id="contact" className="py-20 bg-white">
       <div className="container mx-auto px-4">
@@ -22,41 +73,41 @@ export function Contact() {
           <div className="lg:col-span-2">
             <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle>Send Us a Message</CardTitle>
+                <CardTitle>Send East Conference Lay a Message</CardTitle>
               </CardHeader>
               <CardContent>
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
                         First Name
                       </label>
-                      <Input id="firstName" placeholder="Your first name" />
+                      <Input id="firstName" value={formData.firstName} onChange={handleChange} placeholder="Your first name" required/>
                     </div>
                     <div>
                       <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
                         Last Name
                       </label>
-                      <Input id="lastName" placeholder="Your last name" />
+                      <Input id="lastName" placeholder="Your last name" value={formData.lastName} onChange={handleChange} required />
                     </div>
                   </div>
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
                       Email
                     </label>
-                    <Input id="email" type="email" placeholder="your.email@example.com" />
+                    <Input id="email" type="email" placeholder="your.email@example.com" value={formData.email} onChange={handleChange} required/>
                   </div>
                   <div>
                     <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                      Phone (Optional)
+                      Phone
                     </label>
-                    <Input id="phone" type="tel" placeholder="(555) 123-4567" />
+                    <Input id="phone" type="tel" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} required />
                   </div>
                   <div>
                     <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
                       Subject
                     </label>
-                    <Input id="subject" placeholder="How can we help you?" />
+                      <Input id="subject" placeholder="How can we get invovled?"  value={formData.subject} onChange={handleChange} required/>
                   </div>
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
@@ -66,10 +117,13 @@ export function Contact() {
                       id="message" 
                       placeholder="Tell us more about how we can help or what you'd like to know..."
                       rows={6}
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
                     />
                   </div>
-                  <Button size="lg" className="w-full">
-                    Send Message
+                  <Button type="submit" size="lg" className="w-full"  disabled={isSubmitting}>
+                      {isSubmitting ? "Sending.." : "Send Message"}
                   </Button>
                 </form>
               </CardContent>

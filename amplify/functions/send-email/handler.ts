@@ -7,7 +7,7 @@ const sesClient = new SESClient({ region: "us-east-2" });
 // This is your "Logic" function
 const handleContactForm = async (body: any) => {
     const orgEmailMap: Record<string, string> = {
-        east: "11eastconf@gmail.com",
+        east: "Eastconlay@gmail.com",
         alachua: "alachuacentraldistrictlay@gmail.com",
         south: "contact@southdistrict.org",
         suwannee: "contact@suwanneenorth.org"
@@ -26,7 +26,7 @@ const handleContactForm = async (body: any) => {
     const districtName = orgNameMap[org] || "East Conference Lay Organization";
 
     const params = {
-        Source: officeEmail,
+        Source: `"${districtName}" <info@eastconferencelay.org>`,
         Destination: {
             ToAddresses: [email],
             CcAddresses: [officeEmail]
