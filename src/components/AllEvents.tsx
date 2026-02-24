@@ -230,7 +230,7 @@ export function AllEvents() {
                     <Info className="mx-auto h-8 w-8 text-[#D4AF37] mb-4" />
                     <h3 className="text-xl font-bold text-[#1B365D] mb-2">Missing an Event?</h3>
                     <p className="text-gray-600 mb-6">If your local church or district has an event that needs to be added to the conference calendar, please contact the PR committee.</p>
-                    <HashLink to="#contact" >
+                    <HashLink to="/#contact" >
                     <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white">
                         Submit Event Details
                     </Button>
