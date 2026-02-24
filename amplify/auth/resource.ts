@@ -12,9 +12,9 @@ export const auth = defineAuth({
     senders: {
         email: {
             // IMPORTANT: This email must have a "Verified" status in SES
-            fromEmail: "info@eastconferencelay.org",
+            fromEmail: "alachuacentraldistrictlay@gmail.com",
             fromName: "East Conference Lay Organization",
-            replyTo: "info@eastconferencelay.org"
+            replyTo: "Eastconlay@gmail.com"
         },
     },
     groups: ["ADMINS", "DISTRICT_LEADERS"],

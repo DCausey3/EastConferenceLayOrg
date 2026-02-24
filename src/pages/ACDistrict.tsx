@@ -365,12 +365,12 @@ export function AlachuaCentral() {
                 time: "TBD",
                 location: "TBD"
             },
-            {
-                title: "Quarterly Fellowship",
-                date: "Quarterly",
-                time: "3:00 PM",
-                location: "To Be Announced"
-            }
+            // {
+            //     title: "Quarterly Fellowship",
+            //     date: "Quarterly",
+            //     time: "3:00 PM",
+            //     location: "To Be Announced"
+            // }
         ];
 
     return (
