@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import {Calendar, MapPin,Map, Info} from "lucide-react";
+import {Calendar, MapPin,Map, Info, Link} from "lucide-react";
 import {HashLink} from "react-router-hash-link";
 
 export function AllEvents() {
@@ -17,6 +17,18 @@ export function AllEvents() {
             description: "Executive leadership planning session for the 11th Episcopal District Lay Organization.",
             isRegistrationOpen: false,
             featured: false
+        },
+        {
+            title: "East Conference Convention",
+            date: "March 13-14, 2026",
+            month: "March",
+            time: "TBD",
+            location: "New Mt. Moriah AME Church 880 Melson Ave Jacksonville, FL 32254 ",
+            category: "Conference",
+            host: "East Conference",
+            description: "An action-packed convention filled with powerful worship, impactful training, and an exclusive fireside chat with presiding elders.",
+            isRegistrationOpen: true,
+            featured: true
         },
         {
             title: "11th Episcopal District Lay Retreat",
@@ -211,12 +223,14 @@ export function AllEvents() {
                                         </CardContent>
 
                                         <div className="p-6 pt-0 mt-auto">
+                                            <Link to="/Registration">
                                             <Button
                                                 className={`w-full rounded-full ${event.isRegistrationOpen ? 'bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D]' : 'bg-gray-100 text-gray-400'}`}
                                                 disabled={!event.isRegistrationOpen}
                                             >
                                                 {event.isRegistrationOpen ? "Register Now" : "Coming Soon"}
                                             </Button>
+                                            </Link>
                                         </div>
                                     </Card>
                                 ))}

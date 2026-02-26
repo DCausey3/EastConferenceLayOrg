@@ -22,6 +22,19 @@ export function Events() {
             featured: false
         },
         {
+            title: "East Conference Convention",
+            date: "March 13-14, 2026",
+            startDate: "2026-03-13",
+            month: "March",
+            time: "TBD",
+            location: "New Mt. Moriah AME Church 880 Melson Ave Jacksonville, FL 32254 ",
+            category: "Conference",
+            host: "East Conference",
+            description: "An action-packed convention filled with powerful worship, impactful training, and an exclusive fireside chat with presiding elders.",
+            isRegistrationOpen: true,
+            featured: true
+        },
+        {
             title: "11th Episcopal District Lay Retreat",
             date: "February 27-28, 2026",
             startDate: "2026-02-27",
@@ -233,10 +246,12 @@ export function Events() {
 
                             <div className="p-6 pt-0 mt-auto">
                                 {event.isRegistrationOpen ? (
+                                    <Link to="/Registration">
                                     <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
                                         Register Now
                                         <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
                                     </Button>
+                                    </Link>
                                 ) : (
                                     <Button variant="secondary" disabled className="w-full bg-gray-100 text-gray-500">
                                         Registration Opening Soon
