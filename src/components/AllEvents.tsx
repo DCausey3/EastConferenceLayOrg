@@ -1,7 +1,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import {Calendar, MapPin,Map, Info, Link} from "lucide-react";
+import {Link} from "react-router-dom";
+import {Calendar, MapPin,Map, Info} from "lucide-react";
 import {HashLink} from "react-router-hash-link";
 
 export function AllEvents() {
