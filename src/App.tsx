@@ -30,7 +30,6 @@ export default function App() {
     return (
         <Router>
             <AnalyticsTracker />
-            <DevBanner />
             <Header />
             <EventAnnouncementModal />
             <ScrollToTop />
