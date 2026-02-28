@@ -4,80 +4,269 @@ import {Link} from "react-router-dom";
 import "./eastconferencechurchs.css";
 
 export function EastConferenceChurchs() {
+
     const suwanneeNorthServices = [
-        // existing entries …,
-
         {
-            title: "Greater Grant Memorial AME, Jacksonville",
-            time: "",
+            title: "Greater Grant Memorial AME",
             location: "5533 Gilchrist Rd, Jacksonville, FL 32219",
-            description: ""
+            serviceTime: "Sun: 10:30 AM",
+            bibleStudy: "Sun: 9:00 AM",
+            pastor: "Rev. Tan C. Moss",
+            website: "https://greatergrantmemorialamec.flocknote.com/",
+            description: "Focuses on community outreach and spiritual growth."
         },
         {
-            title: "Historic Mount Zion AME, Jacksonville",
-            time: "",
-            location: "201 E Beaver St, Jacksonville, FL 32202",  // from Wikipedia :contentReference[oaicite:0]{index=0}
-            description: ""
+            title: "Historic Mount Zion AME",
+            location: "201 E Beaver St, Jacksonville, FL 32202",
+            serviceTime: "Sun: 10:00 AM",
+            bibleStudy: "Wed: 10:00 AM",
+            pastor: "Rev. Victor D. Cole",
+            website: "https://www.hmzjax.org/",
+            description: "Historic AME church; Bible Discovery at 8:30 AM."
         },
         {
-            title: "Greater Payne AME, Jacksonville",
-            time: "",
-            location: "1230 Claudia Spencer St, Jacksonville, FL 32206",  // from Greater Payne website :contentReference[oaicite:1]{index=1}
-            description: ""
+            title: "Greater Payne AME",
+            location: "1230 Claudia Spencer St, Jacksonville, FL 32206",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Melvin Mobley",
+            website: "",
+            description: "Active community worship in the Eastside neighborhood."
         },
         {
-            title: "Mother Midway AME, Jacksonville",
-            time: "",
-            location: "1456 Van Buren St, Jacksonville, FL 32206",  // from Visit Jacksonville / MapQuest :contentReference[oaicite:2]{index=2}
-            description: ""
+            title: "Mother Midway AME",
+            location: "1456 Van Buren St, Jacksonville, FL 32206",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 7:00 PM",
+            pastor: "Rev. Louis C. Kirkland",
+            website: "https://www.mothermidwayamechurch.org/",
+            description: "The first AME church established in Florida."
         },
         {
-            title: "New Fountain Chapel AME, Jacksonville",
-            time: "",
-            location: "737 Jessie St, Jacksonville, FL 32206",  // from HolyConnection / MapQuest :contentReference[oaicite:3]{index=3}
-            description: ""
+            title: "New Fountain Chapel AME",
+            location: "737 Jessie St, Jacksonville, FL 32206",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:30 PM",
+            pastor: "Rev. Jerome G. Hill",
+            website: "",
+            description: "Dedicated to local ministry and biblical teaching."
         },
         {
-            title: "Mount Zion AME, Lawtey",
-            time: "",
-            location: "2229 Lake St, Lawtey, FL 32058",  // from Shepherd’s Stream directory :contentReference[oaicite:4]{index=4}
-            description: ""
+            title: "Saint Andrew AME",
+            location: "125 9th St S, Jacksonville Beach, FL 32250",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 7:00 PM",
+            pastor: "Rev. Dr. Michael Bell",
+            website: "",
+            description: "Serving the beach community for over a century."
         },
         {
-            title: "Saint Andrew AME, Jacksonville Beach",
-            time: "",
-            location: "125 9th St S, Jacksonville Beach, FL 32250",  // MapQuest / directory :contentReference[oaicite:5]{index=5}
-            description: ""
+            title: "Mount Olive AME",
+            location: "841 Franklin St, Jacksonville, FL 32206",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:30 PM",
+            pastor: "Rev. Dr. Lee E. Harris",
+            website: "",
+            description: "A staple of the Jacksonville East Conference."
         },
         {
-            title: "Greater New Bethel AME, Live Oak",
-            time: "",
-            location: "524 Lisle St, Live Oak, FL 32064",  // from Florida business filings :contentReference[oaicite:6]{index=6}
-            description: ""
+            title: "Union Community AME",
+            location: "5020 Shannon Ridge Dr, Jacksonville, FL 32277",
+            serviceTime: "Sun: 10:00 AM",
+            bibleStudy: "Wed: 7:00 PM",
+            pastor: "Rev. Dr. David W. Green Sr.",
+            website: "https://www.ucame.org/",
+            description: "A community-focused church in the Arlington area."
         },
-
-        // For the remaining churches, location is currently unknown / not reliably verified:
-        { title: "Ebenezer AME, Live Oak", time: "", location: "", description: "" },
-        { title: "Roberts Mount Pisgah AME, Atlantic Beach", time: "", location: "", description: "" },
-        { title: "Mount Olive AME, Jacksonville", time: "", location: "", description: "" },
-        { title: "Bethlehem AME, McAlpin", time: "", location: "", description: "" },
-        { title: "Macedonia AME, Fernandina Beach", time: "", location: "", description: "" },
-        { title: "Mount Pisgah AME, Starke", time: "", location: "", description: "" },
-        { title: "New Bethel AME, Jasper", time: "", location: "", description: "" },
-        { title: "Bethel AME, Jennings", time: "", location: "", description: "" },
-        { title: "New Bethel AME, White Springs", time: "", location: "", description: "" },
-        { title: "Union Community AME, Jacksonville", time: "", location: "", description: "" },
-        { title: "New Bethel AME, Callahan", time: "", location: "", description: "" },
-        { title: "New Bethel AME, Jacksonville", time: "", location: "", description: "" },
-        { title: "Allen Chapel AME, Live Oak", time: "", location: "", description: "" },
-        { title: "Prince Chapel AME, Fernandina Beach", time: "", location: "", description: "" },
-        { title: "Greater Allen Chapel AME, Starke", time: "", location: "", description: "" },
-        { title: "Mount Zion Olive AME, Live Oak", time: "", location: "", description: "" },
-        { title: "Mount Pleasant AME, Jasper", time: "", location: "", description: "" },
-        { title: "Saint James AME, Live Oak", time: "", location: "", description: "" },
-        { title: "Saint James AME, Lake Butler", time: "", location: "", description: "" },
-        { title: "Fort Union AME, Live Oak", time: "", location: "", description: "" },
-        { title: "Collins Chapel AME, Baldwin", time: "", location: "", description: "" }
+        {
+            title: "New Bethel AME (Jacksonville)",
+            location: "1232 Tyler St, Jacksonville, FL 32209",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Kim L. Shackleford",
+            website: "",
+            description: "Focused on spiritual development and fellowship."
+        },
+        {
+            title: "Roberts Mount Pisgah AME",
+            location: "115 5th St, Atlantic Beach, FL 32233",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Dr. Nathaniel Moore",
+            website: "",
+            description: "Providing spiritual guidance to the Atlantic Beach community."
+        },
+        {
+            title: "New Bethel AME (Callahan)",
+            location: "45037 Landfill Rd, Callahan, FL 32011",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 7:00 PM",
+            pastor: "Rev. Dr. Michael Bell",
+            website: "",
+            description: "Nassau County ministry under the East Conference."
+        },
+        {
+            title: "Greater Allen Chapel AME",
+            location: "746 Pine St, Starke, FL 32091",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Tue: 10:00 AM",
+            pastor: "Rev. Cheryl P. Wilcox",
+            website: "",
+            description: "Part of the Alachua Central District."
+        },
+        {
+            title: "Mount Pisgah AME (Starke)",
+            location: "321 S Water St, Starke, FL 32091",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. James Matthew",
+            website: "",
+            description: "Rooted in the Starke community."
+        },
+        {
+            title: "Mount Zion AME (Lawtey)",
+            location: "2229 Lake St, Lawtey, FL 32058",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Jeanette G. Sapp",
+            website: "",
+            description: "Serving the Lawtey and Bradford County area."
+        },
+        {
+            title: "Collins Chapel AME",
+            location: "630 Marion St, Baldwin, FL 32234",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 12:00 PM",
+            pastor: "Rev. Dr. Lonnie F. Smith",
+            website: "",
+            description: "Mid-day Bible study and Sunday worship in Baldwin."
+        },
+        {
+            title: "Saint James AME (Lake Butler)",
+            location: "2905 SW 2nd Ave, Lake Butler, FL 32054",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. David Shakespeare",
+            website: "",
+            description: "Dedicated to rural ministry and fellowship."
+        },
+        {
+            title: "Macedonia AME",
+            location: "202 S 9th St, Fernandina Beach, FL 32034",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 7:00 PM",
+            pastor: "Rev. Dr. Anthony Daniel",
+            website: "https://www.macedoniaame.com/",
+            description: "A historic beacon in Fernandina Beach."
+        },
+        {
+            title: "Prince Chapel AME",
+            location: "95189 S Hendrix Rd, Fernandina Beach, FL 32034",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:30 PM",
+            pastor: "Rev. Dr. Jeanette Sapp (Interim)",
+            website: "",
+            description: "Located in the Amelia City area."
+        },
+        {
+            title: "Greater New Bethel AME (Live Oak)",
+            location: "524 Lisle St, Live Oak, FL 32064",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:30 PM",
+            pastor: "Rev. Gene Speight",
+            website: "",
+            description: "A cornerstone of the Suwannee North District."
+        },
+        {
+            title: "Allen Chapel AME (Live Oak)",
+            location: "204 Parshley St SW, Live Oak, FL 32064",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Alfonso Heath",
+            website: "",
+            description: "Focuses on traditional worship and youth outreach."
+        },
+        {
+            title: "Ebenezer AME (Live Oak)",
+            location: "508 SW 11th St, Live Oak, FL 32064",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Shirley Myrick",
+            website: "",
+            description: "Part of the Suwannee North cluster."
+        },
+        {
+            title: "Mount Zion Olive AME",
+            location: "13576 80th St, Live Oak, FL 32060",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Thu: 6:00 PM",
+            pastor: "Rev. Dr. S. J. Speight",
+            website: "",
+            description: "Serving rural Suwannee County."
+        },
+        {
+            title: "Fort Union AME",
+            location: "12848 105th Dr, Live Oak, FL 32060",
+            serviceTime: "Sun: 9:30 AM",
+            bibleStudy: "Tue: 6:00 PM",
+            pastor: "Rev. David Shakespeare",
+            website: "",
+            description: "Early morning service and community prayer."
+        },
+        {
+            title: "Saint James AME (Live Oak)",
+            location: "12140 CR 136, Live Oak, FL 32060",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:30 PM",
+            pastor: "Rev. Ernestine Marshall",
+            website: "",
+            description: "Traditional Suwannee District church."
+        },
+        {
+            title: "New Bethel AME (Jasper)",
+            location: "604 SW 6th Ave, Jasper, FL 32052",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Gene Speight",
+            website: "",
+            description: "Located in Hamilton County."
+        },
+        {
+            title: "Mount Pleasant AME",
+            location: "6986 SE CR 152, Jasper, FL 32052",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 5:00 PM",
+            pastor: "Rev. Dr. S. J. Speight",
+            website: "",
+            description: "Rural Jasper congregation."
+        },
+        {
+            title: "Bethel AME (Jennings)",
+            location: "501 W Orange Ave, Jennings, FL 32053",
+            serviceTime: "Sun: 9:50 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Ernestine Marshall",
+            website: "",
+            description: "Serving the community near the Florida-Georgia line."
+        },
+        {
+            title: "New Bethel AME (White Springs)",
+            location: "16581 SE 113th Blvd, White Springs, FL 32096",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Dr. S. J. Speight",
+            website: "",
+            description: "Spiritual beacon in White Springs."
+        },
+        {
+            title: "Bethlehem AME (McAlpin)",
+            location: "16428 Bethlehem Ave, McAlpin, FL 32062",
+            serviceTime: "Sun: 11:00 AM",
+            bibleStudy: "Wed: 6:00 PM",
+            pastor: "Rev. Alfonso Heath",
+            website: "",
+            description: "Small, dedicated community of believers in McAlpin."
+        }
     ];
     const southDistrict = [
         {
@@ -164,153 +353,163 @@ export function EastConferenceChurchs() {
             title: "St. Paul AME, Jacksonville",
             location: "6910 New Kings Road, Jacksonville, FL 32219",
             pastor: "Rev. Dr. Willie N. Barnes, Jr.",
-            time: "9:30am EST Sunday Online and in-person",
+            time: "Sun: 9:30 AM (In-person & Online)",
             website: "https://stpaulamejax.com/",
-            description: "Bible Study\n" +
-                "\n" +
-                "Wednesdays at 12pm\n" +
-                "\n" +
-                "1st Wednesdays 7pm\n" +
-                "\n" +
-                "(October-May)"
+            description: "Bible Study: Wednesdays at 12 PM; 1st Wednesdays at 7 PM (Oct-May)."
         },
         {
             title: "Greater Bethel AME, Gainesville",
             location: "701 SE 43rd St, Gainesville, FL 32641",
             pastor: "Rev. Ron Rawls",
-            time: "10:45am EST Sunday Online and in-person",
+            time: "Sun: 10:45 AM (In-person & Online)",
             website: "https://www.gbgville.com/",
-            description: ""
+            description: "Bible Study: Wednesdays at 6:30 PM."
         },
-
         {
             title: "New Bethel AME-Tyler Street, Jacksonville",
             location: "1231 Tyler St, Jacksonville, FL 32209",
-            pastor:"Rev. Dr. Helen D. Jackson",
-            time: "",
-            description: ""
+            pastor: "Rev. Dr. Helen D. Jackson",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/NewBethelTyler/",
+            description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
             title: "New Mount Moriah AME, Jacksonville",
             location: "880 Melson Ave, Jacksonville, FL 32254",
-            pastor:"Rev. Sha'Reff A. Rashad",
-            time: "",
-            description: ""
+            pastor: "Rev. Sha'Reff A. Rashad",
+            time: "Sun: 11:00 AM",
+            website: "https://www.newmtmoriahjax.com/",
+            description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
             title: "New Mount Pisgah AME, Lake City",
-            location: "345 NE Washington Street, Lake City, Fl 32055",
+            location: "345 NE Washington Street, Lake City, FL 32055",
             pastor: "Rev. Jon A. Ingraham",
-            time: "",
-            description: ""
+            time: "Sun: 10:00 AM",
+            website: "https://www.facebook.com/nmpamelc/",
+            description: "Bible Study: Tuesdays at 6:00 PM."
         },
         {
             title: "Mount Olive AME, Gainesville",
             location: "721 SE 8th Street, Gainesville, FL 32601",
-            pastor:"Rev. John D. Williams, Sr.",
-            time: "",
-            description: ""
+            pastor: "Rev. John D. Williams, Sr.",
+            time: "Sun: 11:00 AM",
+            website: "https://www.mtoliveamegainesville.org/",
+            description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
             title: "Allen Chapel AME-Swan Street, Jacksonville",
-            location: "1529 Swan Street, Jacksonville, FL 32205 ",
+            location: "1529 Swan Street, Jacksonville, FL 32205",
             pastor: "Rev. Dr. Leslie C. Washington",
-            time: "",
-            description: ""
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/allenchapelswanst/",
+            description: "Bible Study: Wednesdays at 12:00 PM."
         },
         {
             title: "New Saint James AME, Jacksonville",
             location: "2128 Forest Street, Jacksonville, FL 32204",
-            pastor:"TBD",
-            time: "",
-            description: ""
+            pastor: "Rev. Dr. Kimberly L. Shackleford",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:30 PM."
         },
         {
             title: "Mount Zion AME, Hawthorne",
-            location: "7220 SE 225th Terrace,Hawthorne,FL 32640 ",
-            pastor:"Rev. Carl L. Smart",
-            time: "",
-            description: ""
+            location: "7220 SE 225th Terrace, Hawthorne, FL 32640",
+            pastor: "Rev. Carl L. Smart",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
             title: "Bethel AME, Lake City",
-            location: "838 SW 242 A ,Lake City, FL 32025 ",
-            pastor:"Rev. Jessie L. Steele",
-            time: "",
-            description: ""
+            location: "838 SW 242 A, Lake City, FL 32025",
+            pastor: "Rev. Jessie L. Steele",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
             title: "Union AME, Lake City",
             location: "357 NW Queen Rd, Lake City, FL 32055",
-            pastor:"Rev. Raynetta L. Pandley",
-            time: "",
-            description: ""
+            pastor: "Rev. Raynetta L. Pandley",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
             title: "Atlas AME, Gainesville",
-            location: "19917 NE 13th St, Gainesville, FL 32602",
+            location: "19917 NE 13th St, Gainesville, FL 32609",
             pastor: "Rev. George C. Pratt",
-            time: "",
-            description: ""
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Thursdays at 6:00 PM."
         },
         {
             title: "Mount Olive AME, Evinston",
             location: "8216 SE 185th Ave, Evinston, FL 32633",
             pastor: "Rev. David W. Green, Jr.",
-            time: "",
-            description: ""
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/mtoliveamechurch.evinston/",
+            description: "Bible Study: Tuesdays at 6:30 PM."
         },
         {
             title: "AME Church of the Master, Jacksonville",
             location: "5637 Vernon Rd, Jacksonville, FL 32209",
             pastor: "Rev. Lavern D. Glasco",
-            time: "",
-            description: ""
+            time: "Sun: 10:00 AM",
+            website: "https://www.churchofthemasteramej.com/",
+            description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
             title: "Allen Chapel AME, High Springs",
-            location: "10 SE MLK Drive, High Springs, FL",
-            pastor: "Rev. Brenda D. McCaslin ",
-            time: "",
-            description: ""
+            location: "10 SE MLK Drive, High Springs, FL 32643",
+            pastor: "Rev. Brenda D. McCaslin",
+            time: "Sun: 11:00 AM (1st & 3rd Sundays)",
+            website: "",
+            description: "Part of a circuit with Bethel Lacrosse."
         },
         {
             title: "Saint Luke AME, Alachua",
-            location: "14950 MLK Blvd. Alachua,Fl. 32615 ",
+            location: "14950 MLK Blvd. Alachua, FL 32615",
             pastor: "Rev. Dr. Debra W. King",
-            time: "",
-            description: ""
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/SaintLukeAlachua/",
+            description: "Bible Study: Wednesdays at 6:30 PM."
         },
         {
             title: "Bethel AME, Lacrosse",
-            location: "670 Water Oak Avenue LaCrosse,Fl. 32658 ",
+            location: "670 Water Oak Avenue, LaCrosse, FL 32658",
             pastor: "Rev. Brenda D. McCaslin",
-            time: "",
-            description: ""
+            time: "Sun: 11:00 AM (2nd & 4th Sundays)",
+            website: "",
+            description: "Circuit church; rotates with Allen Chapel High Springs."
         },
         {
             title: "Mount Tabor AME, Lake City",
-            location: "519 SW L M Aaron Drive Lake City,Fl.32056",
-            pastor: "TBD",
-            time: "",
-            description: ""
+            location: "519 SW L M Aaron Drive, Lake City, FL 32056",
+            pastor: "Rev. Dr. Nathaniel Moore",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
             title: "Saint Paul AME Windsor, Gainesville",
-            location: "CR 1474 93 93 132 Terrace Gainesville,Fl. 32666 ",
+            location: "13200 SE CR 1474, Hawthorne, FL 32640",
             pastor: "Rev. John E. Brown",
-            time: "",
-            description: ""
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Community focused rural ministry."
         },
         {
             title: "Mount Pisgah AME, Archer",
-            location: "",
-            pastor: "Rev. Michelle Smith-Barton ",
-            time: "",
-            description: ""
+            location: "12351 SW State Rd 45, Archer, FL 32618",
+            pastor: "Rev. Michelle Smith-Barton",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/mtpisgahamearcher/",
+            description: "Bible Study: Wednesdays at 6:00 PM."
         }
     ];
-
     function DistrictSection({ title, churches, link }: {
         title: string;
         churches: any[];

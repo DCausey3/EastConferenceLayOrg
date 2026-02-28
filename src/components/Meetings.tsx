@@ -5,44 +5,6 @@ import { Clock, MapPin, Calendar } from "lucide-react";
 export function Meetings() {
     const year = new Date().getFullYear();
     const fifthSundays = getFifthSundays(year);
-  const services = [
-    {
-      title: "Sunday Worship Service",
-      time: "10:00 AM - 11:30 AM",
-      location: "Main Sanctuary",
-      description: "Join us for our weekly worship service with inspiring messages, beautiful music, and fellowship."
-    },
-    {
-      title: "Bible Study Groups",
-      time: "Wednesdays 7:00 PM",
-      location: "Fellowship Hall",
-      description: "Deep dive into Scripture with guided study groups for all levels of biblical knowledge."
-    },
-    {
-      title: "Youth Ministry",
-      time: "Fridays 6:00 PM",
-      location: "Youth Center",
-      description: "Engaging programs for teenagers focusing on faith development and community building."
-    },
-    {
-      title: "Children's Sunday School",
-      time: "Sundays 9:00 AM",
-      location: "Education Wing",
-      description: "Age-appropriate lessons and activities helping children learn about faith and values."
-    },
-    {
-      title: "Community Outreach",
-      time: "Saturdays 9:00 AM",
-      location: "Various Locations",
-      description: "Volunteer opportunities to serve our local community through various service projects."
-    },
-    {
-      title: "Senior Fellowship",
-      time: "Thursdays 2:00 PM",
-      location: "Community Room",
-      description: "Social gatherings and activities designed specifically for our senior members."
-    }
-  ];
     function getFifthSundays(year: number) {
         const fifthSundays: Date[] = [];
 
@@ -80,15 +42,14 @@ export function Meetings() {
         }));
 
         return (
-            <section id="services" className="py-20 bg-white">
+            <section id="meetings" className="py-20 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                            Our Meetings
+                            Connect With Us
                         </h2>
                         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            We offer a variety of programs and services designed to nurture spiritual growth,
-                            build community, and serve others.
+                            We gather as a conference every fifth Sunday to discuss our mission, ministry, and the work of the Lay Organization.
                         </p>
                     </div>
 

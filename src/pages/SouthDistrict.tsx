@@ -415,266 +415,295 @@ export function SouthDistrict() {
                     </div>
                 </div>
             </section>
-
-            {/* Officers Section */}
-            <section className="py-12 bg-white">
+            <section className="py-16 bg-white">
                 <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <Users className="h-12 w-12 mx-auto mb-3 text-primary" />
-                            <h2 className="text-3xl font-semibold text-primary">District Officers</h2>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {officers.map((officer, index) => (
-                                <Card key={index}>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">{officer.position}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-gray-700">{officer.name}</p>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
+                    <div className="max-w-3xl mx-auto text-center">
+                        <Card className="border-2 border-dashed border-primary/30 bg-gray-50">
+                            <CardContent className="py-12">
+                                <h2 className="text-3xl font-semibold text-primary mb-4">
+                                    District Information Coming Soon
+                                </h2>
 
-            {/* Events & Meeting Times */}
-            <section className="py-12">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <Calendar className="h-12 w-12 mx-auto mb-3 text-primary" />
-                            <h2 className="text-3xl font-semibold text-primary">Events & Meeting Times</h2>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {events.map((event, index) => (
-                                <Card key={index} className="border-l-4 border-l-primary">
-                                    <CardHeader>
-                                        <CardTitle>{event.title}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="space-y-2">
-                                            <p className="text-gray-700 flex items-center gap-2">
-                                                <Calendar className="h-4 w-4 text-primary" />
-                                                {event.date}
-                                            </p>
-                                            <p className="text-gray-700">Time: {event.time}</p>
-                                            <p className="text-gray-700 flex items-center gap-2">
-                                                <MapPin className="h-4 w-4 text-primary" />
-                                                {event.location}
-                                            </p>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
+                                <p className="text-gray-700 mb-6">
+                                    We are currently gathering official leadership details, meeting times,
+                                    event information, and district documents.
+                                </p>
 
-            {/* Community Pictures Carousel */}
-            <section className="py-12 bg-white" style={{ backgroundColor: '#ffffff', padding: '3rem 0' }}>
-                <div className="container mx-auto px-4" style={{ maxWidth: '50rem', margin: '0 auto', padding: '0 1rem' }}>
-                    <div className="max-w-4xl mx-auto" style={{ maxWidth: '56rem', margin: '0 auto' }}>
-                        <h2 className="text-3xl font-semibold text-center mb-8 text-primary" style={{ fontSize: '1.875rem', fontWeight: 600, textAlign: 'center', marginBottom: '2rem', color: '#1B365D' }}>Our Community in Action</h2>
-                        <Carousel className="w-full" opts={{ loop: true }}>
-                            <CarouselContent style={{ display: 'flex', marginLeft: '-1rem' }}>
-                                {communityImages.map((image, index) => (
-                                    <CarouselItem key={index} style={{ paddingLeft: '1rem' }}>
-                                        <div className="rounded-lg overflow-hidden shadow-lg" style={{ borderRadius: '0.5rem', overflow: 'hidden', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}>
-                                            <ImageWithFallback
-                                                src={image.url}
-                                                alt={image.alt}
-                                                className="w-full h-96 object-cover"
-                                                style={{
-                                                    width: '100%',
-                                                    height: '45rem',         /* Maintains aspect ratio so it doesn't look squashed */
-                                                    objectFit: 'cover',
-                                                    imageOrientation: 'from-image'
-                                                }}
-                                            />
-                                        </div>
-                                    </CarouselItem>
-                                ))}
-                            </CarouselContent>
-                            <CarouselPrevious className="left-4" style={{ left: '1rem' }}/>
-                            <CarouselNext className="right-4"  style={{ right: '1rem' }}/>
-                        </Carousel>
-                    </div>
-                </div>
-            </section>
+                                <p className="text-gray-600 mb-8">
+                                    If you would like to submit updates, announcements, officer information,
+                                    or ministry details, please contact the District President and include
+                                    the Conference Communications Team for coordination.
+                                </p>
 
-            {/* Churches in District */}
-            <section className="py-20 bg-gray-50">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-6xl mx-auto">
-                        <div className="text-center mb-12">
-                            <Church className="h-12 w-12 mx-auto mb-3 text-primary" />
-                            <h2 className="text-4xl font-bold text-primary mb-4">Our District Churches</h2>
-                            <p className="text-gray-600 max-w-2xl mx-auto">
-                                Find a place of worship near you. Join our community in person or online for fellowship and growth.
-                            </p>
-                        </div>
-
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {churches.map((church, index) => (
-                                <Card key={index} className="flex flex-col h-full hover:shadow-xl transition-shadow duration-300 border-t-4 border-t-primary">
-                                    <CardHeader className="pb-4">
-                                        <CardTitle className="text-xl font-bold leading-tight text-primary">
-                                            {church.title}
-                                        </CardTitle>
-                                        <p className="text-sm font-medium text-gray-500 mt-1">
-                                            {church.pastor}
-                                        </p>
-                                    </CardHeader>
-
-                                    <CardContent className="flex-grow space-y-4">
-                                        {/* Location */}
-                                        {church.location && (
-                                            <div className="flex items-start gap-3">
-                                                <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                                                <p className="text-sm text-gray-700 leading-snug">
-                                                    {church.location}
-                                                </p>
-                                            </div>
-                                        )}
-
-                                        {/* Service Time */}
-                                        {church.time && (
-                                            <div className="flex items-start gap-3 bg-secondary/30 p-3 rounded-md">
-                                                <Calendar className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                                                <div>
-                                                    <p className="text-xs uppercase font-bold text-gray-500 tracking-wider">Service Times</p>
-                                                    <p className="text-sm text-gray-800 font-medium">{church.time}</p>
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {/* Description/Bible Study */}
-                                        {church.description && (
-                                            <div className="pt-2 border-t border-gray-100">
-                                                <p className="text-xs whitespace-pre-wrap text-gray-600 italic">
-                                                    {church.description}
-                                                </p>
-                                            </div>
-                                        )}
-                                    </CardContent>
-
-                                    {/* Actions */}
-                                    <div className="p-6 pt-0 mt-auto">
-                                        {church.website ? (
-                                            <Button
-                                                asChild
-                                                className="w-full bg-primary hover:bg-primary/90"
-                                            >
-                                                <a href={church.website} target="_blank" rel="noopener noreferrer">
-                                                    Visit Website
-                                                </a>
-                                            </Button>
-                                        ) : (
-                                            <Button variant="outline" className="w-full" disabled>
-                                                Website Coming Soon
-                                            </Button>
-                                        )}
-                                    </div>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Scholarships Section */}
-            <section className="py-12 bg-white">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <GraduationCap className="h-12 w-12 mx-auto mb-3 text-primary" />
-                            <h2 className="text-3xl font-semibold text-primary">Scholarships</h2>
-                            <p className="text-gray-600 mt-2">Investing in the future of our youth through education</p>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {scholarships.map((scholarship, index) => (
-                                <Card key={index} className="border-t-4 border-t-primary">
-                                    <CardHeader>
-                                        <CardTitle>{scholarship.title}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="space-y-3">
-                                            <div className="flex justify-between items-center">
-                                                <span className="text-gray-600">Award Amount:</span>
-                                                <span className="font-semibold text-primary text-lg">{scholarship.amount}</span>
-                                            </div>
-                                            <div className="flex justify-between items-center">
-                                                <span className="text-gray-600">Deadline:</span>
-                                                <span className="font-semibold text-gray-900">{scholarship.deadline}</span>
-                                            </div>
-                                            <p className="text-gray-700 text-sm mt-3">{scholarship.description}</p>
-                                            <Button className="w-full mt-4">Apply Now</Button>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Important Documents Section */}
-            <section className="py-12">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <FileText className="h-12 w-12 mx-auto mb-3 text-primary" />
-                            <h2 className="text-3xl font-semibold text-primary">Important Documents</h2>
-                            <p className="text-gray-600 mt-2">Access forms, reports, and district information</p>
-                        </div>
-                        <Card>
-                            <CardContent className="pt-6">
-                                <div className="space-y-3">
-                                    {documents.map((doc, index) => (
-                                        <div
-                                            key={index}
-                                            className="flex items-center justify-between p-4 rounded-lg bg-secondary hover:bg-accent transition-colors cursor-pointer"
-                                        >
-                                            <div className="flex items-center gap-3">
-                                                <FileText className="h-5 w-5 text-primary flex-shrink-0" />
-                                                <div>
-                                                    <h3 className="font-semibold text-gray-900">{doc.title}</h3>
-                                                    <p className="text-sm text-gray-600">{doc.date}</p>
-                                                </div>
-                                            </div>
-                                            <div className="flex items-center gap-2">
-                                                <span className="text-xs bg-primary text-white px-2 py-1 rounded">{doc.type}</span>
-                                                <Download className="h-5 w-5 text-primary" />
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
+                                <Button variant="outline" disabled>
+                                    Content Pending
+                                </Button>
                             </CardContent>
                         </Card>
                     </div>
                 </div>
             </section>
 
-            {/* Donate Section */}
-            <section className="py-12 bg-primary text-white">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-2xl mx-auto text-center">
-                        <Heart className="h-16 w-16 mx-auto mb-4" />
-                        <h2 className="text-3xl font-semibold mb-4">Support South District</h2>
-                        <p className="text-lg mb-6 opacity-90">
-                            Your generous donations help us continue our mission of service, outreach, and community building
-                            throughout the South District.
-                        </p>
-                        <Button size="lg" variant="secondary" className="text-lg px-8">
-                            Donate to South District
-                        </Button>
-                    </div>
-                </div>
-            </section>
+            {/*/!* Officers Section *!/*/}
+            {/*<section className="py-12 bg-white">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-4xl mx-auto">*/}
+            {/*            <div className="text-center mb-8">*/}
+            {/*                <Users className="h-12 w-12 mx-auto mb-3 text-primary" />*/}
+            {/*                <h2 className="text-3xl font-semibold text-primary">District Officers</h2>*/}
+            {/*            </div>*/}
+            {/*            <div className="grid md:grid-cols-2 gap-6">*/}
+            {/*                {officers.map((officer, index) => (*/}
+            {/*                    <Card key={index}>*/}
+            {/*                        <CardHeader>*/}
+            {/*                            <CardTitle className="text-lg">{officer.position}</CardTitle>*/}
+            {/*                        </CardHeader>*/}
+            {/*                        <CardContent>*/}
+            {/*                            <p className="text-gray-700">{officer.name}</p>*/}
+            {/*                        </CardContent>*/}
+            {/*                    </Card>*/}
+            {/*                ))}*/}
+            {/*            </div>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+
+            {/*/!* Events & Meeting Times *!/*/}
+            {/*<section className="py-12">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-4xl mx-auto">*/}
+            {/*            <div className="text-center mb-8">*/}
+            {/*                <Calendar className="h-12 w-12 mx-auto mb-3 text-primary" />*/}
+            {/*                <h2 className="text-3xl font-semibold text-primary">Events & Meeting Times</h2>*/}
+            {/*            </div>*/}
+            {/*            <div className="grid md:grid-cols-2 gap-6">*/}
+            {/*                {events.map((event, index) => (*/}
+            {/*                    <Card key={index} className="border-l-4 border-l-primary">*/}
+            {/*                        <CardHeader>*/}
+            {/*                            <CardTitle>{event.title}</CardTitle>*/}
+            {/*                        </CardHeader>*/}
+            {/*                        <CardContent>*/}
+            {/*                            <div className="space-y-2">*/}
+            {/*                                <p className="text-gray-700 flex items-center gap-2">*/}
+            {/*                                    <Calendar className="h-4 w-4 text-primary" />*/}
+            {/*                                    {event.date}*/}
+            {/*                                </p>*/}
+            {/*                                <p className="text-gray-700">Time: {event.time}</p>*/}
+            {/*                                <p className="text-gray-700 flex items-center gap-2">*/}
+            {/*                                    <MapPin className="h-4 w-4 text-primary" />*/}
+            {/*                                    {event.location}*/}
+            {/*                                </p>*/}
+            {/*                            </div>*/}
+            {/*                        </CardContent>*/}
+            {/*                    </Card>*/}
+            {/*                ))}*/}
+            {/*            </div>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+
+            {/*/!* Community Pictures Carousel *!/*/}
+            {/*<section className="py-12 bg-white" style={{ backgroundColor: '#ffffff', padding: '3rem 0' }}>*/}
+            {/*    <div className="container mx-auto px-4" style={{ maxWidth: '50rem', margin: '0 auto', padding: '0 1rem' }}>*/}
+            {/*        <div className="max-w-4xl mx-auto" style={{ maxWidth: '56rem', margin: '0 auto' }}>*/}
+            {/*            <h2 className="text-3xl font-semibold text-center mb-8 text-primary" style={{ fontSize: '1.875rem', fontWeight: 600, textAlign: 'center', marginBottom: '2rem', color: '#1B365D' }}>Our Community in Action</h2>*/}
+            {/*            <Carousel className="w-full" opts={{ loop: true }}>*/}
+            {/*                <CarouselContent style={{ display: 'flex', marginLeft: '-1rem' }}>*/}
+            {/*                    {communityImages.map((image, index) => (*/}
+            {/*                        <CarouselItem key={index} style={{ paddingLeft: '1rem' }}>*/}
+            {/*                            <div className="rounded-lg overflow-hidden shadow-lg" style={{ borderRadius: '0.5rem', overflow: 'hidden', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)' }}>*/}
+            {/*                                <ImageWithFallback*/}
+            {/*                                    src={image.url}*/}
+            {/*                                    alt={image.alt}*/}
+            {/*                                    className="w-full h-96 object-cover"*/}
+            {/*                                    style={{*/}
+            {/*                                        width: '100%',*/}
+            {/*                                        height: '45rem',         /* Maintains aspect ratio so it doesn't look squashed */}
+            {/*                                        objectFit: 'cover',*/}
+            {/*                                        imageOrientation: 'from-image'*/}
+            {/*                                    }}*/}
+            {/*                                />*/}
+            {/*                            </div>*/}
+            {/*                        </CarouselItem>*/}
+            {/*                    ))}*/}
+            {/*                </CarouselContent>*/}
+            {/*                <CarouselPrevious className="left-4" style={{ left: '1rem' }}/>*/}
+            {/*                <CarouselNext className="right-4"  style={{ right: '1rem' }}/>*/}
+            {/*            </Carousel>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+
+            {/*/!* Churches in District *!/*/}
+            {/*<section className="py-20 bg-gray-50">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-6xl mx-auto">*/}
+            {/*            <div className="text-center mb-12">*/}
+            {/*                <Church className="h-12 w-12 mx-auto mb-3 text-primary" />*/}
+            {/*                <h2 className="text-4xl font-bold text-primary mb-4">Our District Churches</h2>*/}
+            {/*                <p className="text-gray-600 max-w-2xl mx-auto">*/}
+            {/*                    Find a place of worship near you. Join our community in person or online for fellowship and growth.*/}
+            {/*                </p>*/}
+            {/*            </div>*/}
+
+            {/*            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">*/}
+            {/*                {churches.map((church, index) => (*/}
+            {/*                    <Card key={index} className="flex flex-col h-full hover:shadow-xl transition-shadow duration-300 border-t-4 border-t-primary">*/}
+            {/*                        <CardHeader className="pb-4">*/}
+            {/*                            <CardTitle className="text-xl font-bold leading-tight text-primary">*/}
+            {/*                                {church.title}*/}
+            {/*                            </CardTitle>*/}
+            {/*                            <p className="text-sm font-medium text-gray-500 mt-1">*/}
+            {/*                                {church.pastor}*/}
+            {/*                            </p>*/}
+            {/*                        </CardHeader>*/}
+
+            {/*                        <CardContent className="flex-grow space-y-4">*/}
+            {/*                            /!* Location *!/*/}
+            {/*                            {church.location && (*/}
+            {/*                                <div className="flex items-start gap-3">*/}
+            {/*                                    <MapPin className="h-5 w-5 text-primary shrink-0 mt-0.5" />*/}
+            {/*                                    <p className="text-sm text-gray-700 leading-snug">*/}
+            {/*                                        {church.location}*/}
+            {/*                                    </p>*/}
+            {/*                                </div>*/}
+            {/*                            )}*/}
+
+            {/*                            /!* Service Time *!/*/}
+            {/*                            {church.time && (*/}
+            {/*                                <div className="flex items-start gap-3 bg-secondary/30 p-3 rounded-md">*/}
+            {/*                                    <Calendar className="h-5 w-5 text-primary shrink-0 mt-0.5" />*/}
+            {/*                                    <div>*/}
+            {/*                                        <p className="text-xs uppercase font-bold text-gray-500 tracking-wider">Service Times</p>*/}
+            {/*                                        <p className="text-sm text-gray-800 font-medium">{church.time}</p>*/}
+            {/*                                    </div>*/}
+            {/*                                </div>*/}
+            {/*                            )}*/}
+
+            {/*                            /!* Description/Bible Study *!/*/}
+            {/*                            {church.description && (*/}
+            {/*                                <div className="pt-2 border-t border-gray-100">*/}
+            {/*                                    <p className="text-xs whitespace-pre-wrap text-gray-600 italic">*/}
+            {/*                                        {church.description}*/}
+            {/*                                    </p>*/}
+            {/*                                </div>*/}
+            {/*                            )}*/}
+            {/*                        </CardContent>*/}
+
+            {/*                        /!* Actions *!/*/}
+            {/*                        <div className="p-6 pt-0 mt-auto">*/}
+            {/*                            {church.website ? (*/}
+            {/*                                <Button*/}
+            {/*                                    asChild*/}
+            {/*                                    className="w-full bg-primary hover:bg-primary/90"*/}
+            {/*                                >*/}
+            {/*                                    <a href={church.website} target="_blank" rel="noopener noreferrer">*/}
+            {/*                                        Visit Website*/}
+            {/*                                    </a>*/}
+            {/*                                </Button>*/}
+            {/*                            ) : (*/}
+            {/*                                <Button variant="outline" className="w-full" disabled>*/}
+            {/*                                    Website Coming Soon*/}
+            {/*                                </Button>*/}
+            {/*                            )}*/}
+            {/*                        </div>*/}
+            {/*                    </Card>*/}
+            {/*                ))}*/}
+            {/*            </div>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+
+            {/*/!* Scholarships Section *!/*/}
+            {/*<section className="py-12 bg-white">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-4xl mx-auto">*/}
+            {/*            <div className="text-center mb-8">*/}
+            {/*                <GraduationCap className="h-12 w-12 mx-auto mb-3 text-primary" />*/}
+            {/*                <h2 className="text-3xl font-semibold text-primary">Scholarships</h2>*/}
+            {/*                <p className="text-gray-600 mt-2">Investing in the future of our youth through education</p>*/}
+            {/*            </div>*/}
+            {/*            <div className="grid md:grid-cols-2 gap-6">*/}
+            {/*                {scholarships.map((scholarship, index) => (*/}
+            {/*                    <Card key={index} className="border-t-4 border-t-primary">*/}
+            {/*                        <CardHeader>*/}
+            {/*                            <CardTitle>{scholarship.title}</CardTitle>*/}
+            {/*                        </CardHeader>*/}
+            {/*                        <CardContent>*/}
+            {/*                            <div className="space-y-3">*/}
+            {/*                                <div className="flex justify-between items-center">*/}
+            {/*                                    <span className="text-gray-600">Award Amount:</span>*/}
+            {/*                                    <span className="font-semibold text-primary text-lg">{scholarship.amount}</span>*/}
+            {/*                                </div>*/}
+            {/*                                <div className="flex justify-between items-center">*/}
+            {/*                                    <span className="text-gray-600">Deadline:</span>*/}
+            {/*                                    <span className="font-semibold text-gray-900">{scholarship.deadline}</span>*/}
+            {/*                                </div>*/}
+            {/*                                <p className="text-gray-700 text-sm mt-3">{scholarship.description}</p>*/}
+            {/*                                <Button className="w-full mt-4">Apply Now</Button>*/}
+            {/*                            </div>*/}
+            {/*                        </CardContent>*/}
+            {/*                    </Card>*/}
+            {/*                ))}*/}
+            {/*            </div>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+
+            {/*/!* Important Documents Section *!/*/}
+            {/*<section className="py-12">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-4xl mx-auto">*/}
+            {/*            <div className="text-center mb-8">*/}
+            {/*                <FileText className="h-12 w-12 mx-auto mb-3 text-primary" />*/}
+            {/*                <h2 className="text-3xl font-semibold text-primary">Important Documents</h2>*/}
+            {/*                <p className="text-gray-600 mt-2">Access forms, reports, and district information</p>*/}
+            {/*            </div>*/}
+            {/*            <Card>*/}
+            {/*                <CardContent className="pt-6">*/}
+            {/*                    <div className="space-y-3">*/}
+            {/*                        {documents.map((doc, index) => (*/}
+            {/*                            <div*/}
+            {/*                                key={index}*/}
+            {/*                                className="flex items-center justify-between p-4 rounded-lg bg-secondary hover:bg-accent transition-colors cursor-pointer"*/}
+            {/*                            >*/}
+            {/*                                <div className="flex items-center gap-3">*/}
+            {/*                                    <FileText className="h-5 w-5 text-primary flex-shrink-0" />*/}
+            {/*                                    <div>*/}
+            {/*                                        <h3 className="font-semibold text-gray-900">{doc.title}</h3>*/}
+            {/*                                        <p className="text-sm text-gray-600">{doc.date}</p>*/}
+            {/*                                    </div>*/}
+            {/*                                </div>*/}
+            {/*                                <div className="flex items-center gap-2">*/}
+            {/*                                    <span className="text-xs bg-primary text-white px-2 py-1 rounded">{doc.type}</span>*/}
+            {/*                                    <Download className="h-5 w-5 text-primary" />*/}
+            {/*                                </div>*/}
+            {/*                            </div>*/}
+            {/*                        ))}*/}
+            {/*                    </div>*/}
+            {/*                </CardContent>*/}
+            {/*            </Card>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
+
+            {/*/!* Donate Section *!/*/}
+            {/*<section className="py-12 bg-primary text-white">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-2xl mx-auto text-center">*/}
+            {/*            <Heart className="h-16 w-16 mx-auto mb-4" />*/}
+            {/*            <h2 className="text-3xl font-semibold mb-4">Support South District</h2>*/}
+            {/*            <p className="text-lg mb-6 opacity-90">*/}
+            {/*                Your generous donations help us continue our mission of service, outreach, and community building*/}
+            {/*                throughout the South District.*/}
+            {/*            </p>*/}
+            {/*            <Button size="lg" variant="secondary" className="text-lg px-8">*/}
+            {/*                Donate to South District*/}
+            {/*            </Button>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
         </div>
     );
+
 }

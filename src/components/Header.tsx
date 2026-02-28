@@ -77,9 +77,9 @@ export function Header() {
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center space-x-8">
-                        <Link to="/" className="text-xl font-medium text-gray-700 hover:text-primary transition-colors">
+                        <HashLink to="#home" className="text-xl font-medium text-gray-700 hover:text-primary transition-colors">
                             Home
-                        </Link>
+                        </HashLink>
 
                         {/* About Dropdown */}
                         <DropdownMenu>

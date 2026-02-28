@@ -68,157 +68,168 @@ export function AlachuaCentral() {
             alt: "Community fellowship"
         }
     ];
-        const churches = [
-            {
-                title: "St. Paul AME, Jacksonville",
-                location: "6910 New Kings Road, Jacksonville, FL 32219",
-                pastor: "Rev. Dr. Willie N. Barnes, Jr.",
-                time: "9:30am EST Sunday Online and in-person",
-                website: "https://stpaulamejax.com/",
-                description: "Bible Study\n" +
-                    "\n" +
-                    "Wednesdays at 12pm\n" +
-                    "\n" +
-                    "1st Wednesdays 7pm\n" +
-                    "\n" +
-                    "(October-May)"
-            },
-            {
-                title: "Greater Bethel AME, Gainesville",
-                location: "701 SE 43rd St, Gainesville, FL 32641",
-                pastor: "Rev. Ron Rawls",
-                time: "10:45am EST Sunday Online and in-person",
-                website: "https://www.gbgville.com/",
-                description: ""
-            },
-
-            {
-                title: "New Bethel AME-Tyler Street, Jacksonville",
-                location: "1231 Tyler St, Jacksonville, FL 32209",
-                pastor:"Rev. Dr. Helen D. Jackson",
-                time: "",
-                description: ""
-            },
-            {
-                title: "New Mount Moriah AME, Jacksonville",
-                location: "880 Melson Ave, Jacksonville, FL 32254",
-                pastor:"Rev. Sha'Reff A. Rashad",
-                time: "",
-                description: ""
-            },
-            {
-                title: "New Mount Pisgah AME, Lake City",
-                location: "345 NE Washington Street, Lake City, Fl 32055",
-                pastor: "Rev. Jon A. Ingraham",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Mount Olive AME, Gainesville",
-                location: "721 SE 8th Street, Gainesville, FL 32601",
-                pastor:"Rev. John D. Williams, Sr.",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Allen Chapel AME-Swan Street, Jacksonville",
-                location: "1529 Swan Street, Jacksonville, FL 32205 ",
-                pastor: "Rev. Dr. Leslie C. Washington",
-                time: "",
-                description: ""
-            },
-            {
-                title: "New Saint James AME, Jacksonville",
-                location: "2128 Forest Street, Jacksonville, FL 32204",
-                pastor:"TBD",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Mount Zion AME, Hawthorne",
-                location: "7220 SE 225th Terrace,Hawthorne,FL 32640 ",
-                pastor:"Rev. Carl L. Smart",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Bethel AME, Lake City",
-                location: "838 SW 242 A ,Lake City, FL 32025 ",
-                pastor:"Rev. Jessie L. Steele",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Union AME, Lake City",
-                location: "357 NW Queen Rd, Lake City, FL 32055",
-                pastor:"Rev. Raynetta L. Pandley",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Atlas AME, Gainesville",
-                location: "19917 NE 13th St, Gainesville, FL 32602",
-                pastor: "Rev. George C. Pratt",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Mount Olive AME, Evinston",
-                location: "8216 SE 185th Ave, Evinston, FL 32633",
-                pastor: "Rev. David W. Green, Jr.",
-                time: "",
-                description: ""
-            },
-            {
-                title: "AME Church of the Master, Jacksonville",
-                location: "5637 Vernon Rd, Jacksonville, FL 32209",
-                pastor: "Rev. Lavern D. Glasco",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Allen Chapel AME, High Springs",
-                location: "10 SE MLK Drive, High Springs, FL",
-                pastor: "Rev. Brenda D. McCaslin ",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Saint Luke AME, Alachua",
-                location: "14950 MLK Blvd. Alachua,Fl. 32615 ",
-                pastor: "Rev. Dr. Debra W. King",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Bethel AME, Lacrosse",
-                location: "670 Water Oak Avenue LaCrosse,Fl. 32658 ",
-                pastor: "Rev. Brenda D. McCaslin",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Mount Tabor AME, Lake City",
-                location: "519 SW L M Aaron Drive Lake City,Fl.32056",
-                pastor: "TBD",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Saint Paul AME Windsor, Gainesville",
-                location: "CR 1474 93 93 132 Terrace Gainesville,Fl. 32666 ",
-                pastor: "Rev. John E. Brown",
-                time: "",
-                description: ""
-            },
-            {
-                title: "Mount Pisgah AME, Archer",
-                location: "",
-                pastor: "Rev. Michelle Smith-Barton ",
-                time: "",
-                description: ""
-            }
-        ];
+    const churches = [
+        {
+            title: "St. Paul AME, Jacksonville",
+            location: "6910 New Kings Road, Jacksonville, FL 32219",
+            pastor: "Rev. Dr. Willie N. Barnes, Jr.",
+            time: "Sun: 9:30 AM (In-person & Online)",
+            website: "https://stpaulamejax.com/",
+            description: "Bible Study: Wednesdays at 12 PM; 1st Wednesdays at 7 PM (Oct-May)."
+        },
+        {
+            title: "Greater Bethel AME, Gainesville",
+            location: "701 SE 43rd St, Gainesville, FL 32641",
+            pastor: "Rev. Ron Rawls",
+            time: "Sun: 10:45 AM (In-person & Online)",
+            website: "https://www.gbgville.com/",
+            description: "Bible Study: Wednesdays at 6:30 PM."
+        },
+        {
+            title: "New Bethel AME-Tyler Street, Jacksonville",
+            location: "1231 Tyler St, Jacksonville, FL 32209",
+            pastor: "Rev. Dr. Helen D. Jackson",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/NewBethelTyler/",
+            description: "Bible Study: Wednesdays at 6:00 PM."
+        },
+        {
+            title: "New Mount Moriah AME, Jacksonville",
+            location: "880 Melson Ave, Jacksonville, FL 32254",
+            pastor: "Rev. Sha'Reff A. Rashad",
+            time: "Sun: 11:00 AM",
+            website: "https://www.newmtmoriahjax.com/",
+            description: "Bible Study: Wednesdays at 7:00 PM."
+        },
+        {
+            title: "New Mount Pisgah AME, Lake City",
+            location: "345 NE Washington Street, Lake City, FL 32055",
+            pastor: "Rev. Jon A. Ingraham",
+            time: "Sun: 10:00 AM",
+            website: "https://www.facebook.com/nmpamelc/",
+            description: "Bible Study: Tuesdays at 6:00 PM."
+        },
+        {
+            title: "Mount Olive AME, Gainesville",
+            location: "721 SE 8th Street, Gainesville, FL 32601",
+            pastor: "Rev. John D. Williams, Sr.",
+            time: "Sun: 11:00 AM",
+            website: "https://www.mtoliveamegainesville.org/",
+            description: "Bible Study: Wednesdays at 6:00 PM."
+        },
+        {
+            title: "Allen Chapel AME-Swan Street, Jacksonville",
+            location: "1529 Swan Street, Jacksonville, FL 32205",
+            pastor: "Rev. Dr. Leslie C. Washington",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/allenchapelswanst/",
+            description: "Bible Study: Wednesdays at 12:00 PM."
+        },
+        {
+            title: "New Saint James AME, Jacksonville",
+            location: "2128 Forest Street, Jacksonville, FL 32204",
+            pastor: "Rev. Dr. Kimberly L. Shackleford",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:30 PM."
+        },
+        {
+            title: "Mount Zion AME, Hawthorne",
+            location: "7220 SE 225th Terrace, Hawthorne, FL 32640",
+            pastor: "Rev. Carl L. Smart",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:00 PM."
+        },
+        {
+            title: "Bethel AME, Lake City",
+            location: "838 SW 242 A, Lake City, FL 32025",
+            pastor: "Rev. Jessie L. Steele",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 7:00 PM."
+        },
+        {
+            title: "Union AME, Lake City",
+            location: "357 NW Queen Rd, Lake City, FL 32055",
+            pastor: "Rev. Raynetta L. Pandley",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:00 PM."
+        },
+        {
+            title: "Atlas AME, Gainesville",
+            location: "19917 NE 13th St, Gainesville, FL 32609",
+            pastor: "Rev. George C. Pratt",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Thursdays at 6:00 PM."
+        },
+        {
+            title: "Mount Olive AME, Evinston",
+            location: "8216 SE 185th Ave, Evinston, FL 32633",
+            pastor: "Rev. David W. Green, Jr.",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/mtoliveamechurch.evinston/",
+            description: "Bible Study: Tuesdays at 6:30 PM."
+        },
+        {
+            title: "AME Church of the Master, Jacksonville",
+            location: "5637 Vernon Rd, Jacksonville, FL 32209",
+            pastor: "Rev. Lavern D. Glasco",
+            time: "Sun: 10:00 AM",
+            website: "https://www.churchofthemasteramej.com/",
+            description: "Bible Study: Wednesdays at 7:00 PM."
+        },
+        {
+            title: "Allen Chapel AME, High Springs",
+            location: "10 SE MLK Drive, High Springs, FL 32643",
+            pastor: "Rev. Brenda D. McCaslin",
+            time: "Sun: 11:00 AM (1st & 3rd Sundays)",
+            website: "",
+            description: "Part of a circuit with Bethel Lacrosse."
+        },
+        {
+            title: "Saint Luke AME, Alachua",
+            location: "14950 MLK Blvd. Alachua, FL 32615",
+            pastor: "Rev. Dr. Debra W. King",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/SaintLukeAlachua/",
+            description: "Bible Study: Wednesdays at 6:30 PM."
+        },
+        {
+            title: "Bethel AME, Lacrosse",
+            location: "670 Water Oak Avenue, LaCrosse, FL 32658",
+            pastor: "Rev. Brenda D. McCaslin",
+            time: "Sun: 11:00 AM (2nd & 4th Sundays)",
+            website: "",
+            description: "Circuit church; rotates with Allen Chapel High Springs."
+        },
+        {
+            title: "Mount Tabor AME, Lake City",
+            location: "519 SW L M Aaron Drive, Lake City, FL 32056",
+            pastor: "Rev. Dr. Nathaniel Moore",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Bible Study: Wednesdays at 6:00 PM."
+        },
+        {
+            title: "Saint Paul AME Windsor, Gainesville",
+            location: "13200 SE CR 1474, Hawthorne, FL 32640",
+            pastor: "Rev. John E. Brown",
+            time: "Sun: 11:00 AM",
+            website: "",
+            description: "Community focused rural ministry."
+        },
+        {
+            title: "Mount Pisgah AME, Archer",
+            location: "12351 SW State Rd 45, Archer, FL 32618",
+            pastor: "Rev. Michelle Smith-Barton",
+            time: "Sun: 11:00 AM",
+            website: "https://www.facebook.com/mtpisgahamearcher/",
+            description: "Bible Study: Wednesdays at 6:00 PM."
+        }
+    ];
     const scholarships = [
         {
             title: "Joseph S. Coppock, Jr. Scholarship",
@@ -875,7 +886,7 @@ export function AlachuaCentral() {
                     </p>
                 </div>
 
-                <div className="grid lg:grid-cols-3 gap-8">
+                <div className="grid lg:grid-cols-3 gap-8 mb-4" >
                     <div className="lg:col-span-2">
                         <Card className="shadow-lg">
                             <CardHeader>
@@ -1012,21 +1023,21 @@ export function AlachuaCentral() {
         </section>
 
             {/* Donate Section */}
-            <section className="py-12 bg-primary text-white">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-2xl mx-auto text-center">
-                        <Heart className="h-16 w-16 mx-auto mb-4" />
-                        <h2 className="text-3xl font-semibold mb-4">Support Alachua-Central District</h2>
-                        <p className="text-lg mb-6 opacity-90">
-                            Your generous donations help us continue our mission of service, outreach, and community building
-                            throughout the Alachua-Central District.
-                        </p>
-                        <Button size="lg" variant="secondary" className="text-lg px-8">
-                            Donate to Alachua-Central District
-                        </Button>
-                    </div>
-                </div>
-            </section>
+            {/*<section className="py-12 bg-primary text-white">*/}
+            {/*    <div className="container mx-auto px-4">*/}
+            {/*        <div className="max-w-2xl mx-auto text-center">*/}
+            {/*            <Heart className="h-16 w-16 mx-auto mb-4" />*/}
+            {/*            <h2 className="text-3xl font-semibold mb-4">Support Alachua-Central District</h2>*/}
+            {/*            <p className="text-lg mb-6 opacity-90">*/}
+            {/*                Your generous donations help us continue our mission of service, outreach, and community building*/}
+            {/*                throughout the Alachua-Central District.*/}
+            {/*            </p>*/}
+            {/*            <Button size="lg" variant="secondary" className="text-lg px-8">*/}
+            {/*                Donate to Alachua-Central District*/}
+            {/*            </Button>*/}
+            {/*        </div>*/}
+            {/*    </div>*/}
+            {/*</section>*/}
         </div>
     );
 }

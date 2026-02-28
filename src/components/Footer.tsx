@@ -46,7 +46,7 @@ export function Footer() {
             <ul className="space-y-2">
               <li><HashLink to="/#home" className="text-gray-400 hover:text-white transition-colors">Home</HashLink></li>
               <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
-              <li><HashLink to="/#services" className="text-gray-400 hover:text-white transition-colors">Meetings</HashLink></li>
+              <li><HashLink to="/#meetings" className="text-gray-400 hover:text-white transition-colors">Meetings</HashLink></li>
               <li><HashLink to="/#events" className="text-gray-400 hover:text-white transition-colors">Events</HashLink></li>
               <li><HashLink to="/#contact" className="text-gray-400 hover:text-white transition-colors">Contact</HashLink></li>
             </ul>

@@ -44,7 +44,7 @@ export function Events() {
             category: "Lay",
             host: "Episcopal District",
             description: "District-wide virtual retreat focused on spiritual renewal and leadership development.",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: false
         },
         {
@@ -83,8 +83,8 @@ export function Events() {
             category: "Lay",
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
-            isRegistrationOpen: true,
-            featured: true
+            isRegistrationOpen: false,
+            featured: false
         },
         {
             title: "AME Bishops’ Council & General Board Meeting",
@@ -135,7 +135,7 @@ export function Events() {
             category: "Christian Education",
             host: "Episcopal District",
             description: "Leadership congress focused on youth development and Christian education training.",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: false
         },
         {
@@ -186,19 +186,22 @@ export function Events() {
     return (
         <section id="events" className="py-20 bg-gray-50">
             <div className="container mx-auto px-4">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-                    <div className="max-w-2xl">
-                        <h2 className="text-3xl lg:text-4xl font-bold text-[#1B365D] mb-4" style={{ fontFamily: 'Lora, serif' }}>
-                            Connectional & Local Events
-                        </h2>
-                        <p className="text-lg text-gray-600">
-                            Stay informed about the latest gatherings across the East Conference, our three Districts, and the 11th Episcopal District.
-                        </p>
-                    </div>
+                <div className="flex flex-col items-center text-center max-w-3xl mx-auto px-4">
+                    {/* Heading */}
+                    <h2 className="text-3xl lg:text-4xl font-bold text-[#1B365D] mb-4" style={{ fontFamily: 'Lora, serif' }}>
+                        Connectional & Local Events
+                    </h2>
+
+                    {/* Description */}
+                    <p className="text-lg text-gray-600 mb-8">
+                        Stay informed about the latest gatherings across the East Conference, our three Districts, and the 11th Episcopal District.
+                    </p>
+
+                    {/* Centered Button */}
                     <Link to="/AllEvents">
-                    <Button variant="outline" className="border-[#1B365D] text-[#1B365D]">
-                        View Full Calendar
-                    </Button>
+                        <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white transition-all mb-8">
+                            View Full Calendar
+                        </Button>
                     </Link>
                 </div>
 
