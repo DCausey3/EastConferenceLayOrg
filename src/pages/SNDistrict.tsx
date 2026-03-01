@@ -112,7 +112,7 @@ export function SuwanneeNorthDistrict() {
             serviceTime: "Sun: 10:30 AM",
             bibleStudy: "Sun: 9:00 AM",
             pastor: "Rev. Tan C. Moss",
-            website: "https://greatergrantmemorialamec.flocknote.com/",
+            website: "",
             description: "Focuses on community outreach and spiritual growth."
         },
         {
@@ -175,7 +175,7 @@ export function SuwanneeNorthDistrict() {
             serviceTime: "Sun: 10:00 AM",
             bibleStudy: "Wed: 7:00 PM",
             pastor: "Rev. Dr. David W. Green Sr.",
-            website: "https://www.ucame.org/",
+            website: " ",
             description: "A community-focused church in the Arlington area."
         },
         {
@@ -256,7 +256,7 @@ export function SuwanneeNorthDistrict() {
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 7:00 PM",
             pastor: "Rev. Dr. Anthony Daniel",
-            website: "https://www.macedoniaame.com/",
+            website: " ",
             description: "A historic beacon in Fernandina Beach."
         },
         {

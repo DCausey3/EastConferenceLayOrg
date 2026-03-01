@@ -90,7 +90,7 @@ export function AlachuaCentral() {
             location: "1231 Tyler St, Jacksonville, FL 32209",
             pastor: "Rev. Dr. Helen D. Jackson",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/NewBethelTyler/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
@@ -98,7 +98,7 @@ export function AlachuaCentral() {
             location: "880 Melson Ave, Jacksonville, FL 32254",
             pastor: "Rev. Sha'Reff A. Rashad",
             time: "Sun: 11:00 AM",
-            website: "https://www.newmtmoriahjax.com/",
+            website: " ",
             description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
@@ -106,7 +106,7 @@ export function AlachuaCentral() {
             location: "345 NE Washington Street, Lake City, FL 32055",
             pastor: "Rev. Jon A. Ingraham",
             time: "Sun: 10:00 AM",
-            website: "https://www.facebook.com/nmpamelc/",
+            website: " ",
             description: "Bible Study: Tuesdays at 6:00 PM."
         },
         {
@@ -114,7 +114,7 @@ export function AlachuaCentral() {
             location: "721 SE 8th Street, Gainesville, FL 32601",
             pastor: "Rev. John D. Williams, Sr.",
             time: "Sun: 11:00 AM",
-            website: "https://www.mtoliveamegainesville.org/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
@@ -122,7 +122,7 @@ export function AlachuaCentral() {
             location: "1529 Swan Street, Jacksonville, FL 32205",
             pastor: "Rev. Dr. Leslie C. Washington",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/allenchapelswanst/",
+            website: " ",
             description: "Bible Study: Wednesdays at 12:00 PM."
         },
         {
@@ -170,7 +170,7 @@ export function AlachuaCentral() {
             location: "8216 SE 185th Ave, Evinston, FL 32633",
             pastor: "Rev. David W. Green, Jr.",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/mtoliveamechurch.evinston/",
+            website: " ",
             description: "Bible Study: Tuesdays at 6:30 PM."
         },
         {
@@ -178,7 +178,7 @@ export function AlachuaCentral() {
             location: "5637 Vernon Rd, Jacksonville, FL 32209",
             pastor: "Rev. Lavern D. Glasco",
             time: "Sun: 10:00 AM",
-            website: "https://www.churchofthemasteramej.com/",
+            website: " ",
             description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
@@ -194,7 +194,7 @@ export function AlachuaCentral() {
             location: "14950 MLK Blvd. Alachua, FL 32615",
             pastor: "Rev. Dr. Debra W. King",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/SaintLukeAlachua/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:30 PM."
         },
         {
@@ -226,7 +226,7 @@ export function AlachuaCentral() {
             location: "12351 SW State Rd 45, Archer, FL 32618",
             pastor: "Rev. Michelle Smith-Barton",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/mtpisgahamearcher/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:00 PM."
         }
     ];

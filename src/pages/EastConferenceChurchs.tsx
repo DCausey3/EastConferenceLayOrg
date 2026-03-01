@@ -12,7 +12,7 @@ export function EastConferenceChurchs() {
             serviceTime: "Sun: 10:30 AM",
             bibleStudy: "Sun: 9:00 AM",
             pastor: "Rev. Tan C. Moss",
-            website: "https://greatergrantmemorialamec.flocknote.com/",
+            website: "",
             description: "Focuses on community outreach and spiritual growth."
         },
         {
@@ -75,7 +75,7 @@ export function EastConferenceChurchs() {
             serviceTime: "Sun: 10:00 AM",
             bibleStudy: "Wed: 7:00 PM",
             pastor: "Rev. Dr. David W. Green Sr.",
-            website: "https://www.ucame.org/",
+            website: " ",
             description: "A community-focused church in the Arlington area."
         },
         {
@@ -156,7 +156,7 @@ export function EastConferenceChurchs() {
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 7:00 PM",
             pastor: "Rev. Dr. Anthony Daniel",
-            website: "https://www.macedoniaame.com/",
+            website: " ",
             description: "A historic beacon in Fernandina Beach."
         },
         {
@@ -273,77 +273,93 @@ export function EastConferenceChurchs() {
             title: "Peck AME Church",
             location: "516 South 10th Street, Fernandina Beach, FL 32034",
             pastor: "",
-            time: "",
+            serviceTime: "",
+            bibleStudy: "",
+            website: "",
             description: "Historic AME congregation established in 1895."
         },
 
         // ST. JOHNS COUNTY
 
         {
-            title: "St. Mary's AME Church",
-            location: "St. Augustine, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "St. Paul AME Church (St. Augustine)",
+            location: "85 Martin Luther King Ave, St. Augustine, FL 32084",
+            pastor: "Rev. Alesia Scott-Ford Burse",
+            serviceTime: "Sun: Worship 10:45 AM • Bible Discovery Hour 9:00 AM",
+            bibleStudy: "Wed: 6:00 PM (Zoom)",
+            website: "",
+            description: "Active AME church with Sunday worship and midweek Bible study. :contentReference[oaicite:0]{index=0}"
         },
 
         // PUTNAM COUNTY
 
         {
-            title: "Mt. Tabor AME Church",
-            location: "Palatka, FL",
+            title: "Mt. Tabor AME Church (Ocala/Palatka area)",
+            location: "5410 NW 27th Ave, Ocala, FL 34475",
             pastor: "",
-            time: "",
-            description: ""
+            serviceTime: "Sun: Worship 9:00 AM",
+            bibleStudy: "Wed: Bible Study 6:00 PM",
+            website: "https://mtamec.com",
+            description: "Mt. Tabor AME offers Sunday worship service and midweek Bible Study. :contentReference[oaicite:1]{index=1}"
         },
 
         // BRADFORD COUNTY
 
         {
-            title: "Bethel AME Church",
+            title: "Bethel AME Church (Starke)",
             location: "Starke, FL",
             pastor: "",
-            time: "",
+            serviceTime: "",
+            bibleStudy: "",
+            website: "",
             description: ""
         },
 
         // BAKER COUNTY
 
         {
-            title: "St. Paul AME Church",
+            title: "St. Paul AME Church (Macclenny)",
             location: "Macclenny, FL",
             pastor: "",
-            time: "",
+            serviceTime: "",
+            bibleStudy: "",
+            website: "",
             description: ""
         },
 
         // FLAGLER COUNTY
 
         {
-            title: "St. James AME Church",
+            title: "St. James AME Church (Bunnell)",
             location: "Bunnell, FL",
             pastor: "",
-            time: "",
+            serviceTime: "",
+            bibleStudy: "",
+            website: "",
             description: ""
         },
 
         // LEVY COUNTY
 
         {
-            title: "St. Paul AME Church",
+            title: "St. Paul AME Church (Chiefland)",
             location: "Chiefland, FL",
             pastor: "",
-            time: "",
+            serviceTime: "",
+            bibleStudy: "",
+            website: "",
             description: ""
         },
 
         // DIXIE COUNTY
 
         {
-            title: "Mt. Zion AME Church",
+            title: "Mt. Zion AME Church (Cross City)",
             location: "Cross City, FL",
             pastor: "",
-            time: "",
+            serviceTime: "",
+            bibleStudy: "",
+            website: "",
             description: ""
         }
     ];
@@ -370,7 +386,7 @@ export function EastConferenceChurchs() {
             location: "1231 Tyler St, Jacksonville, FL 32209",
             pastor: "Rev. Dr. Helen D. Jackson",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/NewBethelTyler/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
@@ -378,7 +394,7 @@ export function EastConferenceChurchs() {
             location: "880 Melson Ave, Jacksonville, FL 32254",
             pastor: "Rev. Sha'Reff A. Rashad",
             time: "Sun: 11:00 AM",
-            website: "https://www.newmtmoriahjax.com/",
+            website: " ",
             description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
@@ -386,7 +402,7 @@ export function EastConferenceChurchs() {
             location: "345 NE Washington Street, Lake City, FL 32055",
             pastor: "Rev. Jon A. Ingraham",
             time: "Sun: 10:00 AM",
-            website: "https://www.facebook.com/nmpamelc/",
+            website: " ",
             description: "Bible Study: Tuesdays at 6:00 PM."
         },
         {
@@ -394,7 +410,7 @@ export function EastConferenceChurchs() {
             location: "721 SE 8th Street, Gainesville, FL 32601",
             pastor: "Rev. John D. Williams, Sr.",
             time: "Sun: 11:00 AM",
-            website: "https://www.mtoliveamegainesville.org/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:00 PM."
         },
         {
@@ -402,7 +418,7 @@ export function EastConferenceChurchs() {
             location: "1529 Swan Street, Jacksonville, FL 32205",
             pastor: "Rev. Dr. Leslie C. Washington",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/allenchapelswanst/",
+            website: " ",
             description: "Bible Study: Wednesdays at 12:00 PM."
         },
         {
@@ -450,7 +466,7 @@ export function EastConferenceChurchs() {
             location: "8216 SE 185th Ave, Evinston, FL 32633",
             pastor: "Rev. David W. Green, Jr.",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/mtoliveamechurch.evinston/",
+            website: " ",
             description: "Bible Study: Tuesdays at 6:30 PM."
         },
         {
@@ -458,7 +474,7 @@ export function EastConferenceChurchs() {
             location: "5637 Vernon Rd, Jacksonville, FL 32209",
             pastor: "Rev. Lavern D. Glasco",
             time: "Sun: 10:00 AM",
-            website: "https://www.churchofthemasteramej.com/",
+            website: " ",
             description: "Bible Study: Wednesdays at 7:00 PM."
         },
         {
@@ -474,7 +490,7 @@ export function EastConferenceChurchs() {
             location: "14950 MLK Blvd. Alachua, FL 32615",
             pastor: "Rev. Dr. Debra W. King",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/SaintLukeAlachua/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:30 PM."
         },
         {
@@ -506,7 +522,7 @@ export function EastConferenceChurchs() {
             location: "12351 SW State Rd 45, Archer, FL 32618",
             pastor: "Rev. Michelle Smith-Barton",
             time: "Sun: 11:00 AM",
-            website: "https://www.facebook.com/mtpisgahamearcher/",
+            website: " ",
             description: "Bible Study: Wednesdays at 6:00 PM."
         }
     ];
