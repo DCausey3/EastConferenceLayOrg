@@ -298,35 +298,6 @@ export function Resources() {
 
                     </div>
                 </section>
-
-                {/* Important Links Grid */}
-                <section>
-                    <div className="flex items-center gap-3 mb-8 border-b border-gray-100 pb-4">
-                        <ExternalLink className="text-[#1B365D] w-6 h-6" />
-                        <h2 className="text-2xl font-bold text-gray-900">Connectional Resources</h2>
-                    </div>
-                    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2 mb-4">
-                        {importantLinks.map((link, index) => (
-                            <a key={index} href={link.url} target="_blank" rel="noopener noreferrer" className="group">
-                                <Card className="h-full border-l-4 border-l-[#1B365D] group-hover:shadow-lg transition-all duration-300">
-                                    <CardContent className="p-6">
-                                        <div className="flex items-start gap-4">
-                                            <div className="p-3 bg-gray-50 text-[#1B365D] rounded-full group-hover:bg-[#1B365D] group-hover:text-white transition-colors">
-                                                {link.icon}
-                                            </div>
-                                            <div>
-                                                <h3 className="font-bold text-lg text-[#1B365D] group-hover:underline">
-                                                    {link.title}
-                                                </h3>
-                                                <p className="text-gray-600 text-sm mt-1 leading-relaxed">{link.description}</p>
-                                            </div>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            </a>
-                        ))}
-                    </div>
-                </section>
                 <section>
                     <div className="flex items-center gap-3 mb-8 border-b border-gray-100 pb-4 ">
                         <ShieldCheck className="text-[#1B365D] w-6 h-6" />
