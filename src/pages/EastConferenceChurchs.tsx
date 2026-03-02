@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import {Clock, Globe, MapPin,} from "lucide-react";
+import {MapPin,} from "lucide-react";
 import {Link} from "react-router-dom";
 import "./eastconferencechurchs.css";
 
@@ -11,7 +11,7 @@ export function EastConferenceChurchs() {
             location: "5533 Gilchrist Rd, Jacksonville, FL 32219",
             serviceTime: "Sun: 10:30 AM",
             bibleStudy: "Sun: 9:00 AM",
-            pastor: "Rev. Tan C. Moss",
+            pastor: "Rev. Octavius Smith",
             website: "",
             description: "Focuses on community outreach and spiritual growth."
         },
@@ -21,7 +21,7 @@ export function EastConferenceChurchs() {
             serviceTime: "Sun: 10:00 AM",
             bibleStudy: "Wed: 10:00 AM",
             pastor: "Rev. Victor D. Cole",
-            website: "https://www.hmzjax.org/",
+            website: " ",
             description: "Historic AME church; Bible Discovery at 8:30 AM."
         },
         {

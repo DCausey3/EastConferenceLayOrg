@@ -15,6 +15,18 @@ export function DocumentCenter() {
         </div>
         
         <div className="grid md:grid-cols-2 gap-8 mb-16">
+            <Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">
+                <CardContent className="space-y-4">
+                    <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">
+                        <FileDown className="h-8 w-8 text-white" />
+                    </div>
+                    <h3 className="text-xl font-semibold">ECLO Constitution and Bylaws</h3>
+                    <a href="/pdfs/East Conference Lay Constitution and Bylaws.pdf" target="_blank" rel="noopener noreferrer">
+                        View Letter of Intent (PDF)
+                    </a>
+                </CardContent>
+            </Card>
+
           <Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">
             <CardContent className="space-y-4">
               <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">
@@ -27,17 +39,7 @@ export function DocumentCenter() {
             </CardContent>
           </Card>
           
-          <Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">
-            <CardContent className="space-y-4">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">
-                <FileDown className="h-8 w-8 text-white" />
-              </div>
-              <h3 className="text-xl font-semibold">ECLO Constitution and Bylaws</h3>
-                <a href="/pdfs/East Conference Lay Constitution and Bylaws.pdf" target="_blank" rel="noopener noreferrer">
-                    View Letter of Intent (PDF)
-                </a>
-            </CardContent>
-          </Card>
+
           
           {/*<Card className="text-center p-6 bg-white shadow-lg hover:shadow-xl transition-shadow">*/}
           {/*  <CardContent className="space-y-4">*/}

@@ -23,6 +23,7 @@ import {AllEvents} from "./components/AllEvents";
 import {EventAnnouncementModal} from "./EventModal";
 import {Registrations} from "./components/Registrations";
 import {ScrollToTop} from "./components/ScrollToTop";
+import {Resources} from "./components/Resources";
 
 export default function App() {
 
@@ -49,7 +50,9 @@ export default function App() {
                                 <Meetings />
                                 <Events />
                                 <DocumentCenter />
+
                                 <Contact />
+
                             </>
                         }
                     />
@@ -65,6 +68,7 @@ export default function App() {
                     <Route path="/South" element={<SouthDistrict />} />
                     <Route path="/AllEvents" element={<AllEvents />} />
                     <Route path="/Registration" element={<Registrations />} />
+                    <Route path="/Resources" element={<Resources /> } />
                 </Routes>
             </main>
 

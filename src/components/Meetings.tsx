@@ -30,13 +30,19 @@ export function Meetings() {
 
         return fifthSundays;
     }
+    const locationByMonth: Record<number, string> = {
+        2: "Bethel AME, Palatka, FL",      // March (0-indexed month)
+        5: "", // June
+        8: "",    // September
+        10: ""  // November
+    };
 
 
         const meetings = fifthSundays.map((date) => ({
             title: "Quarterly 5th Sunday Lay Meeting",
             date: date.toDateString(),
-            time: "3:00 PM", // manually adjust if needed
-            location: "Host Church TBD",
+            time: "3:30 PM",
+            location: locationByMonth[date.getMonth()] || "Location TBD",
             description:
                 "District-wide Lay Organization meeting held on every 5th Sunday."
         }));

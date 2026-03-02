@@ -77,7 +77,7 @@ export function Header() {
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center space-x-8">
-                        <HashLink to="#home" className="text-xl font-medium text-gray-700 hover:text-primary transition-colors">
+                        <HashLink to="/#home" className="text-xl font-medium text-gray-700 hover:text-primary transition-colors">
                             Home
                         </HashLink>
 
@@ -88,7 +88,7 @@ export function Header() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-48">
                                 <DropdownMenuItem asChild>
-                                    <Link to="/about">Beliefs of AME Church</Link>
+                                    <Link to="/about">About AME Church</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
                                     <Link to="/mission">Lay Mission</Link>
@@ -122,6 +122,9 @@ export function Header() {
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
+                        <Link to="/resources" className="text-lg font-medium text-gray-700 hover:text-primary transition-colors flex items-center gap-1">
+                            Resources
+                        </Link>
 
                         {/* HashLinks for the Landing Page sections */}
                         {["Officers", "Meetings", "Events", "Contact"].map((item) => (
@@ -147,7 +150,7 @@ export function Header() {
                             size="sm"
                             variant="outline"
                             onClick={handleDonateClick}
-                            className="w-full bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D] transition-all font-bold"
+                            className="w-full bg-[#FFFF] hover:bg-[#1B365D] hover:text-[#FFFF] transition-all font-bold"
                         >
                             Give to ECL
                         </Button>
@@ -241,6 +244,13 @@ export function Header() {
                         className="block text-lg text-gray-700"
                     >
                         Contact
+                    </Link>
+                    <Link
+                        to="/resources"
+                        onClick={() => setMobileOpen(false)}
+                        className="block text-lg text-gray-700"
+                    >
+                        Resources
                     </Link>
 
                     <div className="flex gap-3 pt-2">

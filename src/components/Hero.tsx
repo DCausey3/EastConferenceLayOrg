@@ -18,7 +18,6 @@ export function Hero() {
             <div className="absolute inset-0 bg-black/40 z-0"></div>
 
 
-
             {/* Hero Content */}
             <div className="relative z-10 container mx-auto px-6 py-20 text-center">
                 <div className="max-w-4xl mx-auto space-y-8">
@@ -83,7 +82,19 @@ export function Hero() {
                             color: 'rgba(255, 255, 255, 0.95)', // Matches your text-white/95
                             marginTop: '1.5rem'
                         }}>
-                        A Division of the African Methodist Episcopal Church — 11th Episcopal District
+                        A Division of the African Methodist Episcopal Church
+                    </p>
+                    <p
+                        className="max-w-3xl mx-auto leading-relaxed tracking-wide"
+                        style={{
+                            fontFamily: "'Inter', system-ui, sans-serif",
+                            fontWeight: '500', // Medium weight is usually better for subtitles than Bold
+                            fontSize: 'clamp(1.1rem, 2.5vw, 1.5rem)', // Scalable from ~18px to 24px
+                            textAlign: 'center',
+                            color: 'rgba(255, 255, 255, 0.95)', // Matches your text-white/95
+                            marginTop: '0.5rem'
+                        }}>
+                        11th Episcopal District
                     </p>
 
                     {/* Call-to-Action Buttons */}
@@ -96,50 +107,50 @@ export function Hero() {
                         paddingTop: '1.5rem'
                     }}>
                         <Link
-                            to="/about">
-                        <Button
-                            size="lg"
-                            style={{
-                                fontFamily: "'Inter', sans-serif",
-                                fontSize: '1rem',
-                                padding: '1.5rem 2.5rem',
-                                backgroundColor: '#FFFFFF',
-                                color: '#1B365D',
-                                border: 'none',
-                                borderRadius: '0.5rem',
-                                cursor: 'pointer',
-                                fontWeight: '600',
-                                boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-                            }}
-                        >
-                            Learn More
-                        </Button>
-                    </Link>
-                        <HashLink to="#Docs" >
+                            to="/mission">
+                            <Button
+                                size="lg"
+                                style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: '1rem',
+                                    padding: '1.5rem 2.5rem',
+                                    backgroundColor: '#FFFFFF',
+                                    color: '#1B365D',
+                                    border: 'none',
+                                    borderRadius: '0.5rem',
+                                    cursor: 'pointer',
+                                    fontWeight: '600',
+                                    boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+                                }}
+                            >
+                                Learn More
+                            </Button>
+                        </Link>
+                        <HashLink to="#Docs">
 
 
-                        <Button
-                            size="lg"
-                            variant="outline"
-                            style={{
-                                fontFamily: "'Inter', sans-serif",
-                                fontSize: '1rem',
-                                padding: '1.5rem 2.5rem',
-                                backgroundColor: 'transparent',
-                                color: '#FFFFFF',
-                                border: '2px solid #FFFFFF',
-                                borderRadius: '0.5rem',
-                                cursor: 'pointer',
-                                fontWeight: '600'
-                            }}
-                        >
-                            Conference Resources
-                        </Button>
+                            <Button
+                                size="lg"
+                                variant="outline"
+                                style={{
+                                    fontFamily: "'Inter', sans-serif",
+                                    fontSize: '1rem',
+                                    padding: '1.5rem 2.5rem',
+                                    backgroundColor: 'transparent',
+                                    color: '#FFFFFF',
+                                    border: '2px solid #FFFFFF',
+                                    borderRadius: '0.5rem',
+                                    cursor: 'pointer',
+                                    fontWeight: '600'
+                                }}
+                            >
+                                Conference Resources
+                            </Button>
                         </HashLink>
                     </div>
 
                     {/* Tagline */}
-                    <div style={{ paddingTop: '2rem' }}>
+                    <div style={{paddingTop: '2rem'}}>
                         <p style={{
                             fontFamily: "'Lora', serif",
                             fontSize: 'clamp(1.25rem, 4vw, 1.875rem)',

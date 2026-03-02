@@ -17,13 +17,16 @@ const officers: Officer[] = [
   { title: "Treasurer", name: "Vacant", isVacant: true },
   { title: "Financial Secretary", name: "Filicia Fair" },
   { title: "Chaplain", name: "Brenda Green" },
-  { title: "Parliamentarian", name: "Carla Blaylock" },
+  { title: "Parliamentarian", name: "Carla Blalock" },
   { title: "Historiographer", name: "Dionne Arline" },
   { title: "Director of Lay Activities", name: "Delphine Jackson" },
   { title: "Director of Public Relations", name: "Vacant", isVacant: true },
   { title: "Director of Lay Benevolent", name: "Maria Pearson Cole" },
   { title: "Young Adult Representative", name: "Garian Cason" },
-  { title: "Registrar", name: "Jacqueline Bryant" }
+  { title: "Registrar", name: "Jacqueline Bryant" },
+    { title: "Suwannee-North District President", name: "Rhoshonda L. Herring" },
+    { title: "Alachua-Central District President", name: "Sharon Causey" },
+    { title: "South District President", name: "LuCretia McBride" },
 ];
 
 export function Officers() {
@@ -35,7 +38,7 @@ export function Officers() {
             Our Leadership
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Meet the dedicated officers serving the East Conference Lay Organization
+            Meet the dedicated Executive Board serving the East Conference Lay Organization
             in the 11th Episcopal District of the AME Church.
           </p>
         </div>
