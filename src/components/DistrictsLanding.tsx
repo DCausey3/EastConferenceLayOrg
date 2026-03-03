@@ -29,8 +29,8 @@ export function DistrictsLanding() {
             id: "suwannee-north",
             name: "Suwannee-North District",
             description: "Building strong communities through faith in North Florida. We bring together rural and urban congregations in a shared mission of service and spiritual enrichment.",
-            coverage: ['Suwannee', 'Hamilton', 'Lafayette', 'Baker', 'Bradford', 'Levy', 'Union', 'Dixie'],
-            churches: 29,
+            coverage: ['Suwannee', 'Duval(portion)', 'Bradford', 'Hamilton','Nassau','Union'],
+            churches: 30,
             image: "/SuwanneeNorth/SuwanneeNorthHero.jpg"
         }
     ];
