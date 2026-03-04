@@ -293,7 +293,7 @@ export function EastConferenceChurchs() {
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
             pastor: "Rev. Dr. Mark Griffin",
-            website: "wayman.org",
+            website: "https://wayman.org/ministries/",
             description: "A prominent Jacksonville ministry with secondary campus at 1176 Labelle Street."
         },
         {
@@ -446,7 +446,7 @@ export function EastConferenceChurchs() {
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
             pastor: "Rev. Holloway J. Samuel",
-            website: " ",
+            website: "",
             description: "AME ministry in East Palatka."
         },
         {
