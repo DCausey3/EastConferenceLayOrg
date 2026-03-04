@@ -23,7 +23,7 @@ export function DistrictsLanding() {
             name: "South District",
             description: "United in faith across Northeast Florida. From Jacksonville to St. Augustine, we serve our communities with unwavering commitment to excellence and spiritual leadership.",
             coverage: ['Duval (Jacksonville)', 'St. Johns', 'Clay', 'Nassau', 'Flagler', 'Putnam'],
-            churches: 8,
+            churches: 24,
             image:"/South/SouthDistrictHero.jpg"         },
         {
             id: "suwannee-north",

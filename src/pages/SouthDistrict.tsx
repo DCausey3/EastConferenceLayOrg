@@ -50,81 +50,220 @@ export function SouthDistrict() {
 
     const churches = [
         {
-            title: "Peck AME Church",
-            location: "516 South 10th Street, Fernandina Beach, FL 32034",
-            pastor: "",
-            time: "",
-            description: "Historic AME congregation established in 1895."
+            title: "St. Stephen AME",
+            location: "913 W. 5th Street, Jacksonville, FL 32209",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Jarre B. Washington",
+            website: "",
+            description: "An AME congregation serving the Jacksonville community."
         },
-
-        // ST. JOHNS COUNTY
-
         {
-            title: "St. Mary's AME Church",
-            location: "St. Augustine, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "Wayman Temple AME",
+            location: "8855 Sanchez Road, Jacksonville, FL 32217",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Dr. Mark Griffin",
+            website: "wayman.org",
+            description: "A prominent Jacksonville ministry with secondary campus at 1176 Labelle Street."
         },
-
-        // PUTNAM COUNTY
-
         {
-            title: "Mt. Tabor AME Church",
-            location: "Palatka, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "First AME",
+            location: "91 Old Kings Rd, Palm Coast, FL 32135",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Dr. Melvin Kennerly",
+            website: "",
+            description: "The First AME presence in the Palm Coast area."
         },
-
-        // BRADFORD COUNTY
-
         {
-            title: "Bethel AME Church",
-            location: "Starke, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "St. Paul AME (St. Augustine)",
+            location: "85 M.L. King Ave, St. Augustine, FL 32084",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Dr. Alesia Ford-Burse",
+            website: "",
+            description: "Located in historic St. Augustine."
         },
-
-        // BAKER COUNTY
-
         {
-            title: "St. Paul AME Church",
-            location: "Macclenny, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "St. James AME (Orange Park)",
+            location: "535 McIntosh Ave, Orange Park, FL 32073",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Jeffrey Dove",
+            website: "",
+            description: "Serving the Orange Park community."
         },
-
-        // FLAGLER COUNTY
-
         {
-            title: "St. James AME Church",
-            location: "Bunnell, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "Mt. Zion AME (Southside)",
+            location: "3811 St. Augustine Rd, Jacksonville, FL 32207",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. George Hartsfield",
+            website: "",
+            description: "The Southside Jacksonville campus of Mt. Zion."
         },
-
-        // LEVY COUNTY
-
         {
-            title: "St. Paul AME Church",
-            location: "Chiefland, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "Philip R. Cousin AME",
+            location: "2625 Orange Picker Rd, Jacksonville, FL 32223",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Roger L.D. Williams, Esq.",
+            website: "",
+            description: "Serving the Mandarin/South Jacksonville area."
         },
-
-        // DIXIE COUNTY
-
         {
-            title: "Mt. Zion AME Church",
-            location: "Cross City, FL",
-            pastor: "",
-            time: "",
-            description: ""
+            title: "Bethel AME (Palatka)",
+            location: "719 Reid Street, Palatka, FL 32177",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Mandella P. Smith",
+            website: "",
+            description: "A historic congregation in Palatka dating back to 1866."
+        },
+        {
+            title: "Greater New Hope AME",
+            location: "2708 North Davis Street, Jacksonville, FL 32209",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Anthony Rogers",
+            website: "",
+            description: "An active AME community in Jacksonville."
+        },
+        {
+            title: "Mt. Zion AME (Hastings)",
+            location: "Hastings, FL 32145",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. D’Mrtri Burke",
+            website: "",
+            description: "Serving the Hastings community."
+        },
+        {
+            title: "New Bethel AME (San Mateo)",
+            location: "154 N. Boundary Ave, San Mateo, FL 32187",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Charlettaa Robinson",
+            website: "",
+            description: "AME ministry in San Mateo."
+        },
+        {
+            title: "Mt. Zion AME (Green Cove Springs)",
+            location: "Green Cove Springs, FL 32043",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. George L. Reed, Jr.",
+            website: "mtzion-amechurch.org",
+            description: "Serving the Green Cove Springs community."
+        },
+        {
+            title: "St. Luke AME",
+            location: "694 Pearl Street, St. Augustine, FL",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Steffanie Ramsey",
+            website: "",
+            description: "Part of the St. Augustine AME ministerial community."
+        },
+        {
+            title: "Hurst Chapel AME",
+            location: "85 East Bernard St, St. Augustine, FL 32084",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Rosalynn Long",
+            website: "",
+            description: "Worship and service in St. Augustine."
+        },
+        {
+            title: "New Zion AME",
+            location: "182295 NE 75th Street, Williston, FL 32696",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Elizabeth Carnegie",
+            website: "",
+            description: "Serving the Williston area."
+        },
+        {
+            title: "Allen Chapel AME (Williston)",
+            location: "48 NE 9th Street, Williston, FL 32696",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Keith Lowery",
+            website: "",
+            description: "A community church in Williston."
+        },
+        {
+            title: "Greggs Temple AME",
+            location: "1510 W 45th Street, Jacksonville, FL 32208",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. James Graham",
+            website: "",
+            description: "Dedicated to spiritual growth in Jacksonville."
+        },
+        {
+            title: "Bethel AME (Trenton)",
+            location: "Trenton, FL 32693",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Frank James",
+            website: "",
+            description: "Serving the Trenton community."
+        },
+        {
+            title: "Mount Olive AME (East Palatka)",
+            location: "115 Pine Street, East Palatka, FL 32131",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Holloway J. Samuel",
+            website: "mtolivechurch.info",
+            description: "AME ministry in East Palatka."
+        },
+        {
+            title: "Pleasant Grove AME",
+            location: "Georgetown, FL 32139",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Titerian Fields",
+            website: "",
+            description: "Serving the Georgetown community."
+        },
+        {
+            title: "New Hope AME (Bronson)",
+            location: "515 School Street, Bronson, FL 32621",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Frank James",
+            website: "",
+            description: "A community-focused church in Bronson."
+        },
+        {
+            title: "St. James AME (Welaka)",
+            location: "Welaka, FL 32193",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Sandra Gilyard",
+            website: "",
+            description: "Serving the Welaka and San Mateo areas."
+        },
+        {
+            title: "St. Paul AME (Atlantic Beach)",
+            location: "1410 Pearl Street, Atlantic Beach, FL 32233",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Malinda Samuel",
+            website: "",
+            description: "Serving the Mayport and Atlantic Beach community."
+        },
+        {
+            title: "Union Bethel AME",
+            location: "Crescent City, FL 32112",
+            serviceTime: "Sun: TBD",
+            bibleStudy: "Wed: TBD",
+            pastor: "Rev. Angela Scott",
+            website: "",
+            description: "AME ministry in Crescent City."
         }
     ];
 
