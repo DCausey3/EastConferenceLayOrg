@@ -20,7 +20,6 @@ import {RegionalPresence} from "./components/RegionalPresence";
 import {DistrictsLanding} from "./components/DistrictsLanding";
 import {AnalyticsTracker} from "./AnalyticsTracker";
 import {AllEvents} from "./components/AllEvents";
-import {EventAnnouncementModal} from "./EventModal";
 import {Registrations} from "./components/Registrations";
 import {ScrollToTop} from "./components/ScrollToTop";
 import {Resources} from "./components/Resources";
@@ -32,7 +31,7 @@ export default function App() {
         <Router>
             <AnalyticsTracker />
             <Header />
-            <EventAnnouncementModal />
+            {/*<EventAnnouncementModal />*/}
             <ScrollToTop />
 
 

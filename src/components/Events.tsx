@@ -31,8 +31,8 @@ export function Events() {
             category: "Conference",
             host: "East Conference",
             description: "An action-packed convention filled with powerful worship, impactful training, and an exclusive fireside chat with presiding elders.",
-            isRegistrationOpen: true,
-            featured: true
+            isRegistrationOpen: false,
+            featured: false
         },
         {
             title: "11th Episcopal District Lay Retreat",

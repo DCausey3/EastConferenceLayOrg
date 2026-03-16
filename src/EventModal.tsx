@@ -16,6 +16,7 @@ export function EventAnnouncementModal() {
 
     if (!isOpen) return null;
 
+
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <div className="flex flex-col md:flex-row w-full max-w-5xl overflow-hidden bg-white rounded-xl">

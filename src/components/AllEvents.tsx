@@ -28,8 +28,8 @@ export function AllEvents() {
             category: "Conference",
             host: "East Conference",
             description: "An action-packed convention filled with powerful worship, impactful training, and an exclusive fireside chat with presiding elders.",
-            isRegistrationOpen: true,
-            featured: true
+            isRegistrationOpen: false,
+            featured: false
         },
         {
             title: "11th Episcopal District Lay Retreat",
@@ -40,7 +40,7 @@ export function AllEvents() {
             category: "Lay",
             host: "Episcopal District",
             description: "District-wide virtual retreat focused on spiritual renewal and leadership development.",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: false
         },
         {
@@ -76,7 +76,7 @@ export function AllEvents() {
             category: "Lay",
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: true
         },
         {
@@ -124,7 +124,7 @@ export function AllEvents() {
             category: "Christian Education",
             host: "Episcopal District",
             description: "Leadership congress focused on youth development and Christian education training.",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: false
         },
         {
@@ -148,7 +148,7 @@ export function AllEvents() {
             category: "District",
             host: "District",
             description: "TBD",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: false
         }
     ];
