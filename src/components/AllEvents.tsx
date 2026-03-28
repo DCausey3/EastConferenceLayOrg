@@ -17,6 +17,7 @@ export function AllEvents() {
             host: "Episcopal District",
             description: "Executive leadership planning session for the 11th Episcopal District Lay Organization.",
             isRegistrationOpen: false,
+            isPast: false,
             featured: false
         },
         {
@@ -29,6 +30,7 @@ export function AllEvents() {
             host: "East Conference",
             description: "An action-packed convention filled with powerful worship, impactful training, and an exclusive fireside chat with presiding elders.",
             isRegistrationOpen: false,
+            isPast: true,
             featured: false
         },
         {
@@ -41,6 +43,7 @@ export function AllEvents() {
             host: "Episcopal District",
             description: "District-wide virtual retreat focused on spiritual renewal and leadership development.",
             isRegistrationOpen: false,
+            isPast: true,
             featured: false
         },
         {
@@ -53,6 +56,7 @@ export function AllEvents() {
             host: "Episcopal District",
             description: "Mid-year gathering for planning, alignment, and ministry updates across the district.",
             isRegistrationOpen: false,
+            isPast: true,
             featured: false
         },
         {
@@ -229,7 +233,7 @@ export function AllEvents() {
                                                 className={`w-full rounded-full ${event.isRegistrationOpen ? 'bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D]' : 'bg-gray-100 text-gray-400'}`}
                                                 disabled={!event.isRegistrationOpen}
                                             >
-                                                {event.isRegistrationOpen ? "Register Now" : "Coming Soon"}
+                                                {event.isRegistrationOpen ? "Register Now" : event.isPast ? "Getting Ready for Next Year" : "Coming Soon"}
                                             </Button>
                                             </Link>
                                         </div>

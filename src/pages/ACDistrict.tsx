@@ -374,14 +374,18 @@ export function AlachuaCentral() {
                 title: "3rd Annual District Convention",
                 date: "August 21-22, 2026",
                 time: "TBD",
+                Church: "TBD",
+                Pastor: "TBD",
                 location: "TBD"
             },
-            // {
-            //     title: "Quarterly Fellowship",
-            //     date: "Quarterly",
-            //     time: "3:00 PM",
-            //     location: "To Be Announced"
-            // }
+            {
+                title: "Alachua-Central District Meeting",
+                date: "Saturday, April 25, 2026",
+                time: "11:00 AM",
+                Church: "Union AME Church",
+                Pastor: "Rev. Raynetta L. Pandley",
+                location: "357 NW Queen Road, Lake City, FL 32055"
+            }
         ];
 
     return (
@@ -668,10 +672,14 @@ export function AlachuaCentral() {
                                                 {event.date}
                                             </p>
                                             <p className="text-gray-700">Time: {event.time}</p>
+                                            <p className="text-gray-700">Pastor: {event.Pastor}</p>
+                                            <p className="text-gray-700">Church: {event.Church && `${event.Church}, `}</p>
                                             <p className="text-gray-700 flex items-center gap-2">
                                                 <MapPin className="h-4 w-4 text-primary" />
                                                 {event.location}
                                             </p>
+
+
                                         </div>
                                     </CardContent>
                                 </Card>

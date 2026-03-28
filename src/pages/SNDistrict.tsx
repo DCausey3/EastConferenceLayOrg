@@ -377,6 +377,11 @@ export function SuwanneeNorthDistrict() {
             description: "Serving the Bellville/Jennings community."
         }
     ];
+    const zoomDetails = {
+        link: "https://us02web.zoom.us/j/82935529877?pwd=90QyulRqjnUKSEjxFfmkcWLzm4byJC.1",
+        meetingId: "829 3552 9877",
+        passcode: "701922"
+    };
     const events = [
         {
             title: "Next Meeting",
@@ -389,7 +394,7 @@ export function SuwanneeNorthDistrict() {
             date: "Tuesday, April 7, 2026",
             time: "7:30 PM",
             location: "Virtual"
-        }
+        },
     ];
 
     const scholarships: any[] = [
@@ -696,7 +701,18 @@ export function SuwanneeNorthDistrict() {
                                                 <MapPin className="h-4 w-4 text-primary"/>
                                                 {event.location}
                                             </p>
+                                            <div className="pt-2 text-sm text-slate-600">
+                                                <p className="flex justify-between border-b py-2">
+                                                    <span className="font-medium text-slate-500">Meeting ID:</span>
+                                                    <span className="font-mono">{zoomDetails.meetingId}</span>
+                                                </p>
+                                                <p className="flex justify-between py-2">
+                                                    <span className="font-medium text-slate-500">Passcode:</span>
+                                                    <span className="font-mono">{zoomDetails.passcode}</span>
+                                                </p>
+                                            </div>
                                         </div>
+
                                     </CardContent>
                                 </Card>
                             ))}
@@ -780,13 +796,13 @@ export function SuwanneeNorthDistrict() {
                                         )}
 
                                         {/* Service Time */}
-                                        {church.time && (
+                                        {church.serviceTime && (
                                             <div className="flex items-start gap-3 bg-secondary/30 p-3 rounded-md">
                                                 <Calendar className="h-5 w-5 text-primary shrink-0 mt-0.5"/>
                                                 <div>
                                                     <p className="text-xs uppercase font-bold text-gray-500 tracking-wider">Service
                                                         Times</p>
-                                                    <p className="text-sm text-gray-800 font-medium">{church.time}</p>
+                                                    <p className="text-sm text-gray-800 font-medium">{church.serviceTime}</p>
                                                 </div>
                                             </div>
                                         )}
