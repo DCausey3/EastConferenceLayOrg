@@ -1,12 +1,13 @@
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 
 import { Button } from "../components/ui/button";
-import {MapPin, Calendar, Users, Church, Heart, GraduationCap, Download, FileText, Mail} from "lucide-react";
+import {MapPin, Calendar, Users, Church, GraduationCap, Download, FileText, Mail} from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "../components/ui/carousel";
 import {Input} from "../components/ui/input";
 import {Textarea} from "../components/ui/textarea";
 import {useEffect, useState} from "react";
+import styles from './Hero.module.css';
 
 export function AlachuaCentral() {
     useEffect(() => {
@@ -361,12 +362,12 @@ export function AlachuaCentral() {
         ];
 
         const officers = [
-            { position: "District President", name: "Sharon Causey" },
-            { position: "1st Vice President", name: "Juanita Miles-Hamilton" },
-            { position: "Financial Secretary", name: "Nichelle Flannory" },
-            { position: "Treasurer", name: "Filicia Fair" },
-            { position: "Chaplain", name: "Brenda J. Green" },
-            { position: "Director of Lay Activities", name: "Delphine Jackson" }
+            { position: "District President", name: "Sharon Causey", image: "/Leadership/SharonCausey.jpg" , imagePosition: 'center top' },
+            { position: "1st Vice President", name: "Juanita Miles-Hamilton",image: "/AMELogo.png"  },
+            { position: "Financial Secretary", name: "Nichelle Flannory", image: "/AMELogo.png" },
+            { position: "Treasurer", name: "Filicia Fair", image: "/Leadership/FaliciaFair.jpg" },
+            { position: "Chaplain", name: "Brenda J. Green" ,image: "/Leadership/BrendaGreen.jpg" },
+            { position: "Director of Lay Activities", name: "Delphine Jackson", image: "/Leadership/DelphineJackson.jpg" }
         ];
 
         const events = [
@@ -389,166 +390,95 @@ export function AlachuaCentral() {
         ];
 
     return (
-        <div className="min-h-screen bg-gray-50">
+        <div className="min-h-screen bg-gray-50" >
             {/* Impactful Hero Section - No Carousel */}
-            <section className="grid min-h-screen md:min-h-[70vh] w-full overflow-hidden"
-                     style={{
-                         position: 'relative',
-                         height: 'clamp(70vh, 10vw + 60vh, 7x0vh)', /* Responsive height without media queries */
-                         backgroundColor: '#1B365D',               /* bg-primary */
-                         color: '#ffffff',                         /* text-white */
-                         overflow: 'hidden'                        /* overflow-hidden */
-                     }}>
-
-                {/* Replaced .hero-stack class with inline grid styles */}
-                <div className="grid w-full h-full" style={{
-                    position: 'absolute',
-                    top: 0,
-                    right: 0,
-                    bottom: 0,
-                    left: 0
-                }}>
-
-                    {/* LAYER 1: The Image */}
-                    <div className="w-full h-full" style={{ gridArea: '1 / 1' }}>
-                        <ImageWithFallback
-                            src={heroImages[0].url}
-                            alt="Alachua-Central District Community"
-                            className="w-full h-full object-cover object-center opacity-40"
-                            style={{
-                                width: '100%',
-                                height: '100%',
-                                objectFit: 'cover'
-                            }}
-                        />
-                    </div>
-
-                    {/* LAYER 2: The Gradients */}
-                    <div className="relative w-full h-full" style={{ gridArea: '1 / 1' }}>
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#1B365D]/95 via-[#1B365D]/80 to-[#1B365D]/90"
-                             style={{
-                                 position: 'absolute',
-                                 top: 0,
-                                 right: 0,
-                                 bottom: 0,
-                                 left: 0,
-                                 backgroundImage: 'linear-gradient(to bottom right, rgba(27, 54, 93, 0.95), rgba(27, 54, 93, 0.8), rgba(27, 54, 93, 0.9))'
-                             }}/>
-                        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#D4AF37]/10 to-transparent"
-                             style={{
-                                 position: 'absolute',
-                                 top: 0,
-                                 right: 0,
-                                 bottom: 0,
-                                 left: 0,
-                                 backgroundImage: 'linear-gradient(to top right, transparent, rgba(212, 175, 55, 0.1), transparent)'
-                             }}/>
-                    </div>
-
-                    {/* LAYER 3: The Content */}
-                    <div className="relative z-10 flex items-center justify-center py-20 px-4" style={{
-                        gridArea: '1 / 1',
-                        position: 'relative',
-                        zIndex: 10,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        paddingTop: '5rem',    /* py-20 = 80px */
-                        paddingBottom: '5rem',
-                        paddingLeft: '1rem',   /* px-4 = 16px */
-                        paddingRight: '1rem'
-                    }}>
-                        <div className="max-w-5xl mx-auto text-center text-white"
-                             style={{
-                                 maxWidth: '64rem',     /* max-w-5xl */
-                                 marginLeft: 'auto',
-                                 marginRight: 'auto',
-                                 textAlign: 'center',
-                                 color: '#ffffff'
-                             }}>
-                            <div className="w-24 h-1 bg-[#D4AF37] mx-auto mb-8 shadow-[0_0_15px_rgba(212,175,55,0.5)]"
-                                 style={{
-                                     width: '6rem',         /* w-24 = 96px */
-                                     height: '0.25rem',     /* h-1 = 4px */
-                                     backgroundColor: '#D4AF37',
-                                     marginLeft: 'auto',
-                                     marginRight: 'auto',
-                                     marginBottom: '2rem',  /* mb-8 = 32px */
-                                     boxShadow: '0 0 15px rgba(212, 175, 55, 0.5)'
-                                 }}/>
-
-                            <h1 className="text-5xl md:text-7xl lg:text-8xl mb-6 font-bold leading-tight"
-                                style={{
-                                    fontFamily: "'Lora', serif",
-                                    fontWeight: 'bold',
-                                    lineHeight: 1.2,
-                                    marginBottom: '1.5rem',
-                                    /* clamp(minimum, preferred, maximum) replaces text-5xl to text-8xl */
-                                    fontSize: 'clamp(3rem, 8vw, 6rem)'
-                                }}>
-                                Alachua-Central <br className="hidden md:block" /> District
-                            </h1>
-
-                            <p className="text-xl md:text-3xl mb-8 font-medium text-[#D4AF37]"
-                               style={{
-                                   fontFamily: "'Lora', serif",
-                                   fontStyle: 'italic',
-                                   fontWeight: 500,           /* font-medium */
-                                   color: '#D4AF37',
-                                   marginBottom: '2rem',      /* mb-8 = 32px */
-                                   fontSize: 'clamp(1.25rem, 4vw, 1.875rem)' /* text-xl to text-3xl */
-                               }}>
-                                Serving with Excellence in Central Florida
-                            </p>
-
-                            <div className="max-w-2xl mx-auto border-t border-white/20 pt-8"
-                                 style={{
-                                     maxWidth: '42rem',         /* max-w-2xl */
-                                     marginLeft: 'auto',
-                                     marginRight: 'auto',
-                                     borderTop: '1px solid rgba(255, 255, 255, 0.2)', /* border-white/20 */
-                                     paddingTop: '2rem'         /* pt-8 = 32px */
-                                 }}>
-                                <p className="text-lg md:text-xl uppercase tracking-[0.2em] font-light text-white/80"
-                                   style={{
-                                       textTransform: 'uppercase',
-                                       letterSpacing: '0.2em',
-                                       fontWeight: 300,           /* font-light */
-                                       color: 'rgba(255, 255, 255, 0.8)', /* text-white/80 */
-                                       fontSize: 'clamp(1.125rem, 2vw, 1.25rem)' /* text-lg to text-xl */
-                                   }}>
-                                    East Conference Lay Organization
-                                </p>
-                            </div>
-
-                            <div className="w-24 h-1 bg-[#D4AF37] mx-auto mt-10 shadow-[0_0_15px_rgba(212,175,55,0.5)]"
-                                 style={{
-                                     width: '6rem',             /* w-24 = 96px */
-                                     height: '0.25rem',         /* h-1 = 4px */
-                                     backgroundColor: '#D4AF37',
-                                     marginLeft: 'auto',
-                                     marginRight: 'auto',
-                                     marginTop: '2.5rem',       /* mt-10 = 40px */
-                                     boxShadow: '0 0 15px rgba(212, 175, 55, 0.5)'
-                                 }}/>
-                        </div>
-                    </div>
-
-                    {/* LAYER 4: The Bottom Border */}
-                    <div
-                        style={{
-                            position: 'absolute',
-                            bottom: 0,
-                            left: 0,
-                            width: '100%',
-                            height: '6px', // Slightly thicker to ensure visibility
-                            background: 'linear-gradient(to right, transparent, #D4AF37, transparent)',
-                            boxShadow: '0 -5px 15px rgba(212, 175, 55, 0.5)',
-                            zIndex: 99, // Higher than everything else
-                            pointerEvents: 'none' // Ensures it doesn't block clicks to buttons
-                        }}
+            <section
+                className="relative w-full overflow-hidden bg-[#1B365D]"
+                style={{ height: 'clamp(700px, 90vh, 950px)' }}
+            >
+                {/* LAYER 1: Background with Ken Burns Effect */}
+                <div className="absolute inset-0 z-0">
+                    <img
+                        src="/ACLO/ACLOHero.jpg"
+                        alt="Alachua-Central District Community"
+                        className={`w-full h-full object-cover ${styles.kenburns}`}
+                        style={{ opacity: 0.35, filter: 'contrast(1.1) brightness(0.7)' }}
                     />
                 </div>
+
+                {/* LAYER 2: Radial fog gradient for depth */}
+                <div
+                    className="absolute inset-0 z-10 pointer-events-none"
+                    style={{
+                        background: 'radial-gradient(ellipse 80% 60% at 50% 60%, rgba(13,31,60,0) 20%, rgba(13,31,60,0.75) 100%)',
+                    }}
+                />
+
+                {/* LAYER 3: Content */}
+                <div className="relative z-20 h-full flex flex-col items-center justify-center px-6 text-center">
+
+                    {/* Eyebrow */}
+                    <p className={`uppercase text-[#D4AF37] mb-8 ${styles.fadeUp}`}
+                       style={{
+                           fontFamily: "'Cinzel', serif",
+                           fontSize: 'clamp(0.6rem, 1.8vw, 0.85rem)',
+                           letterSpacing: '0.45em',
+                           animationDelay: '0.3s',
+                       }}>
+                        East Conference Lay Organization
+                    </p>
+
+                    {/* Gold rule with diamond */}
+                    <div className={`flex items-center gap-5 w-full max-w-sm mb-8 ${styles.fadeUp}`}
+                         style={{ animationDelay: '0.5s' }}>
+                        <div className="flex-1 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.6))' }} />
+                        <div className="w-2 h-2 bg-[#D4AF37] rotate-45" />
+                        <div className="flex-1 h-px" style={{ background: 'linear-gradient(270deg, transparent, rgba(212,175,55,0.6))' }} />
+                    </div>
+
+                    {/* Title */}
+                    <h1 className="font-bold leading-none mb-8"
+                        style={{
+                            fontFamily: "'Lora', serif",
+                            fontSize: 'clamp(4rem, 14vw, 6rem)',
+                            letterSpacing: '-0.02em',
+                        }}>
+                        <span className={`block ${styles.emergeFromBg}`} style={{ animationDelay: '0.6s' }}>
+                            <span className="text-white">Alachua</span>
+                            <span className="text-[#D4AF37]"> - Central</span>
+                        </span>
+                    </h1>
+
+                    {/* Subtitle */}
+                    <p className={`text-white/80 italic mb-10 ${styles.fadeUp}`}
+                       style={{
+                           fontFamily: "'Lora', serif",
+                           fontSize: 'clamp(0.95rem, 2.5vw, 1.25rem)',
+                           animationDelay: '1.4s',
+                       }}>
+                        Serving with Excellence in Central Florida
+                    </p>
+
+                    {/* Tag */}
+                    <p className={`uppercase ${styles.fadeUp}`}
+                       style={{
+                           fontFamily: "'Cinzel', serif",
+                           fontSize: 'clamp(0.55rem, 1.4vw, 0.72rem)',
+                           letterSpacing: '0.4em',
+                           color: 'rgba(212,175,55,0.75)',
+                           animationDelay: '1.8s',
+                       }}>
+                        District Correspondence
+                    </p>
+                </div>
+
+                {/* LAYER 4: Gold floor */}
+                <div className="absolute bottom-0 left-0 w-full h-[3px] z-30"
+                     style={{
+                         background: 'linear-gradient(90deg, transparent 0%, #D4AF37 40%, #D4AF37 60%, transparent 100%)',
+                         boxShadow: '0 -12px 40px rgba(212, 175, 55, 0.45)',
+                     }}
+                />
             </section>
 
 
@@ -637,13 +567,25 @@ export function AlachuaCentral() {
                         </div>
                         <div className="grid md:grid-cols-2 gap-6">
                             {officers.map((officer, index) => (
-                                <Card key={index}>
-                                    <CardHeader>
+                                <Card key={index} className="flex flex-row items-center gap-4 p-4">
+                                    {officer.image ? (
+                                        <img
+                                            src={officer.image}
+                                            alt={officer.name}
+                                            className="w-20 h-20 rounded-full object-cover shrink-0 border-2 border-primary/20"
+                                            style={{ objectPosition: officer.imagePosition ?? 'center top' }}
+                                        />
+                                    ) : (
+                                        <div className="w-20 h-20 rounded-full shrink-0 bg-primary/10 flex items-center justify-center border-2 border-primary/20">
+                <span className="text-primary font-semibold text-xl">
+                  {officer.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                </span>
+                                        </div>
+                                    )}
+                                    <div>
                                         <CardTitle className="text-lg">{officer.position}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-gray-700">{officer.name}</p>
-                                    </CardContent>
+                                        <p className="text-gray-700 mt-1">{officer.name}</p>
+                                    </div>
                                 </Card>
                             ))}
                         </div>
