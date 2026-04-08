@@ -18,7 +18,7 @@ const officers: Officer[] = [
   { title: "Corresponding Secretary", name: "Robyne Edwards" },
   { title: "Treasurer", name: "Vacant", isVacant: true, image:'/AMELogo.png',  imagePosition: '50% 10%' },
   { title: "Financial Secretary", name: "Filicia Fair" , image:'/Leadership/FaliciaFair.jpg',  imagePosition: '50% 10%' },
-  { title: "Chaplain", name: "Brenda Green" , image:'/Leadership/BrendaGreen.jpg',  imagePosition: '50% 15%' },
+  { title: "Chaplain", name: "Vacant" , isVacant: true, image:'/AMELogo.png',  imagePosition: '50% 15%' },
   { title: "Parliamentarian", name: "Carla Blalock" },
   { title: "Historiographer", name: "Dionne Arline" , image:'/Leadership/Dionne.jpg',  imagePosition: '50% 20%' },
   { title: "Director of Lay Activities", name: "Delphine Jackson" ,  image:'/Leadership/DelphineJackson.jpg',  imagePosition: '50% 25%' },

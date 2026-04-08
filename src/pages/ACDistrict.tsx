@@ -363,8 +363,8 @@ export function AlachuaCentral() {
 
         const officers = [
             { position: "District President", name: "Sharon Causey", image: "/Leadership/SharonCausey.jpg" , imagePosition: 'center top' },
-            { position: "1st Vice President", name: "Juanita Miles-Hamilton",image: "/AMELogo.png"  },
-            { position: "Financial Secretary", name: "Nichelle Flannory", image: "/AMELogo.png" },
+            { position: "1st Vice President", name: "Juanita Miles-Hamilton",image:'/AMELogo.png'  },
+            { position: "Financial Secretary", name: "Nichelle Flannory", image:'/AMELogo.png' },
             { position: "Treasurer", name: "Filicia Fair", image: "/Leadership/FaliciaFair.jpg" },
             { position: "Chaplain", name: "Brenda J. Green" ,image: "/Leadership/BrendaGreen.jpg" },
             { position: "Director of Lay Activities", name: "Delphine Jackson", image: "/Leadership/DelphineJackson.jpg" }
