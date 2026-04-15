@@ -24,7 +24,7 @@ const officers: Officer[] = [
   { title: "Director of Lay Activities", name: "Delphine Jackson" ,  image:'/Leadership/DelphineJackson.jpg',  imagePosition: '50% 25%' },
   { title: "Director of Public Relations", name: "Vacant", isVacant: true , image:'/AMELogo.png',  imagePosition: '50% 10%' },
   { title: "Director of Lay Benevolent", name: "Maria Pearson Cole", image:'/Leadership/MariaCole.jpg',  imagePosition: '50% 5%' },
-  { title: "Young Adult Representative", name: "Garian Cason" },
+  { title: "Young Adult Representative", name: "Vacant" , isVacant: true , image:'/AMELogo.png',  imagePosition: '50% 10%'},
   { title: "Registrar", name: "Jacqueline Bryant" },
     { title: "Suwannee-North District President", name: "Rhoshonda L. Herring" },
     { title: "Alachua-Central District President", name: "Sharon Causey", image:'/Leadership/SharonCausey.jpg',  imagePosition: '50% 10%' },

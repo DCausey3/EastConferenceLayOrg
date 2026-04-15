@@ -385,17 +385,12 @@ export function SuwanneeNorthDistrict() {
     };
     const events = [
         {
-            title: "Next Meeting",
-            date: "Thursday, March 19, 2026",
-            time: "7:00 PM",
-            location: "Virtual"
-        },
-        {
-            title: "Election Date",
-            date: "Tuesday, April 7, 2026",
-            time: "7:30 PM",
-            location: "Virtual"
-        },
+            title: "District Meetings",
+            date: "Coming Soon",
+            time: "TBD",
+            location: "To be announced",
+            status: "pending"
+        }
     ];
 
     const scholarships: any[] = [
@@ -596,7 +591,7 @@ export function SuwanneeNorthDistrict() {
                     <div className="max-w-4xl mx-auto">
                         <div className="text-center mb-8">
                             <Users className="h-12 w-12 mx-auto mb-3 text-primary"/>
-                            <h2 className="text-3xl font-semibold text-primary">District Officers</h2>
+                            <h2 className="text-3xl font-semibold text-primary text-center">District Officers</h2>
                         </div>
                         <div className="grid md:grid-cols-2 gap-6">
                             {officers.map((officer, index) => (
@@ -615,6 +610,7 @@ export function SuwanneeNorthDistrict() {
             </section>
 
             {/* Events & Meeting Times */}
+            {/* Events & Meeting Times */}
             <section className="py-12">
                 <div className="container mx-auto px-4">
                     <div className="max-w-4xl mx-auto">
@@ -622,35 +618,21 @@ export function SuwanneeNorthDistrict() {
                             <Calendar className="h-12 w-12 mx-auto mb-3 text-primary"/>
                             <h2 className="text-3xl font-semibold text-primary">Events & Meeting Times</h2>
                         </div>
-                        <div className="grid md:grid-cols-2 gap-6">
+                        <div className="max-w-md mx-auto">
                             {events.map((event, index) => (
                                 <Card key={index} className="border-l-4 border-l-primary">
                                     <CardHeader>
-                                        <CardTitle>{event.title}</CardTitle>
+                                        <CardTitle className="text-center"> {event.title}</CardTitle>
                                     </CardHeader>
                                     <CardContent>
-                                        <div className="space-y-2">
-                                            <p className="text-gray-700 flex items-center gap-2">
-                                                <Calendar className="h-4 w-4 text-primary"/>
-                                                {event.date}
+                                        <div className="space-y-4 text-center py-4">
+                                            <p className="text-xl font-medium text-gray-900">
+                                                Meeting details will be posted soon.
                                             </p>
-                                            <p className="text-gray-700">Time: {event.time}</p>
-                                            <p className="text-gray-700 flex items-center gap-2">
-                                                <MapPin className="h-4 w-4 text-primary"/>
-                                                {event.location}
+                                            <p className="text-gray-600">
+                                                Please check back later for updated dates, times, and locations for the Suwannee-North District.
                                             </p>
-                                            <div className="pt-2 text-sm text-slate-600">
-                                                <p className="flex justify-between border-b py-2">
-                                                    <span className="font-medium text-slate-500">Meeting ID:</span>
-                                                    <span className="font-mono">{zoomDetails.meetingId}</span>
-                                                </p>
-                                                <p className="flex justify-between py-2">
-                                                    <span className="font-medium text-slate-500">Passcode:</span>
-                                                    <span className="font-mono">{zoomDetails.passcode}</span>
-                                                </p>
-                                            </div>
                                         </div>
-
                                     </CardContent>
                                 </Card>
                             ))}
