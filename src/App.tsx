@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route,Navigate } from "react-router-dom";
 
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -23,10 +23,11 @@ import {AllEvents} from "./components/AllEvents";
 import {Registrations} from "./components/Registrations";
 import {ScrollToTop} from "./components/ScrollToTop";
 import {Resources} from "./components/Resources";
+import {useSubdomain} from "./hooks/useSubDomain";
 
 export default function App() {
 
-
+    const { route } = useSubdomain();
     return (
         <Router>
             <AnalyticsTracker />
@@ -42,21 +43,25 @@ export default function App() {
                     <Route
                         path="/"
                         element={
-                            <>
-                                <Hero />
-                                <RegionalPresence />
-                                <Officers />
-                                <Meetings />
-                                <Events />
-                                <DocumentCenter />
-
-                                <Contact />
-
-                            </>
+                            route ? (
+                                <Navigate to={route} replace />  // 👈 subdomain redirect
+                            ) : (
+                                <>
+                                    <Hero />
+                                    <RegionalPresence />
+                                    <Officers />
+                                    <Meetings />
+                                    <Events />
+                                    <DocumentCenter />
+                                    <Contact />
+                                </>
+                            )
                         }
                     />
 
+
                     {/* Separate Pages */}
+
                     <Route path="/constitution" element={<Constitution />} />
                     <Route path="/about" element={<About />} />
                     <Route path="/Mission" element={<ChurchMission />} />

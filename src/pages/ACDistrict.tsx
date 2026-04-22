@@ -6,13 +6,11 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "../components/ui/carousel";
 import {Input} from "../components/ui/input";
 import {Textarea} from "../components/ui/textarea";
-import {useEffect, useState} from "react";
+import { useState} from "react";
 import styles from './Hero.module.css';
 
 export function AlachuaCentral() {
-    useEffect(() => {
-        document.title = "Alachua Central District | East Conference Lay";
-    }, []);
+
     const [isSubmitting, setIsSubmitting] = useState(false);
     // 1. Create the state for the form
     const [formData, setFormData] = useState({
@@ -392,6 +390,11 @@ export function AlachuaCentral() {
     return (
         <div className="min-h-screen bg-gray-50" >
             {/* Impactful Hero Section - No Carousel */}
+            <Helmet>
+                <title>Alachua Central District | East Conference Lay Organization</title>
+                <meta name="description" content="Alachua Central District of the AME East Conference Lay Organization." />
+                <link rel="canonical" href="https://alachuacentral.eastconferencelay.org" />
+            </Helmet>
             <section
                 className="relative w-full overflow-hidden bg-[#1B365D]"
                 style={{ height: 'clamp(700px, 90vh, 950px)' }}
