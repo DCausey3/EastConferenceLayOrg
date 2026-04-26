@@ -573,12 +573,14 @@ export function AlachuaCentral() {
                             {officers.map((officer, index) => (
                                 <Card key={index} className="flex flex-row items-center gap-4 p-4">
                                     {officer.image ? (
-                                        <img
-                                            src={officer.image}
-                                            alt={officer.name}
-                                            className="w-20 h-20 rounded-full object-cover shrink-0 border-2 border-primary/20"
-                                            style={{ objectPosition: officer.imagePosition ?? 'center top' }}
-                                        />
+                                        <div className="shrink-0 w-36 h-36 rounded-full overflow-hidden border-2 border-primary/20">
+                                            <img
+                                                src={officer.image}
+                                                alt={officer.name}
+                                                className="w-full h-full object-cover"
+                                                style={{ objectPosition: officer.imagePosition ?? 'center top' }}
+                                            />
+                                        </div>
                                     ) : (
                                         <div className="w-20 h-20 rounded-full shrink-0 bg-primary/10 flex items-center justify-center border-2 border-primary/20">
                 <span className="text-primary font-semibold text-xl">
