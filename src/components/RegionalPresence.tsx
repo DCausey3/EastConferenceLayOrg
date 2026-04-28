@@ -12,7 +12,7 @@ const DISTRICT_MAP: Record<string, string> = {
     'Alachua': 'Alachua-Central','Bradford': 'Alachua-Central','Gilchrist': 'Alachua-Central',
     'Levy': 'Alachua-Central','Union': 'Alachua-Central',
     'Clay': 'South','Flagler': 'South','Putnam': 'South','St. Johns': 'South',
-    'Duval': 'South','Nassau': 'South','Baker': 'South',
+    'Duval': 'South, Suwannee-North, Alachua-Central','Nassau': 'South','Baker': 'South',
     'Columbia': 'Suwannee-North','Dixie': 'Suwannee-North','Hamilton': 'Suwannee-North',
     'Lafayette': 'Suwannee-North','Suwannee': 'Suwannee-North'
 };
@@ -21,6 +21,7 @@ const DISTRICT_COLORS: Record<string, string> = {
     'Alachua-Central': '#1B4F8A',
     'South': '#2D7A4F',
     'Suwannee-North': '#8B4513'
+
 };
 
 export function RegionalPresence() {
