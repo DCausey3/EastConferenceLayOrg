@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { Clock, MapPin, Calendar } from "lucide-react";
+import {Clock, MapPin, Calendar, Navigation} from "lucide-react";
 
 export function Meetings() {
     const year = new Date().getFullYear();
@@ -30,22 +30,39 @@ export function Meetings() {
 
         return fifthSundays;
     }
-    const locationByMonth: Record<number, string> = {
-        2: "Bethel AME, Palatka, FL",      // March (0-indexed month)
-        5: "", // June
-        8: "",    // September
-        10: ""  // November
+    const locationByMonth: Record<number, { name: string; address: string; mapsUrl: string }> = {
+        2: {
+            name: "Bethel AME Church",
+            address: "179 Reid St, Palatka, FL 32177",
+            mapsUrl: "https://maps.google.com/?q=179+Reid+St,+Palatka,+FL+32177",
+        },
+        4: {
+            name: "Mt. Zion AME Church",
+            address: "601 N Washington St, Hastings, FL 32145",
+            mapsUrl: "https://maps.google.com/?q=601+N+Washington+St,+Hastings,+FL+32145",
+        },
+        7: {
+            name: "Greater Payne AME Church",
+            address: "1230 E 23rd St, Jacksonville, FL 32206",
+            mapsUrl: "https://maps.google.com/?q=1230+E+23rd+St,+Jacksonville,+FL+32206",
+        },
+        10: {
+            name: "Location TBD",
+            address: "",
+            mapsUrl: "",
+        },
     };
 
-
-        const meetings = fifthSundays.map((date) => ({
+    const meetings = fifthSundays.map((date) => {
+        const loc = locationByMonth[date.getMonth()];
+        return {
             title: "Quarterly 5th Sunday Lay Meeting",
             date: date.toDateString(),
             time: "3:30 PM",
-            location: locationByMonth[date.getMonth()] || "Location TBD",
-            description:
-                "District-wide Lay Organization meeting held on every 5th Sunday."
-        }));
+            location: loc ?? { name: "Location TBD", address: "", mapsUrl: "" },
+            description: "District-wide Lay Organization meeting held on every 5th Sunday.",
+        };
+    });
 
         return (
             <section id="meetings" className="py-20 bg-white">
@@ -74,13 +91,29 @@ export function Meetings() {
                                         <Clock className="h-4 w-4 mr-2 text-primary"/>
                                         {meeting.time}
                                     </div>
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <MapPin className="h-4 w-4 mr-2 text-primary"/>
-                                        {meeting.location}
+                                    <div className="flex items-start text-sm text-gray-600">
+                                    <MapPin className="h-4 w-4 mr-2 mt-0.5 text-primary shrink-0" />
+                                    <div>
+                                        {meeting.location.name && (
+                                            <p className="font-medium text-gray-800">{meeting.location.name}</p>
+                                        )}
+                                        {meeting.location.address && (
+                                            <p className="text-gray-500">{meeting.location.address}</p>
+                                        )}
                                     </div>
-                                    <p className="text-gray-600 text-sm">
-                                        {meeting.description}
-                                    </p>
+                                </div>
+                                    <p className="text-gray-600 text-sm">{meeting.description}</p>
+                                    {meeting.location.mapsUrl && (
+
+                                      <a  href={meeting.location.mapsUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
+                                        >
+                                        <Navigation className="h-4 w-4" />
+                                        Get Directions
+                                        </a>
+                                        )}
                                 </CardContent>
                             </Card>
                         ))}
