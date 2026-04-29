@@ -69,7 +69,7 @@ export default function App() {
                     <Route path="/AllDistricts" element={<DistrictsLanding />} />
                     <Route path="/AlachuaCentral" element ={<AlachuaCentral />} />
                     <Route path="/SuwanneeNorth" element ={<SuwanneeNorthDistrict />} />
-                    <Route path="/South" element={<SouthDistrict />} />
+                    <Route path="/SouthDistrict" element={<SouthDistrict />} />
                     <Route path="/AllEvents" element={<AllEvents />} />
                     <Route path="/Registration" element={<Registrations />} />
                     <Route path="/Resources" element={<Resources /> } />

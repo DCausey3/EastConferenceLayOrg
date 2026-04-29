@@ -1,7 +1,7 @@
 const subdomainRoutes: Record<string, string> = {
     alachuacentral: "/AlachuaCentral",
     suwanneenorth: "/SuwanneeNorth",
-    south: "/South",
+    south: "/SouthDistrict",
 };
 
 export const useSubdomain = () => {

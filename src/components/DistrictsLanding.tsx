@@ -227,7 +227,7 @@ export function DistrictsLanding() {
                                                     to={
                                                         district.id === "alachua-central" ? "/AlachuaCentral" :
                                                             district.id === "suwannee-north" ? "/SuwanneeNorth" :
-                                                                "/South"
+                                                                "/SouthDistrict"
                                                     }
                                                 >
                                                     <span className="font-semibold tracking-wide">Learn More About {district.name.split(' ')[0]}</span>

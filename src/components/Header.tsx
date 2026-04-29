@@ -118,7 +118,7 @@ export function Header() {
                                     <Link to="/SuwanneeNorth">Suwannee-North District</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/South">South District</Link>
+                                    <Link to="/SouthDistrict">South District</Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -231,7 +231,7 @@ export function Header() {
                             <Link to="/SuwanneeNorth" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 Suwannee-North District
                             </Link>
-                            <Link to="/South" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link to="/SouthDistrict" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 South District
                             </Link>
                         </div>
