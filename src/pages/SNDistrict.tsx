@@ -403,7 +403,7 @@ export function SuwanneeNorthDistrict() {
             <Helmet>
                 <title>Suwannee-North District | East Conference Lay</title>
                 <meta name="description" content="Suwannee-North District of the AME East Conference Lay Organization." />
-                <link rel="canonical" href="https://suwanneenorth.eastconferencelay.org" />
+                <link rel="canonical" href="https://https://eastconferencelay.org/SuwanneeNorth" />
             </Helmet>
             {/* Impactful Hero Section - No Carousel */}
             <section

@@ -324,7 +324,7 @@ export function SouthDistrict() {
             <Helmet>
                 <title>South District | East Conference Lay</title>
                 <meta name="description" content="South District of the AME East Conference Lay Organization." />
-                <link rel="canonical" href="https://southdistrict.eastconferencelay.org" />
+                <link rel="canonical" href="https://https://eastconferencelay.org/SouthDistrict" />
             </Helmet>
             {/* Impactful Hero Section - No Carousel */}
             <section

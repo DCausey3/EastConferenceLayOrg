@@ -395,7 +395,7 @@ export function AlachuaCentral() {
             <Helmet>
                 <title>Alachua Central District | East Conference Lay Organization</title>
                 <meta name="description" content="Alachua Central District of the AME East Conference Lay Organization." />
-                <link rel="canonical" href="https://alachuacentral.eastconferencelay.org" />
+                <link rel="canonical" href="https://eastconferencelay.org/AlachuaCentral" />
             </Helmet>
             <section
                 className="relative w-full overflow-hidden bg-[#1B365D]"
