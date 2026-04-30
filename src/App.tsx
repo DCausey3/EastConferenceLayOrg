@@ -23,42 +23,36 @@ import {AllEvents} from "./components/AllEvents";
 import {Registrations} from "./components/Registrations";
 import {ScrollToTop} from "./components/ScrollToTop";
 import {Resources} from "./components/Resources";
-import {useSubdomain} from "./hooks/useSubDomain";
+
+import {EventAnnouncementModal} from "./EventModal";
 
 export default function App() {
 
-    const { route } = useSubdomain();
     return (
         <Router>
             <AnalyticsTracker />
             <Header />
-            {/*<EventAnnouncementModal />*/}
+            <EventAnnouncementModal />
             <ScrollToTop />
 
 
             <main className="min-h-screen">
                 <Routes>
-
                     {/* Home Page */}
                     <Route
                         path="/"
                         element={
-                            route ? (
-                                <Navigate to={route} replace />  // 👈 subdomain redirect
-                            ) : (
-                                <>
-                                    <Hero />
-                                    <RegionalPresence />
-                                    <Officers />
-                                    <Meetings />
-                                    <Events />
-                                    <DocumentCenter />
-                                    <Contact />
-                                </>
-                            )
+                            <>
+                                <Hero />
+                                <RegionalPresence />
+                                <Officers />
+                                <Meetings />
+                                <Events />
+                                <DocumentCenter />
+                                <Contact />
+                            </>
                         }
                     />
-
 
                     {/* Separate Pages */}
 

@@ -371,6 +371,14 @@ export function AlachuaCentral() {
 
         const events = [
             {
+                title: "Alachua-Central District Meeting",
+                date: "Saturday, April 25, 2026",
+                time: "11:00 AM",
+                Church: "Union AME Church",
+                Pastor: "Rev. Raynetta L. Pandley",
+                location: "357 NW Queen Road, Lake City, FL 32055"
+            },
+            {
                 title: "3rd Annual District Convention",
                 date: "August 21-22, 2026",
                 time: "TBD",
@@ -378,14 +386,7 @@ export function AlachuaCentral() {
                 Pastor: "TBD",
                 location: "TBD"
             },
-            {
-                title: "Alachua-Central District Meeting",
-                date: "Saturday, April 25, 2026",
-                time: "11:00 AM",
-                Church: "Union AME Church",
-                Pastor: "Rev. Raynetta L. Pandley",
-                location: "357 NW Queen Road, Lake City, FL 32055"
-            }
+
         ];
 
     return (
@@ -564,16 +565,21 @@ export function AlachuaCentral() {
             {/* Officers Section */}
             <section className="py-12 bg-white">
                 <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
+                    <div className="max-w-5xl mx-auto">
+                        <div className="text-center mb-10">
                             <Users className="h-12 w-12 mx-auto mb-3 text-primary" />
                             <h2 className="text-3xl font-semibold text-primary">District Officers</h2>
                         </div>
-                        <div className="grid md:grid-cols-2 gap-6">
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                             {officers.map((officer, index) => (
-                                <Card key={index} className="flex flex-row items-center gap-4 p-4">
+                                <div
+                                    key={index}
+                                    className="flex flex-col overflow-hidden rounded-2xl border border-gray-100 shadow-md bg-white"
+                                >
+                                    {/* Portrait image fills top */}
                                     {officer.image ? (
-                                        <div className="shrink-0 w-36 h-36 rounded-full overflow-hidden border-2 border-primary/20">
+                                        <div className="w-full aspect-[3/4] overflow-hidden bg-gray-100">
                                             <img
                                                 src={officer.image}
                                                 alt={officer.name}
@@ -582,17 +588,23 @@ export function AlachuaCentral() {
                                             />
                                         </div>
                                     ) : (
-                                        <div className="w-20 h-20 rounded-full shrink-0 bg-primary/10 flex items-center justify-center border-2 border-primary/20">
-                <span className="text-primary font-semibold text-xl">
-                  {officer.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
-                </span>
+                                        <div className="w-full aspect-[3/4] bg-primary/10 flex items-center justify-center">
+                                <span className="text-primary font-semibold text-4xl">
+                                    {officer.name.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                                </span>
                                         </div>
                                     )}
-                                    <div>
-                                        <CardTitle className="text-lg">{officer.position}</CardTitle>
-                                        <p className="text-gray-700 mt-1">{officer.name}</p>
+
+                                    {/* Name & title below image */}
+                                    <div className="p-4 border-t border-gray-100 bg-white">
+                                        <p className="text-xs font-bold uppercase tracking-widest text-[#D4AF37] mb-1">
+                                            {officer.position}
+                                        </p>
+                                        <p className="text-sm font-semibold text-[#1B365D] leading-snug">
+                                            {officer.name}
+                                        </p>
                                     </div>
-                                </Card>
+                                </div>
                             ))}
                         </div>
                     </div>

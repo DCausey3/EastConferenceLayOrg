@@ -4,11 +4,10 @@ import { MapPin, Calendar, Users, Church, Heart, GraduationCap, FileText, Downlo
 import styles from './Hero.module.css';
 
 import {useEffect} from "react";
+import {Helmet} from "react-helmet-async";
 
 export function SouthDistrict() {
-    useEffect(() => {
-        document.title = "South District | East Conference Lay";
-    }, []);
+
     const heroImages = [
         {
             url:"/South/SouthDistrictHero.jpg",
@@ -322,6 +321,11 @@ export function SouthDistrict() {
 
     return (
         <div className="min-h-screen bg-gray-50">
+            <Helmet>
+                <title>South District | East Conference Lay</title>
+                <meta name="description" content="South District of the AME East Conference Lay Organization." />
+                <link rel="canonical" href="https://southdistrict.eastconferencelay.org" />
+            </Helmet>
             {/* Impactful Hero Section - No Carousel */}
             <section
                 className="relative w-full overflow-hidden bg-[#1B365D]"

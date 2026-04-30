@@ -10,14 +10,12 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "../components/ui/carousel";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {Input} from "../components/ui/input";
 import {Textarea} from "../components/ui/textarea";
+import {Helmet} from "react-helmet-async";
 
 export function SuwanneeNorthDistrict() {
-    useEffect(() => {
-        document.title = "Suwannee-North District | East Conference Lay";
-    }, []);
     const [isSubmitting, setIsSubmitting] = useState(false);
     // 1. Create the state for the form
     const [formData, setFormData] = useState({
@@ -402,6 +400,11 @@ export function SuwanneeNorthDistrict() {
 
     return (
         <div className="min-h-screen bg-gray-50">
+            <Helmet>
+                <title>Suwannee-North District | East Conference Lay</title>
+                <meta name="description" content="Suwannee-North District of the AME East Conference Lay Organization." />
+                <link rel="canonical" href="https://suwanneenorth.eastconferencelay.org" />
+            </Helmet>
             {/* Impactful Hero Section - No Carousel */}
             <section
                 className="relative w-full overflow-hidden bg-[#1B365D]"

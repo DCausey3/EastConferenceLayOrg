@@ -75,16 +75,16 @@ export function Events() {
         },
         {
             title: "11th Episcopal District Lay Convention",
-            date: "June 8-10, 2026",
-            startDate: "2026-06-08",
+            date: "June 9-12, 2026",
+            startDate: "2026-06-09",
             month: "June",
             time: "TBD",
-            location: "Tallahassee, Florida",
+            location: "DoubleTree Hilton, Tallahassee, FL",
             category: "Lay",
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
-            isRegistrationOpen: false,
-            featured: false
+            isRegistrationOpen: true,
+            featured: true
         },
         {
             title: "AME Bishops’ Council & General Board Meeting",
