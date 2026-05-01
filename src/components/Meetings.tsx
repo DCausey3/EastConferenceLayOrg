@@ -1,10 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import {Clock, MapPin, Calendar, Navigation} from "lucide-react";
+import { Clock, MapPin, Calendar, Navigation, Star } from "lucide-react";
 
 export function Meetings() {
     const year = new Date().getFullYear();
-    const fifthSundays = getFifthSundays(year);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     function getFifthSundays(year: number) {
         const fifthSundays: Date[] = [];
 
@@ -13,13 +15,10 @@ export function Meetings() {
 
             for (let day = 1; day <= 31; day++) {
                 const date = new Date(year, month, day);
-
-                // Stop if month rolls over
                 if (date.getMonth() !== month) break;
 
-                if (date.getDay() === 0) { // 0 = Sunday
+                if (date.getDay() === 0) {
                     sundayCount++;
-
                     if (sundayCount === 5) {
                         fifthSundays.push(date);
                         break;
@@ -30,6 +29,9 @@ export function Meetings() {
 
         return fifthSundays;
     }
+
+    const fifthSundays = getFifthSundays(year);
+
     const locationByMonth: Record<number, { name: string; address: string; mapsUrl: string }> = {
         2: {
             name: "Bethel AME Church",
@@ -53,59 +55,97 @@ export function Meetings() {
         },
     };
 
-    const meetings = fifthSundays.map((date) => {
+    const rawMeetings = fifthSundays.map((date) => {
         const loc = locationByMonth[date.getMonth()];
+        const isPast = date < today;
         return {
             title: "Quarterly 5th Sunday Lay Meeting",
-            date: date.toDateString(),
+            date,
+            dateString: date.toDateString(),
             time: "3:30 PM",
             location: loc ?? { name: "Location TBD", address: "", mapsUrl: "" },
             description: "District-wide Lay Organization meeting held on every 5th Sunday.",
+            isPast,
         };
     });
 
-        return (
-            <section id="meetings" className="py-20 bg-white">
-                <div className="container mx-auto px-4">
-                    <div className="text-center mb-16">
-                        <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                            Connect With Us
-                        </h2>
-                        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                            We gather as a conference every fifth Sunday to discuss our mission, ministry, and the work of the Lay Organization.
-                        </p>
-                    </div>
+    // Separate upcoming and past, then sort each group
+    const upcoming = rawMeetings.filter((m) => !m.isPast).sort((a, b) => a.date.getTime() - b.date.getTime());
+    const past = rawMeetings.filter((m) => m.isPast).sort((a, b) => a.date.getTime() - b.date.getTime());
 
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                        {meetings.map((meeting, index) => (
-                            <Card key={index} className="hover:shadow-lg transition-shadow">
+    // Upcoming first, then past ones rotate to the end
+    const meetings = [...upcoming, ...past];
+
+    // The first upcoming meeting gets the highlight
+    const nextMeetingIndex = meetings.findIndex((m) => !m.isPast);
+
+    return (
+        <section id="meetings" className="py-20 bg-white">
+            <div className="container mx-auto px-4">
+                <div className="text-center mb-16">
+                    <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+                        Connect With Us
+                    </h2>
+                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                        We gather as a conference every fifth Sunday to discuss our mission, ministry, and the work of the Lay Organization.
+                    </p>
+                </div>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    {meetings.map((meeting, index) => {
+                        const isNext = index === nextMeetingIndex;
+                        const isPast = meeting.isPast;
+
+                        return (
+                            <Card
+                                key={index}
+                                className={`relative hover:shadow-lg transition-shadow
+                                    ${isNext ? "border-2 border-primary shadow-md" : ""}
+                                    ${isPast ? "opacity-60 grayscale-[30%]" : ""}
+                                `}
+                            >
+                                {/* Next Meeting badge */}
+                                {isNext && (
+                                    <div className="absolute -top-3 left-4 flex items-center gap-1 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
+                                        <Star className="h-3 w-3 fill-white" />
+                                        Next Meeting
+                                    </div>
+                                )}
+
+                                {/* Past badge */}
+                                {isPast && (
+                                    <div className="absolute -top-3 left-4 bg-gray-400 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
+                                        Past
+                                    </div>
+                                )}
+
                                 <CardHeader>
                                     <CardTitle className="text-lg">{meeting.title}</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-3">
                                     <div className="flex items-center text-sm text-gray-600">
-                                        <Calendar className="h-4 w-4 mr-2 text-primary"/>
-                                        {meeting.date}
+                                        <Calendar className="h-4 w-4 mr-2 text-primary" />
+                                        {meeting.dateString}
                                     </div>
                                     <div className="flex items-center text-sm text-gray-600">
-                                        <Clock className="h-4 w-4 mr-2 text-primary"/>
+                                        <Clock className="h-4 w-4 mr-2 text-primary" />
                                         {meeting.time}
                                     </div>
                                     <div className="flex items-start text-sm text-gray-600">
-                                    <MapPin className="h-4 w-4 mr-2 mt-0.5 text-primary shrink-0" />
-                                    <div>
-                                        {meeting.location.name && (
-                                            <p className="font-medium text-gray-800">{meeting.location.name}</p>
-                                        )}
-                                        {meeting.location.address && (
-                                            <p className="text-gray-500">{meeting.location.address}</p>
-                                        )}
+                                        <MapPin className="h-4 w-4 mr-2 mt-0.5 text-primary shrink-0" />
+                                        <div>
+                                            {meeting.location.name && (
+                                                <p className="font-medium text-gray-800">{meeting.location.name}</p>
+                                            )}
+                                            {meeting.location.address && (
+                                                <p className="text-gray-500">{meeting.location.address}</p>
+                                            )}
+                                        </div>
                                     </div>
-                                </div>
                                     <p className="text-gray-600 text-sm">{meeting.description}</p>
                                     {meeting.location.mapsUrl && (
-
-                                      <a  href={meeting.location.mapsUrl}
+                                        <a
+                                        href={meeting.location.mapsUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
@@ -116,27 +156,10 @@ export function Meetings() {
                                         )}
                                 </CardContent>
                             </Card>
-                        ))}
-                    </div>
-
-                    {/*<div className="bg-primary/5 rounded-lg p-8 text-center">*/}
-                    {/*  <h3 className="text-2xl font-semibold mb-4">Ready to Join Us?</h3>*/}
-                    {/*  <p className="text-gray-600 mb-6 max-w-2xl mx-auto">*/}
-                    {/*    Whether you're new to faith or looking for a church home, we welcome you with open arms. */}
-                    {/*    Come as you are and discover how you can grow and serve alongside our community.*/}
-                    {/*  </p>*/}
-                    {/*  <div className="flex flex-col sm:flex-row gap-4 justify-center">*/}
-                    {/*    <Button size="lg" className="px-8">*/}
-                    {/*      <Calendar className="h-5 w-5 mr-2" />*/}
-                    {/*      Plan Your Visit*/}
-                    {/*    </Button>*/}
-                    {/*    <Button size="lg" variant="outline" className="px-8">*/}
-                    {/*      Contact Us*/}
-                    {/*    </Button>*/}
-                    {/*  </div>*/}
-                    {/*</div>*/}
+                        );
+                    })}
                 </div>
-            </section>
-        );
-
+            </div>
+        </section>
+    );
 }
