@@ -38,12 +38,12 @@ export function Meetings() {
             address: "179 Reid St, Palatka, FL 32177",
             mapsUrl: "https://maps.google.com/?q=179+Reid+St,+Palatka,+FL+32177",
         },
-        4: {
+        7: {
             name: "Mt. Zion AME Church",
             address: "601 N Washington St, Hastings, FL 32145",
             mapsUrl: "https://maps.google.com/?q=601+N+Washington+St,+Hastings,+FL+32145",
         },
-        7: {
+        4: {
             name: "Greater Payne AME Church",
             address: "1230 E 23rd St, Jacksonville, FL 32206",
             mapsUrl: "https://maps.google.com/?q=1230+E+23rd+St,+Jacksonville,+FL+32206",
