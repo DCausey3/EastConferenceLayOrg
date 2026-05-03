@@ -16,16 +16,16 @@ const CATEGORIES = [
 // src: path relative to /public  e.g. "/gallery/convention-2025-01.jpg"
 // span: "tall" | "wide" | "normal" — controls masonry visual weight
 const photos = [
-    { src: "/convention1.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention2.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention3.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention4.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention5.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention6.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention7.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention8.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention9.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" },
-    { src: "/convention10.jpg", category: "convention", label: "Lay Convention",  title: "Opening Ceremony",                     span: "tall" }
+    { src: "/convention1.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention2.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention3.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention4.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention5.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention6.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention7.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention8.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention9.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention10.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" }
 
 
 //     { src: "/gallery/placeholder.jpg", category: "worship",    label: "Worship",          title: "Sunday Morning Service",               span: "normal" },
