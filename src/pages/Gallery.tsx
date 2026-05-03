@@ -17,15 +17,15 @@ const CATEGORIES = [
 // span: "tall" | "wide" | "normal" — controls masonry visual weight
 const photos = [
     { src: "/convention1.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
-    { src: "/convention2.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
-    { src: "/convention3.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
-    { src: "/convention4.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
-    { src: "/convention5.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
-    { src: "/convention6.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
+    { src: "/convention2.jpg", category: "convention", label: "Lay Convention",  title: "Day 1 of Lay Convention",                     span: "tall" },
+    { src: "/convention3.jpg", category: "convention", label: "Lay Convention",  title: "firesideChat",                     span: "tall" },
+    { src: "/convention4.jpg", category: "convention", label: "Lay Convention",  title: "firesideChat",                     span: "tall" },
+    { src: "/convention5.jpg", category: "convention", label: "Lay Convention",  title: "Day 1 of Lay Convention",                     span: "tall" },
+    { src: "/convention6.jpg", category: "convention", label: "Lay Convention",  title: "Members of Lay",                     span: "tall" },
     { src: "/convention7.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
     { src: "/convention8.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
     { src: "/convention9.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" },
-    { src: "/convention10.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship",                     span: "tall" }
+    { src: "/convention10.jpg", category: "convention", label: "Lay Convention",  title: "Opening Worship Presiding Elder Yates",                     span: "tall" }
 
 
 //     { src: "/gallery/placeholder.jpg", category: "worship",    label: "Worship",          title: "Sunday Morning Service",               span: "normal" },
