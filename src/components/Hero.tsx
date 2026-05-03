@@ -9,7 +9,7 @@ const SLIDES = [
     "/convention3.jpg",
     "/convention4.jpg",
     "/convention5.jpg",
-    "/covention6.jpg",
+    "/convention6.jpg",
 ];
 
 const styles = `

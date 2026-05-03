@@ -25,6 +25,7 @@ import {ScrollToTop} from "./components/ScrollToTop";
 import {Resources} from "./components/Resources";
 
 import {EventAnnouncementModal} from "./EventModal";
+import {Gallery} from "./pages/Gallery";
 
 export default function App() {
 
@@ -67,6 +68,7 @@ export default function App() {
                     <Route path="/AllEvents" element={<AllEvents />} />
                     <Route path="/Registration" element={<Registrations />} />
                     <Route path="/Resources" element={<Resources /> } />
+                    <Route path="/Gallery" element={<Gallery /> } />
                 </Routes>
             </main>
 

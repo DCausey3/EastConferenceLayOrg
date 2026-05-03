@@ -122,9 +122,21 @@ export function Header() {
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
-                        <Link to="/resources" className="text-lg font-medium text-gray-700 hover:text-primary transition-colors flex items-center gap-1">
-                            Resources
-                        </Link>
+
+                        <DropdownMenu>
+                            <DropdownMenuTrigger className="flex items-center gap-1 text-xl font-medium text-gray-700 hover:text-primary transition-colors outline-none">
+                                Resources<ChevronDown className="h-4 w-4 text-gray-500" />
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="start" className="w-52">
+                                <DropdownMenuItem asChild>
+                                    <Link to="/resources">View All Resources</Link>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem asChild>
+                                    <Link to="/Gallery">Gallery</Link>
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+
 
                         {/* HashLinks for the Landing Page sections */}
                         {["Officers", "Meetings", "Events", "Contact"].map((item) => (
