@@ -90,8 +90,7 @@ export function Gallery() {
                         Photo Gallery
                     </h1>
                     <p className="text-white/70 text-base leading-relaxed">
-                        Moments of worship, fellowship, and service across the East Conference
-                        and 11th Episcopal District.
+                        Moments of worship, fellowship, and service across the East Conference.
                     </p>
                     <div className="w-12 h-0.5 bg-[#D4AF37] mx-auto mt-6" />
                 </div>
