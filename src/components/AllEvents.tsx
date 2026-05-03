@@ -47,6 +47,20 @@ export function AllEvents() {
             featured: false
         },
         {
+            title: "Investiture Celebration — Bishop Marvin Clyde Zanders, II",
+            date: "June 23, 2026",
+            startDate: "2026-06-23",
+            month: "June",
+            time: "7:00 PM",
+            location: "Rosen Shingle Creek, 9939 Universal Blvd, Orlando, FL",
+            category: "Connectional",
+            host: "AME Church",
+            description: "The 11th Episcopal District presents the Investiture Celebration honoring Bishop Marvin Clyde Zanders, II as President of the Council of Bishops of the AME Church.",
+            isRegistrationOpen: false,
+            registrationStatus: "none",  // no button needed
+            featured: true
+        },
+        {
             title: "11th Episcopal District Mid-Year Convocation",
             date: "March 2026 (TBD)",
             month: "March",
@@ -69,6 +83,7 @@ export function AllEvents() {
             host: "Episcopal District",
             description: "Women in Ministry retreat for empowerment, fellowship, and leadership development.",
             isRegistrationOpen: false,
+            registrationStatus: "close",  // no button needed
             featured: false
         },
         {
@@ -81,6 +96,7 @@ export function AllEvents() {
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
             isRegistrationOpen: false,
+            registrationStatus: "open",  // no button needed
             featured: true
         },
         {
@@ -178,7 +194,22 @@ export function AllEvents() {
                         A comprehensive guide to all East Conference, District, and Episcopal events. Plan your year of service and fellowship.
                     </p>
                 </div>
-
+                {/* Pinned Investiture Banner */}
+                <div className="bg-black text-white rounded-2xl p-6 mb-12 flex flex-col md:flex-row items-center gap-6 border border-[#D4AF37]/30 shadow-xl">
+                    <div className="shrink-0 text-center">
+                        <div className="text-[#D4AF37] text-[10px] uppercase tracking-widest mb-1">Connectional Event</div>
+                        <div className="text-4xl font-bold text-[#D4AF37]" style={{ fontFamily: 'Georgia, serif' }}>JUN<br/>23</div>
+                        <div className="text-white/60 text-xs">2026</div>
+                    </div>
+                    <div className="flex-1 text-center md:text-left">
+                        <p className="text-[#D4AF37] text-xs uppercase tracking-widest mb-1">The 11th Episcopal District Presents</p>
+                        <h3 className="text-xl font-bold mb-1" style={{ fontFamily: 'Lora, serif' }}>
+                            Investiture Celebration — Bishop Marvin Clyde Zanders, II
+                        </h3>
+                        <p className="text-white/70 text-sm">President of the Council of Bishops · Rosen Shingle Creek, Orlando · 7:00 PM</p>
+                        <p className="text-[#D4AF37] italic text-xs mt-2">"Focused on the Future, Guided by the Past"</p>
+                    </div>
+                </div>
                 {/* Monthly Sections */}
                 {months.map((month) => {
                     const monthlyEvents = events.filter(e => e.month === month);
@@ -226,16 +257,19 @@ export function AllEvents() {
                                                 {event.description}
                                             </p>
                                         </CardContent>
-
+                                        {/* AllEvents.jsx button block */}
                                         <div className="p-6 pt-0 mt-auto">
-                                            <Link to="/Registration">
-                                            <Button
-                                                className={`w-full rounded-full ${event.isRegistrationOpen ? 'bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D]' : 'bg-gray-100 text-gray-400'}`}
-                                                disabled={!event.isRegistrationOpen}
-                                            >
-                                                {event.isRegistrationOpen ? "Register Now" : event.isPast ? "Getting Ready for Next Year" : "Coming Soon"}
-                                            </Button>
-                                            </Link>
+                                            {event.registrationStatus === "open" ? (
+                                                <Link to="/Registration">
+                                                    <Button className="w-full rounded-full bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D]">
+                                                        Register Now
+                                                    </Button>
+                                                </Link>
+                                            ) : event.registrationStatus === "soon" ? (
+                                                <Button disabled className="w-full rounded-full bg-gray-100 text-gray-400">
+                                                    Coming Soon
+                                                </Button>
+                                            ) : null}
                                         </div>
                                     </Card>
                                 ))}

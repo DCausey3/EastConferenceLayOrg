@@ -22,6 +22,19 @@ export function Events() {
             featured: false
         },
         {
+            title: "Investiture Celebration — Bishop Marvin Clyde Zanders, II",
+            date: "June 23, 2026",
+            startDate: "2026-06-23",
+            month: "June",
+            time: "7:00 PM",
+            location: "Rosen Shingle Creek, 9939 Universal Blvd, Orlando, FL",
+            category: "Connectional",
+            host: "AME Church",
+            description: "The 11th Episcopal District presents the Investiture Celebration honoring Bishop Marvin Clyde Zanders, II as President of the Council of Bishops of the AME Church.",
+            isRegistrationOpen: false,
+            featured: true
+        },
+        {
             title: "East Conference Convention",
             date: "March 13-14, 2026",
             startDate: "2026-03-13",
@@ -84,6 +97,7 @@ export function Events() {
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
             isRegistrationOpen: true,
+            registrationStatus: "open",
             featured: true
         },
         {
@@ -92,11 +106,12 @@ export function Events() {
             startDate: "2026-06-22",
             month: "June",
             time: "TBD",
-            location: "Orlando, Florida",
+            location: "Rosen Shingle Creek, 9939 Universal Blvd, Orlando, FL",
             category: "Connectional",
             host: "AME Church",
             description: "Connectional leadership gathering including the Bishops’ Council and General Board.",
             isRegistrationOpen: false,
+            registrationStatus: "none",  // no button needed
             featured: false
         },
         {
@@ -196,7 +211,38 @@ export function Events() {
                     <p className="text-lg text-gray-600 mb-8">
                         Stay informed about the latest gatherings across the East Conference, our three Districts, and the 11th Episcopal District.
                     </p>
+                    <div className="flex flex-col md:flex-row items-center gap-8 bg-black rounded-2xl shadow-2xl p-8 mb-12 overflow-hidden relative">
+                        {/* Gold sparkle glow */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-black via-[#1a1200] to-black opacity-80 pointer-events-none" />
 
+                        <img
+                            src="/Leadership/BishopZanders.jpg"
+                            alt="Bishop Marvin Clyde Zanders II"
+                            className="relative z-10 w-44 h-44 rounded-full object-cover object-top border-4 border-[#D4AF37] shadow-xl shrink-0"
+                        />
+
+                        <div className="relative z-10 text-center md:text-left">
+                            <p className="text-[#D4AF37] text-xs uppercase tracking-[0.3em] font-bold mb-1">
+                                The 11th Episcopal District Presents
+                            </p>
+                            <h3 className="text-white text-2xl md:text-3xl font-bold mb-1" style={{ fontFamily: 'Lora, serif' }}>
+                                Investiture Celebration
+                            </h3>
+                            <p className="text-[#D4AF37] font-bold text-lg mb-1">
+                                Bishop Marvin Clyde Zanders, II
+                            </p>
+                            <p className="text-white/70 text-sm mb-4">
+                                As President of the Council of Bishops of the AME Church
+                            </p>
+                            <div className="flex flex-wrap gap-4 justify-center md:justify-start text-sm text-white/80">
+                                <span>📅 Tuesday, June 23, 2026 · 7:00 PM</span>
+                                <span>📍 Rosen Shingle Creek · Orlando, FL</span>
+                            </div>
+                            <p className="text-[#D4AF37] italic text-sm mt-4 font-semibold">
+                                "Focused on the Future, Guided by the Past"
+                            </p>
+                        </div>
+                    </div>
                     {/* Centered Button */}
                     <Link to="/AllEvents">
                         <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white transition-all mb-8">
@@ -247,19 +293,20 @@ export function Events() {
                                 </p>
                             </CardContent>
 
+                            {/* Events.jsx button block */}
                             <div className="p-6 pt-0 mt-auto">
-                                {event.isRegistrationOpen ? (
+                                {event.registrationStatus === "open" ? (
                                     <Link to="/Registration">
-                                    <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
-                                        Register Now
-                                        <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
-                                    </Button>
+                                        <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
+                                            Register Now
+                                            <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                        </Button>
                                     </Link>
-                                ) : (
+                                ) : event.registrationStatus === "soon" ? (
                                     <Button variant="secondary" disabled className="w-full bg-gray-100 text-gray-500">
                                         Registration Opening Soon
                                     </Button>
-                                )}
+                                ) : null}
                             </div>
                         </Card>
                     ))}
