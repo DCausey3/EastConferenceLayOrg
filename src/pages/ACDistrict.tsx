@@ -930,10 +930,10 @@ export function AlachuaCentral() {
                                             <h4 className="font-semibold">Email</h4>
 
                                             <a
-                                                href="mailto:alachuacentraldistrictlay@gmail.com"
+                                                href="mailto:info@alachuacentral.eastconferencelay.org"
                                                 className="text-gray-600 text-sm hover:text-primary underline"
                                             >
-                                                alachuacentraldistrictlay@gmail.com
+                                                info@alachuacentral.eastconferencelay.org
                                             </a>
 
                                             <p className="text-gray-600 text-sm">
