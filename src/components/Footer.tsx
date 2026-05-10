@@ -1,7 +1,7 @@
+'use client';
 import { Heart, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
-import eclLogo from "../assets/ECLLogo.png";
-import {HashLink} from "react-router-hash-link";
-import {Link} from "react-router-dom";
+
+import Link from "next/link";
 
 export function Footer() {
   return (
@@ -10,8 +10,8 @@ export function Footer() {
         <div className="grid md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <div className="flex items-center space-x-3 mb-4">
-              <img 
-                src={eclLogo} 
+              <img
+                  src="/ECLLogo.png"
                 alt="East Conference Lay Organization Logo" 
                 className="w-12 h-12 object-contain bg-white rounded-full p-1"
               />
@@ -44,11 +44,11 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><HashLink to="/#home" className="text-gray-400 hover:text-white transition-colors">Home</HashLink></li>
-              <li><Link to="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
-              <li><HashLink to="/#meetings" className="text-gray-400 hover:text-white transition-colors">Meetings</HashLink></li>
-              <li><HashLink to="/#events" className="text-gray-400 hover:text-white transition-colors">Events</HashLink></li>
-              <li><HashLink to="/#contact" className="text-gray-400 hover:text-white transition-colors">Contact</HashLink></li>
+              <li><Link href="/#home" className="text-gray-400 hover:text-white transition-colors">Home</Link></li>
+              <li><Link href="/about" className="text-gray-400 hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/#meetings" className="text-gray-400 hover:text-white transition-colors">Meetings</Link></li>
+              <li><Link href="/#events" className="text-gray-400 hover:text-white transition-colors">Events</Link></li>
+              <li><Link href="/#contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link></li>
             </ul>
           </div>
           

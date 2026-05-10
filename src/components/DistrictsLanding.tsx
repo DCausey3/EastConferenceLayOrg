@@ -1,8 +1,9 @@
+'use client';
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { MapPin, Church, Users, ArrowRight } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import {Link} from "react-router-dom";
+import Link from "next/link";
 import '../index.css'
 
 
@@ -224,10 +225,10 @@ export function DistrictsLanding() {
                                                 style={{ fontFamily: 'Inter, sans-serif' }}
                                             >
                                                 <Link
-                                                    to={
-                                                        district.id === "alachua-central" ? "/AlachuaCentral" :
-                                                            district.id === "suwannee-north" ? "/SuwanneeNorth" :
-                                                                "/SouthDistrict"
+                                                    href={
+                                                        district.id === "alachua-central" ? "/alachuacentral " :
+                                                            district.id === "suwannee-north" ? "/suwanneenorth" :
+                                                                "/southdistrict"
                                                     }
                                                 >
                                                     <span className="font-semibold tracking-wide">Learn More About {district.name.split(' ')[0]}</span>
@@ -267,7 +268,7 @@ export function DistrictsLanding() {
                                 className="bg-[#D4AF37] hover:bg-[#B8941F] text-[#1B365D] border-0 shadow-lg text-base"
                                 style={{ fontFamily: 'Inter, sans-serif' }}
                             >
-                                <Link to="/">Learn About ECLO</Link>
+                                <Link href="/">Learn About ECLO</Link>
                             </Button>
 
 

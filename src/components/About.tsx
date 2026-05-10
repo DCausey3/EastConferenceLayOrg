@@ -1,3 +1,4 @@
+'use client';
 import { Card, CardContent } from "./ui/card";
 import { Book, HeartHandshake, Sparkles } from "lucide-react";
 import { useState } from "react";

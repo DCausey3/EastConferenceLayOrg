@@ -1,9 +1,10 @@
+'use client';
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
-import {Link} from "react-router-dom";
+import Link from "next/link";
 import {Calendar, MapPin,Map, Info} from "lucide-react";
-import {HashLink} from "react-router-hash-link";
+
 
 export function AllEvents() {
     const events = [
@@ -176,10 +177,13 @@ export function AllEvents() {
     // Helper to group events by month
     const months = ["March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-    const categoryStyles = {
+    const categoryStyles: Record<string, string> = {
         Conference: "bg-[#1B365D] text-white",
         District: "bg-[#D4AF37] text-[#1B365D]",
-        Episcopal: "bg-gray-800 text-white"
+        Episcopal: "bg-gray-800 text-white",
+        Lay: "bg-blue-600 text-white",
+        Connectional: "bg-purple-600 text-white",
+        AME: "bg-indigo-600 text-white"
     };
 
     return (
@@ -260,7 +264,7 @@ export function AllEvents() {
                                         {/* AllEvents.jsx button block */}
                                         <div className="p-6 pt-0 mt-auto">
                                             {event.registrationStatus === "open" ? (
-                                                <Link to="/Registration">
+                                                <Link href="/registration">
                                                     <Button className="w-full rounded-full bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D]">
                                                         Register Now
                                                     </Button>
@@ -283,11 +287,11 @@ export function AllEvents() {
                     <Info className="mx-auto h-8 w-8 text-[#D4AF37] mb-4" />
                     <h3 className="text-xl font-bold text-[#1B365D] mb-2">Missing an Event?</h3>
                     <p className="text-gray-600 mb-6">If your local church or district has an event that needs to be added to the conference calendar, please contact the PR committee.</p>
-                    <HashLink to="/#contact" >
+                    <Link href="/#contact" >
                     <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white">
                         Submit Event Details
                     </Button>
-                    </HashLink>
+                    </Link>
                 </div>
             </div>
         </section>

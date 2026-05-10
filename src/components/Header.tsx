@@ -1,8 +1,7 @@
+'use client';
 import { Button } from "./ui/button";
 import { Menu, ChevronDown } from "lucide-react";
-import eclLogo from "../assets/ECLLogo.png"; // Local asset path preferred
-import { Link } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
+import Link from "next/link";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -59,9 +58,9 @@ export function Header() {
                 <div className="flex items-center justify-between">
 
                     {/* Logo & Branding */}
-                    <Link to="/" className="flex items-center space-x-3 hover:opacity-90 transition-opacity">
+                    <Link  href="/" className="flex items-center space-x-3 hover:opacity-90 transition-opacity">
                         <img
-                            src={eclLogo}
+                            src="/ECLLogo.png"
                             alt="East Conference Lay Organization Logo"
                             className="w-12 h-12 object-contain"
                         />
@@ -77,9 +76,9 @@ export function Header() {
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center space-x-8">
-                        <HashLink to="/#home" className="text-xl font-medium text-gray-700 hover:text-primary transition-colors">
+                        <Link href="/#home" className="text-xl font-medium text-gray-700 hover:text-primary transition-colors">
                             Home
-                        </HashLink>
+                        </Link>
 
                         {/* About Dropdown */}
                         <DropdownMenu>
@@ -88,16 +87,16 @@ export function Header() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-48">
                                 <DropdownMenuItem asChild>
-                                    <Link to="/about">About AME Church</Link>
+                                    <Link href="/about">About AME Church</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/mission">Lay Mission</Link>
+                                    <Link href="/mission">Lay Mission</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/constitution"> East Conference Constitution</Link>
+                                    <Link href="/constitution"> East Conference Constitution</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/churchnearyou">Our Churches</Link>
+                                    <Link href="/churchnearyou">Our Churches</Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -109,16 +108,16 @@ export function Header() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-52">
                                 <DropdownMenuItem asChild>
-                                    <Link to="/AllDistricts">View All Districts</Link>
+                                    <Link href="/alldistricts">View All Districts</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/AlachuaCentral">Alachua-Central District</Link>
+                                    <Link href="/alachuacentral" >Alachua-Central District</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/SuwanneeNorth">Suwannee-North District</Link>
+                                    <Link href="/suwanneenorth">Suwannee-North District</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/SouthDistrict">South District</Link>
+                                    <Link href="/southdistrict">South District</Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -129,35 +128,34 @@ export function Header() {
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="start" className="w-52">
                                 <DropdownMenuItem asChild>
-                                    <Link to="/resources">View All Resources</Link>
+                                    <Link href="/resources">View All Resources</Link>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem asChild>
-                                    <Link to="/Gallery">Gallery</Link>
+                                    <Link href="/gallery">Gallery</Link>
                                 </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
 
 
-                        {/* HashLinks for the Landing Page sections */}
+                        {/* Links for the Landing Page sections */}
                         {["Officers", "Meetings", "Events", "Contact"].map((item) => (
-                            <HashLink
+                            <Link
                                 key={item}
-                                smooth
-                                to={`/#${item.toLowerCase()}`}
+                                href={`/#${item.toLowerCase()}`}
                                 className="text-xl font-medium text-gray-700 hover:text-primary transition-colors"
                             >
                                 {item}
-                            </HashLink>
+                            </Link>
                         ))}
                     </nav>
 
                     {/* Action Buttons */}
                     <div className="hidden md:flex items-center space-x-3">
-                        <HashLink to="#contact">
+                        <Link href="#contact">
 
 
                         <Button variant="outline" size="sm">Join Us</Button>
-                        </HashLink>
+                        </Link>
                         <Button
                             size="sm"
                             variant="outline"
@@ -182,7 +180,7 @@ export function Header() {
 
                     {/* Home */}
                     <Link
-                        to="/"
+                        href="/"
                         onClick={() => setMobileOpen(false)}
                         className="block text-lg text-gray-700"
                     >
@@ -204,16 +202,16 @@ export function Header() {
 
                     {aboutOpen && (
                         <div className="pl-4 space-y-2">
-                            <Link to="/about" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/about" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 Beliefs of AME Church
                             </Link>
-                            <Link to="/mission" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/mission" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 Lay Mission
                             </Link>
-                            <Link to="/constitution" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/constitution" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 East Conference Constitution
                             </Link>
-                            <Link to="/churchnearyou" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/churchnearyou" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 Our Churches
                             </Link>
                         </div>
@@ -234,16 +232,16 @@ export function Header() {
 
                     {districtOpen && (
                         <div className="pl-4 space-y-2">
-                            <Link to="/AllDistricts" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/alldistricts" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 View All Districts
                             </Link>
-                            <Link to="/AlachuaCentral" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/alachuacentral" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 Alachua-Central District
                             </Link>
-                            <Link to="/SuwanneeNorth" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/suwanneenorth" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 Suwannee-North District
                             </Link>
-                            <Link to="/SouthDistrict" onClick={() => setMobileOpen(false)} className="block text-gray-600">
+                            <Link href="/southdistrict" onClick={() => setMobileOpen(false)} className="block text-gray-600">
                                 South District
                             </Link>
                         </div>
@@ -251,14 +249,14 @@ export function Header() {
 
                     {/* Contact */}
                     <Link
-                        to="/contact"
+                        href="/contact"
                         onClick={() => setMobileOpen(false)}
                         className="block text-lg text-gray-700"
                     >
                         Contact
                     </Link>
                     <Link
-                        to="/resources"
+                        href="/resources"
                         onClick={() => setMobileOpen(false)}
                         className="block text-lg text-gray-700"
                     >
@@ -270,9 +268,11 @@ export function Header() {
                         <Button size="sm" className="w-full">Donate</Button>
 
                         <div className="min-w-[120px]">
-                            <div className="w-full min-h-[44px]">
-                                <stripe-buy-button buy-button-id={stripeID} publishable-key={stripeKey} />
-                            </div>
+                            <div
+                                dangerouslySetInnerHTML={{
+                                    __html: `<stripe-buy-button buy-button-id="${stripeID}" publishable-key="${stripeKey}"></stripe-buy-button>`
+                                }}
+                            />
                         </div>
                     </div>
                 </div>

@@ -1,3 +1,4 @@
+'use client';
 export function DistrictMiniMap() {
     return (
         <div className="mt-10 flex justify-center">

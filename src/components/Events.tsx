@@ -1,10 +1,9 @@
-
+'use client';
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Calendar, Clock, MapPin,  ExternalLink, } from "lucide-react";
-import {Link} from "react-router-dom";
-
+import Link from "next/link";
 export function Events() {
     // 1. New Event Structure reflecting actual Conference layers
     const events = [
@@ -244,7 +243,7 @@ export function Events() {
                         </div>
                     </div>
                     {/* Centered Button */}
-                    <Link to="/AllEvents">
+                    <Link href="/allevents">
                         <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white transition-all mb-8">
                             View Full Calendar
                         </Button>
@@ -296,7 +295,7 @@ export function Events() {
                             {/* Events.jsx button block */}
                             <div className="p-6 pt-0 mt-auto">
                                 {event.registrationStatus === "open" ? (
-                                    <Link to="/Registration">
+                                    <Link href="/registration">
                                         <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
                                             Register Now
                                             <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
@@ -324,7 +323,7 @@ export function Events() {
                             </p>
                         </div>
                         <div className="flex flex-wrap justify-center gap-4">
-                            <Link to="/AllDistricts">
+                            <Link href="/alldistricts">
                             <Button size="lg" className="bg-[#D4AF37] hover:bg-[#B8941F] text-[#1B365D] border-0">
                                 District Toolkits
                             </Button>
