@@ -1,6 +1,4 @@
 'use client';
-import { Heart, Facebook, Twitter, Instagram, Youtube } from "lucide-react";
-
 import Link from "next/link";
 
 export function Footer() {
