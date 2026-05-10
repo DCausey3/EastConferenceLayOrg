@@ -1,5 +1,5 @@
+'use client';
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { Button } from "./ui/button";
 import { Clock, MapPin, Calendar, Navigation, Star } from "lucide-react";
 
 export function Meetings() {

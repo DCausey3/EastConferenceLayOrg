@@ -1,7 +1,8 @@
+'use client';
 import { useState, useEffect } from "react";
 import { Button } from "../components/ui/button";
-import { Link } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
+import Link from "next/link";
+
 
 const SLIDES = [
     "/convention1.jpg",
@@ -268,7 +269,7 @@ export function Hero() {
                                 paddingTop: "1.5rem",
                             }}
                         >
-                            <Link to="/mission">
+                            <Link href="/mission">
                                 <Button
                                     size="lg"
                                     style={{
@@ -287,7 +288,7 @@ export function Hero() {
                                     Learn More
                                 </Button>
                             </Link>
-                            <HashLink to="#Docs">
+                            <Link href="#Docs">
                                 <Button
                                     size="lg"
                                     variant="outline"
@@ -305,7 +306,7 @@ export function Hero() {
                                 >
                                     Conference Resources
                                 </Button>
-                            </HashLink>
+                            </Link>
                         </div>
 
                         {/* Tagline — fade up */}

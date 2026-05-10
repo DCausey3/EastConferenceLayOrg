@@ -1,3 +1,4 @@
+'use client';
 import { MapPin } from "lucide-react";
 import { useEffect, useRef } from "react";
 
@@ -21,7 +22,33 @@ const DISTRICT_COLORS: Record<string, string> = {
     'Alachua-Central': '#1B4F8A',
     'South': '#2D7A4F',
     'Suwannee-North': '#8B4513'
+};
 
+// ✅ FIPS → name lookup (us-atlas doesn't include names on county features)
+const FL_FIPS: Record<string, string> = {
+    '12001': 'Alachua',    '12003': 'Baker',      '12005': 'Bay',
+    '12007': 'Bradford',   '12009': 'Brevard',     '12011': 'Broward',
+    '12013': 'Calhoun',    '12015': 'Charlotte',   '12017': 'Citrus',
+    '12019': 'Clay',       '12021': 'Collier',     '12023': 'Columbia',
+    '12027': 'DeSoto',     '12029': 'Dixie',       '12031': 'Duval',
+    '12033': 'Escambia',   '12035': 'Flagler',     '12037': 'Franklin',
+    '12039': 'Gadsden',    '12041': 'Gilchrist',   '12043': 'Glades',
+    '12045': 'Gulf',       '12047': 'Hamilton',    '12049': 'Hardee',
+    '12051': 'Hendry',     '12053': 'Hernando',    '12055': 'Highlands',
+    '12057': 'Hillsborough','12059': 'Holmes',     '12061': 'Indian River',
+    '12063': 'Jackson',    '12065': 'Jefferson',   '12067': 'Lafayette',
+    '12069': 'Lake',       '12071': 'Lee',         '12073': 'Leon',
+    '12075': 'Levy',       '12077': 'Liberty',     '12079': 'Madison',
+    '12081': 'Manatee',    '12083': 'Marion',      '12085': 'Martin',
+    '12086': 'Miami-Dade', '12087': 'Monroe',      '12089': 'Nassau',
+    '12091': 'Okaloosa',   '12093': 'Okeechobee',  '12095': 'Orange',
+    '12097': 'Osceola',    '12099': 'Palm Beach',  '12101': 'Pasco',
+    '12103': 'Pinellas',   '12105': 'Polk',        '12107': 'Putnam',
+    '12109': 'St. Johns',  '12111': 'St. Lucie',   '12113': 'Santa Rosa',
+    '12115': 'Sarasota',   '12117': 'Seminole',    '12119': 'Sumter',
+    '12121': 'Suwannee',   '12123': 'Taylor',      '12125': 'Union',
+    '12127': 'Volusia',    '12129': 'Wakulla',     '12131': 'Walton',
+    '12133': 'Washington',
 };
 
 export function RegionalPresence() {
@@ -39,7 +66,6 @@ export function RegionalPresence() {
         let d3: any, topojson: any;
 
         const loadScripts = async () => {
-            // Dynamically load D3 and TopoJSON
             await Promise.all([
                 loadScript('https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js'),
                 loadScript('https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js'),
@@ -50,8 +76,15 @@ export function RegionalPresence() {
             const res = await fetch('https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json');
             const us = await res.json();
 
-            const counties = topojson.feature(us, us.objects.counties);
-            const flCounties = counties.features.filter((d: any) => d.id.startsWith('12'));
+            if (!us?.objects?.counties) {
+                console.error('TopoJSON counties object not found. Available keys:', Object.keys(us?.objects ?? {}));
+                return;
+            }
+
+            const allCounties = topojson.feature(us, us.objects.counties);
+            const flCounties = allCounties.features.filter((d: any) =>
+                String(d.id).startsWith('12')
+            );
 
             const svg = d3.select(svgRef.current);
             svg.selectAll('*').remove();
@@ -62,23 +95,28 @@ export function RegionalPresence() {
             });
             const path = d3.geoPath().projection(proj);
 
+            // ✅ Helper: resolve name from FIPS id since us-atlas has no name property
+            const getName = (d: any): string =>
+                FL_FIPS[String(d.id)] ?? d.properties?.name ?? '';
+
             svg.selectAll('path')
                 .data(flCounties)
                 .join('path')
                 .attr('d', path)
                 .attr('fill', (d: any) => {
-                    const name = d.properties.name;
+                    const name = getName(d);
                     if (!SERVED.has(name)) return '#e5e7eb';
                     const dist = DISTRICT_MAP[name];
                     return dist ? DISTRICT_COLORS[dist] : '#1B4F8A';
                 })
-                .attr('fill-opacity', (d: any) => SERVED.has(d.properties.name) ? 0.75 : 0.5)
+                .attr('fill-opacity', (d: any) => SERVED.has(getName(d)) ? 0.75 : 0.5)
                 .attr('stroke', '#d1d5db')
-                .attr('stroke-width', (d: any) => SERVED.has(d.properties.name) ? 0.8 : 0.4)
+                .attr('stroke-width', (d: any) => SERVED.has(getName(d)) ? 0.8 : 0.4)
                 .style('cursor', 'pointer')
                 .style('transition', 'opacity 0.15s')
                 .on('mousemove', function (event: MouseEvent, d: any) {
-                    const name = d.properties.name;
+                    const name = getName(d);
+                    if (!name) return;
                     const served = SERVED.has(name);
                     const dist = DISTRICT_MAP[name] || '';
                     const tooltip = tooltipRef.current;
