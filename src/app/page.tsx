@@ -6,7 +6,13 @@ import { Events } from '../components/Events'
 import { DocumentCenter } from '../components/ImportantDocs'
 import { Contact } from '../components/Contact'
 
+export const metadata = {
+    title: 'East Conference Lay Organization | AME Church | 11th Episcopal District Florida',
+    description: 'The East Conference Lay Organization serves AME churches across 17 counties in North and Northeast Florida, supporting lay members in the 11th Episcopal District.',
+}
+
 export default function HomePage() {
+
     return (
         <>
             <Hero />
