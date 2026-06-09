@@ -77,12 +77,12 @@ export function Footer() {
                     justifyContent: 'center',
                     gap: '8px'
                 }}>
-                    <span>&copy; {new Date().getFullYear()}</span>
-                    <span style={{ color: '#1B365D', fontWeight: 700 }}>Causyinnovations</span>
+                    <span>&copy; {new Date().getFullYear()} East Conference Lay Organization — AME Church. All rights reserved.</span>
+                    <span style={{ color: '#1B365D', fontWeight: 700 }}>Causeyinnovations</span>
                     <span style={{ color: '#e5e7eb' }}>|</span>
                     <span>Built by</span>
                     <a
-                        href="https://codebycausey.com"
+                        href="https://causeyinnovations.com"
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{

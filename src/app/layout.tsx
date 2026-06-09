@@ -4,13 +4,28 @@ import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { AnalyticsTracker } from '@/components/AnalyticsTracker'
-import { EventAnnouncementModal } from '@/components/EventModal'
 import { ScrollToTop } from '@/components/ScrollToTop'
 
 export const metadata: Metadata = {
-    title: 'East Conference Lay Organization',
+    title: 'East Conference Lay Organization | AME Church 11th Episcopal District',
     description: 'Supporting lay members of the 11th Episcopal District AME Church.',
     icons: { icon: '/favicon.ico' },
+    openGraph: {
+        title: 'East Conference Lay Organization | AME Church 11th Episcopal District',
+        description: 'Supporting lay members of the 11th Episcopal District AME Church.',
+        type: 'website',
+        url: 'https://eastconferencelay.org',
+        siteName: 'East Conference Lay Organization',
+        images: [
+            {
+                url: 'https://eastconferencelay.org/ECLLogo.png',
+                width: 200,
+                height: 200,
+                alt: 'East Conference Lay Organization Logo',
+            }
+        ],
+    },
+
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body>
         <AnalyticsTracker />
         <Header />
-        <EventAnnouncementModal />
+
         <ScrollToTop />
         <main className="min-h-screen">
             {children}
