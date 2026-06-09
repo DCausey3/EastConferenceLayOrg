@@ -4,7 +4,6 @@ import './globals.css'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { AnalyticsTracker } from '@/components/AnalyticsTracker'
-// import { EventAnnouncementModal } from '@/components/EventModal'
 import { ScrollToTop } from '@/components/ScrollToTop'
 
 export const metadata: Metadata = {
@@ -48,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body>
         <AnalyticsTracker />
         <Header />
-        {/*<EventAnnouncementModal />*/}
+
         <ScrollToTop />
         <main className="min-h-screen">
             {children}
