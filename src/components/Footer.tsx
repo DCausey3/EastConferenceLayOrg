@@ -94,7 +94,7 @@ export function Footer() {
                         onMouseOver={(e) => e.currentTarget.style.color = '#B8941F'}
                         onMouseOut={(e) => e.currentTarget.style.color = '#D4AF37'}
                     >
-                        CodeByCausey
+                        CauseyInnovations
                     </a>
                 </p>
             </div>
