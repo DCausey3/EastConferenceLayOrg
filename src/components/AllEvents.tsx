@@ -85,6 +85,7 @@ export function AllEvents() {
             description: "Women in Ministry retreat for empowerment, fellowship, and leadership development.",
             isRegistrationOpen: false,
             registrationStatus: "close",  // no button needed
+            isPast: true,
             featured: false
         },
         {
@@ -97,8 +98,8 @@ export function AllEvents() {
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
             isRegistrationOpen: false,
-            registrationStatus: "open",  // no button needed
-            featured: true
+            isPast: true, // no button needed
+            featured: false
         },
         {
             title: "AME Bishops’ Council & General Board Meeting",
