@@ -95,9 +95,9 @@ export function Events() {
             category: "Lay",
             host: "Episcopal District",
             description: "Annual Lay Convention featuring legislation, elections, workshops, and district training.",
-            isRegistrationOpen: true,
-            registrationStatus: "open",
-            featured: true
+            isRegistrationOpen: false,
+            registrationStatus: "close",
+            featured: false
         },
         {
             title: "AME Bishops’ Council & General Board Meeting",
