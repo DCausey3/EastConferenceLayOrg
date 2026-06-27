@@ -59,7 +59,9 @@ export function AllEvents() {
             description: "The 11th Episcopal District presents the Investiture Celebration honoring Bishop Marvin Clyde Zanders, II as President of the Council of Bishops of the AME Church.",
             isRegistrationOpen: false,
             registrationStatus: "none",  // no button needed
-            featured: true
+            featured: false,
+            isPast: true
+
         },
         {
             title: "11th Episcopal District Mid-Year Convocation",
@@ -200,21 +202,21 @@ export function AllEvents() {
                     </p>
                 </div>
                 {/* Pinned Investiture Banner */}
-                <div className="bg-black text-white rounded-2xl p-6 mb-12 flex flex-col md:flex-row items-center gap-6 border border-[#D4AF37]/30 shadow-xl">
-                    <div className="shrink-0 text-center">
-                        <div className="text-[#D4AF37] text-[10px] uppercase tracking-widest mb-1">Connectional Event</div>
-                        <div className="text-4xl font-bold text-[#D4AF37]" style={{ fontFamily: 'Georgia, serif' }}>JUN<br/>23</div>
-                        <div className="text-white/60 text-xs">2026</div>
-                    </div>
-                    <div className="flex-1 text-center md:text-left">
-                        <p className="text-[#D4AF37] text-xs uppercase tracking-widest mb-1">The 11th Episcopal District Presents</p>
-                        <h3 className="text-xl font-bold mb-1" style={{ fontFamily: 'Lora, serif' }}>
-                            Investiture Celebration — Bishop Marvin Clyde Zanders, II
-                        </h3>
-                        <p className="text-white/70 text-sm">President of the Council of Bishops · Rosen Shingle Creek, Orlando · 7:00 PM</p>
-                        <p className="text-[#D4AF37] italic text-xs mt-2">"Focused on the Future, Guided by the Past"</p>
-                    </div>
-                </div>
+                {/*<div className="bg-black text-white rounded-2xl p-6 mb-12 flex flex-col md:flex-row items-center gap-6 border border-[#D4AF37]/30 shadow-xl">*/}
+                {/*    <div className="shrink-0 text-center">*/}
+                {/*        <div className="text-[#D4AF37] text-[10px] uppercase tracking-widest mb-1">Connectional Event</div>*/}
+                {/*        <div className="text-4xl font-bold text-[#D4AF37]" style={{ fontFamily: 'Georgia, serif' }}>JUN<br/>23</div>*/}
+                {/*        <div className="text-white/60 text-xs">2026</div>*/}
+                {/*    </div>*/}
+                {/*    <div className="flex-1 text-center md:text-left">*/}
+                {/*        <p className="text-[#D4AF37] text-xs uppercase tracking-widest mb-1">The 11th Episcopal District Presents</p>*/}
+                {/*        <h3 className="text-xl font-bold mb-1" style={{ fontFamily: 'Lora, serif' }}>*/}
+                {/*            Investiture Celebration — Bishop Marvin Clyde Zanders, II*/}
+                {/*        </h3>*/}
+                {/*        <p className="text-white/70 text-sm">President of the Council of Bishops · Rosen Shingle Creek, Orlando · 7:00 PM</p>*/}
+                {/*        <p className="text-[#D4AF37] italic text-xs mt-2">"Focused on the Future, Guided by the Past"</p>*/}
+                {/*    </div>*/}
+                {/*</div>*/}
                 {/* Monthly Sections */}
                 {months.map((month) => {
                     const monthlyEvents = events.filter(e => e.month === month);
