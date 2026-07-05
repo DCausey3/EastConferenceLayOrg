@@ -1,4 +1,4 @@
-'use client';
+
 import { SuwanneeNorthDistrict } from '@/page-components/SNDistrict';
 
 export const metadata = {
