@@ -1,4 +1,4 @@
-'use client';
+
 import { SouthDistrict } from '@/page-components/SouthDistrict';
 
 export const metadata = {

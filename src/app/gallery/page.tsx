@@ -1,4 +1,4 @@
-'use client';
+
 import { Gallery } from '@/page-components/Gallery';
 
 export const metadata = {

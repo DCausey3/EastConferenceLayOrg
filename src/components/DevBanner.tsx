@@ -1,5 +1,3 @@
-import scssStyles from "./DevBanner.scss";
-
 const DevBanner = () => {
     return (
         <div className="marquee-container">
