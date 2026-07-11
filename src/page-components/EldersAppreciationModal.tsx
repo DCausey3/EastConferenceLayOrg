@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import { Calendar, MapPin, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const STORAGE_KEY = 'eldersAppreciationModalDismissed';
 const CHURCH_NAME = 'SpringHill Missionary Baptist Church';
 const CHURCH_ADDRESS = '120 SE Williston Rd, Gainesville, FL 32641';
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -20,10 +19,25 @@ export function EldersAppreciationModal() {
         return () => clearTimeout(timer);
     }, []);
 
+    // Lock body scroll while modal is open (fixes mobile scroll bleed-through)
+    useEffect(() => {
+        if (isOpen) {
+            const scrollY = window.scrollY;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollY}px`;
+            document.body.style.width = '100%';
+
+            return () => {
+                document.body.style.position = '';
+                document.body.style.top = '';
+                document.body.style.width = '';
+                window.scrollTo(0, scrollY);
+            };
+        }
+    }, [isOpen]);
 
     const handleClose = () => {
         setIsOpen(false);
-        sessionStorage.setItem(STORAGE_KEY, 'true');
     };
 
     if (!isOpen) return null;
@@ -77,7 +91,7 @@ export function EldersAppreciationModal() {
                                 Saturday, August 15, 2026 · 5:00 PM EST
                             </p>
 
-                          <a  href={MAPS_URL}
+                           <a href={MAPS_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-start gap-2 hover:text-[#1B365D] transition-colors group"
@@ -95,7 +109,7 @@ export function EldersAppreciationModal() {
                     </div>
 
 
-                  <a  href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"
+                   <a href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"
                     target="_blank"
                     rel="noopener noreferrer"
                     >
