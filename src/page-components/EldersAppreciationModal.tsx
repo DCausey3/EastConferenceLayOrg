@@ -1,0 +1,113 @@
+// src/page-components/EldersAppreciationModal.tsx
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Calendar, MapPin, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+const STORAGE_KEY = 'eldersAppreciationModalDismissed';
+const CHURCH_NAME = 'SpringHill Missionary Baptist Church';
+const CHURCH_ADDRESS = '120 SE Williston Rd, Gainesville, FL 32641';
+const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${CHURCH_NAME}, ${CHURCH_ADDRESS}`
+)}`;
+
+export function EldersAppreciationModal() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    useEffect(() => {
+        const dismissed = sessionStorage.getItem(STORAGE_KEY);
+        if (!dismissed) {
+            const timer = setTimeout(() => setIsOpen(true), 600);
+            return () => clearTimeout(timer);
+        }
+    }, []);
+
+    const handleClose = () => {
+        setIsOpen(false);
+        sessionStorage.setItem(STORAGE_KEY, 'true');
+    };
+
+    if (!isOpen) return null;
+
+    return (
+        <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4"
+            onClick={handleClose}
+        >
+            <div
+                className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+            >
+                {/* Close button */}
+                <button
+                    onClick={handleClose}
+                    aria-label="Close"
+                    className="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-[#1B365D] shadow-md hover:bg-white transition-colors"
+                >
+                    <X className="h-5 w-5" />
+                </button>
+
+                <div className="grid md:grid-cols-2">
+                    {/* Flyer Image */}
+                    <div className="relative bg-[#1B365D]">
+                        <img
+                            src="/ACLO/EldersAppreciationPhoto.png"
+                            alt="Presiding Elder Tony D. Hansberry and Consultant Kathi S. Hansberry"
+                            className="w-full h-full object-cover"
+                            style={{ minHeight: '320px', objectPosition: 'center' }}
+                        />
+                    </div>
+
+                    {/* Details & CTA */}
+                    <div className="p-8 md:p-10 flex flex-col justify-center bg-white max-h-[80vh] overflow-y-auto">
+                        <p className="uppercase text-[#D4AF37] text-sm tracking-widest font-semibold mb-2">
+                            Special Event
+                        </p>
+                        <h2 className="text-3xl font-bold text-[#1B365D] mb-4">
+                            Elder's Appreciation
+                        </h2>
+                        <p className="text-gray-700 leading-relaxed mb-6">
+                            Join us as we honor our elder of the Alachua-Central District for their
+                            years of faithful service and leadership. Registration includes General
+                            Admission and Sponsorship options.
+                        </p>
+
+                        <div className="space-y-3 mb-6 text-sm text-gray-600">
+                            <p className="flex items-center gap-2">
+                                <Calendar className="h-4 w-4 text-primary" />
+                                Saturday, August 15, 2026 · 5:00 PM EST
+                            </p>
+
+                          <a  href={MAPS_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-start gap-2 hover:text-[#1B365D] transition-colors group"
+                            >
+                            <MapPin className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                            <span>
+                                    <span className="block font-medium text-gray-800 group-hover:underline">
+                                        {CHURCH_NAME}
+                                    </span>
+                                    <span className="block group-hover:underline">
+                                        {CHURCH_ADDRESS}
+                                    </span>
+                                </span>
+                        </a>
+                    </div>
+
+
+                  <a  href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >
+                    <Button size="lg" className="w-full md:w-auto px-8">
+                        Register Now
+                    </Button>
+                </a>
+            </div>
+        </div>
+</div>
+</div>
+);
+}
