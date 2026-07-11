@@ -1,7 +1,7 @@
 // src/page-components/EldersAppreciationModal.tsx
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Calendar, MapPin, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -13,27 +13,55 @@ const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 
 export function EldersAppreciationModal() {
     const [isOpen, setIsOpen] = useState(false);
+    const scrollableRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const timer = setTimeout(() => setIsOpen(true), 600);
         return () => clearTimeout(timer);
     }, []);
 
-    // Lock body scroll while modal is open (fixes mobile scroll bleed-through)
+    // Lock scroll on both <html> and <body> while modal is open
     useEffect(() => {
-        if (isOpen) {
-            const scrollY = window.scrollY;
-            document.body.style.position = 'fixed';
-            document.body.style.top = `-${scrollY}px`;
-            document.body.style.width = '100%';
+        if (!isOpen) return;
 
-            return () => {
-                document.body.style.position = '';
-                document.body.style.top = '';
-                document.body.style.width = '';
-                window.scrollTo(0, scrollY);
-            };
-        }
+        const scrollY = window.scrollY;
+        const html = document.documentElement;
+        const body = document.body;
+
+        const prevHtmlOverflow = html.style.overflow;
+        const prevBodyOverflow = body.style.overflow;
+        const prevBodyPosition = body.style.position;
+        const prevBodyTop = body.style.top;
+        const prevBodyWidth = body.style.width;
+
+        html.style.overflow = 'hidden';
+        body.style.overflow = 'hidden';
+        body.style.position = 'fixed';
+        body.style.top = `-${scrollY}px`;
+        body.style.width = '100%';
+
+        return () => {
+            html.style.overflow = prevHtmlOverflow;
+            body.style.overflow = prevBodyOverflow;
+            body.style.position = prevBodyPosition;
+            body.style.top = prevBodyTop;
+            body.style.width = prevBodyWidth;
+            window.scrollTo(0, scrollY);
+        };
+    }, [isOpen]);
+
+    // Block touchmove on the backdrop itself, but allow it inside the scrollable content
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const preventBackdropTouch = (e: TouchEvent) => {
+            if (scrollableRef.current && !scrollableRef.current.contains(e.target as Node)) {
+                e.preventDefault();
+            }
+        };
+
+        document.addEventListener('touchmove', preventBackdropTouch, { passive: false });
+        return () => document.removeEventListener('touchmove', preventBackdropTouch);
     }, [isOpen]);
 
     const handleClose = () => {
@@ -72,7 +100,10 @@ export function EldersAppreciationModal() {
                     </div>
 
                     {/* Details & CTA */}
-                    <div className="p-8 md:p-10 flex flex-col justify-center bg-white max-h-[80vh] overflow-y-auto">
+                    <div
+                        ref={scrollableRef}
+                        className="p-8 md:p-10 flex flex-col justify-center bg-white max-h-[80vh] overflow-y-auto overscroll-contain"
+                    >
                         <p className="uppercase text-[#D4AF37] text-sm tracking-widest font-semibold mb-2">
                             Special Event
                         </p>
@@ -91,7 +122,7 @@ export function EldersAppreciationModal() {
                                 Saturday, August 15, 2026 · 5:00 PM EST
                             </p>
 
-                           <a href={MAPS_URL}
+                         <a   href={MAPS_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-start gap-2 hover:text-[#1B365D] transition-colors group"
@@ -109,7 +140,7 @@ export function EldersAppreciationModal() {
                     </div>
 
 
-                   <a href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"
+                 <a   href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"
                     target="_blank"
                     rel="noopener noreferrer"
                     >
