@@ -369,25 +369,25 @@ export function AlachuaCentral() {
             { position: "Director of Lay Activities", name: "Delphine Jackson", image: "/Leadership/DelphineJackson.jpg" }
         ];
 
-        const events = [
-            {
-                title: "Alachua-Central District Meeting",
-                date: "Saturday, April 25, 2026",
-                time: "11:00 AM",
-                Church: "Union AME Church",
-                Pastor: "Rev. Raynetta L. Pandley",
-                location: "357 NW Queen Road, Lake City, FL 32055"
-            },
-            {
-                title: "3rd Annual District Convention",
-                date: "August 21-22, 2026",
-                time: "TBD",
-                Church: "TBD",
-                Pastor: "TBD",
-                location: "TBD"
-            },
+    const events = [
+        {
+            title: "Alachua-Central District Meeting",
+            date: "Saturday, April 25, 2026",
+            time: "11:00 AM",
+            Church: "Union AME Church",
+            Pastor: "Rev. Raynetta L. Pandley",
+            location: "357 NW Queen Road, Lake City, FL 32055"
+        },
+        {
+            title: "3rd Annual District Convention",
+            date: "August 21-22, 2026",
+            time: "TBD",
+            Church: "TBD",
+            Pastor: "TBD",
+            location: "TBD"
+        },
 
-        ];
+    ];
 
     return (
         <div className="min-h-screen bg-gray-50" >
@@ -605,7 +605,62 @@ export function AlachuaCentral() {
                     </div>
                 </div>
             </section>
+            {/* Elder's Appreciation Promo */}
+            <section className="py-12 bg-white">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-5xl mx-auto">
+                        <Card className="overflow-hidden border-none shadow-xl">
+                            <div className="grid md:grid-cols-2">
+                                {/* Flyer Image */}
+                                <div className="relative bg-[#1B365D]">
+                                    <img
+                                        src="/ACLO/EldersAppreciationPhoto.png"
+                                        alt="Presiding Elder Tony D. Hansberry and Consultant Kathi S. Hansberry"
+                                        className="w-full h-full object-cover"
+                                        style={{ minHeight: '360px', objectPosition: 'center' }}
+                                    />
+                                </div>
 
+                                {/* Details & CTA */}
+                                <div className="p-8 md:p-10 flex flex-col justify-center bg-white">
+                                    <p className="uppercase text-[#D4AF37] text-sm tracking-widest font-semibold mb-2">
+                                        Special Event
+                                    </p>
+                                    <h2 className="text-3xl font-bold text-[#1B365D] mb-4">
+                                        Elder's Appreciation
+                                    </h2>
+                                    <p className="text-gray-700 leading-relaxed mb-6">
+                                        Join us as we honor our elder of the Alachua-Central District for their
+                                        years of faithful service and leadership. Registration includes General
+                                        Admission and Sponsorship options.
+                                    </p>
+
+                                    <div className="space-y-2 mb-6 text-sm text-gray-600">
+                                        <p className="flex items-center gap-2">
+                                            <Calendar className="h-4 w-4 text-primary" />
+                                            Saturday, August 15, 2026 · 5:00 PM EST
+                                        </p>
+                                        <p className="flex items-center gap-2">
+                                            <MapPin className="h-4 w-4 text-primary" />
+                                            SpringHill Missionary Baptist Church, 120 SE Williston Rd, Gainesville, FL 32641
+                                        </p>
+                                    </div>
+
+
+                                   <a href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    >
+                                    <Button size="lg" className="w-full md:w-auto px-8">
+                                        Register Now
+                                    </Button>
+                                </a>
+                            </div>
+                    </div>
+                </Card>
+        </div>
+</div>
+</section>
             {/* Events & Meeting Times */}
             <section className="py-12">
                 <div className="container mx-auto px-4">
@@ -626,15 +681,15 @@ export function AlachuaCentral() {
                                                 <Calendar className="h-4 w-4 text-primary" />
                                                 {event.date}
                                             </p>
-                                            <p className="text-gray-700">Time: {event.time}</p>
-                                            <p className="text-gray-700">Pastor: {event.Pastor}</p>
-                                            <p className="text-gray-700">Church: {event.Church && `${event.Church}, `}</p>
-                                            <p className="text-gray-700 flex items-center gap-2">
-                                                <MapPin className="h-4 w-4 text-primary" />
-                                                {event.location}
-                                            </p>
-
-
+                                            {event.time && <p className="text-gray-700">Time: {event.time}</p>}
+                                            {event.Pastor && <p className="text-gray-700">Pastor: {event.Pastor}</p>}
+                                            {event.Church && <p className="text-gray-700">Church: {event.Church}</p>}
+                                            {event.location && (
+                                                <p className="text-gray-700 flex items-center gap-2">
+                                                    <MapPin className="h-4 w-4 text-primary" />
+                                                    {event.location}
+                                                </p>
+                                            )}
                                         </div>
                                     </CardContent>
                                 </Card>
