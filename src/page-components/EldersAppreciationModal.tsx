@@ -16,12 +16,10 @@ export function EldersAppreciationModal() {
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
-        const dismissed = sessionStorage.getItem(STORAGE_KEY);
-        if (!dismissed) {
-            const timer = setTimeout(() => setIsOpen(true), 600);
-            return () => clearTimeout(timer);
-        }
+        const timer = setTimeout(() => setIsOpen(true), 600);
+        return () => clearTimeout(timer);
     }, []);
+
 
     const handleClose = () => {
         setIsOpen(false);
