@@ -96,9 +96,7 @@ export function EldersAppreciationModal() {
                             Elder's Appreciation
                         </h2>
                         <p className="text-gray-600 mb-6 leading-relaxed">
-                            Join us as we honor our elder of the Alachua-Central District for their years of
-                            faithful service and leadership. Registration includes General Admission and
-                            Sponsorship options.
+                            Join us in an evening of elegance  as the Alachua-Central District honors Team Hansberry for 5 years of faithful service and leadership.
                         </p>
 
                         <div className="space-y-4 mb-8">
