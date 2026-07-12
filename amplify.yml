@@ -3,13 +3,13 @@ backend:
   phases:
     build:
       commands:
-        - npm ci --legacy-peer-deps
+        - npm ci
         - npx ampx pipeline-deploy --app-id $AWS_APP_ID --branch $AWS_BRANCH
 frontend:
   phases:
     preBuild:
       commands:
-        - npm ci --legacy-peer-deps
+        - npm ci
     build:
       commands:
         - npm run build
