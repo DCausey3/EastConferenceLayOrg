@@ -3,85 +3,40 @@ import { useState, useEffect } from "react";
 import { Button } from "../components/ui/button";
 import Link from "next/link";
 
-
-const SLIDES = [
-    "/convention1.jpg",
-    "/convention2.jpg",
-    "/convention3.jpg",
-    "/convention4.jpg",
-    "/convention5.jpg",
-    "/convention6.jpg",
+const ROTATOR = [
+    { line: "Ye are a chosen generation, a royal priesthood... that ye should shew forth the praises of him who hath called you.", ref: "1 Peter 2:9" },
+    { line: "Having then gifts differing according to the grace that is given to us, let us use them", ref: "Romans 12:6" },
+    { line: "For the perfecting of the saints, for the work of the ministry, for the edifying of the body of Christ.", ref: "Ephesians 4:12" },
+    { line: "And let us not be weary in well doing: for in due season we shall reap, if we faint not.", ref: "Galatians 6:9" },
+    { line: "Be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain.", ref: "1 Corinthians 15:58" },
 ];
 
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
 
-  .hero-slide {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    transition: opacity 1.8s ease-in-out;
-    opacity: 0;
+  .hero-medallion {
+    animation: spin 150s linear infinite;
+    transform-origin: center;
   }
 
-  .hero-slide.active {
-    opacity: 1;
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
-  /* Title: slides down from top */
   @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-60px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-60px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Subtitle line 1: slides in from bottom-left */
-  @keyframes slideFromBottomLeft {
-    from {
-      opacity: 0;
-      transform: translate(-40px, 40px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
-  /* Subtitle line 2: slides in from bottom-left with slight delay */
-  @keyframes slideFromBottomLeft2 {
-    from {
-      opacity: 0;
-      transform: translate(-40px, 40px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
-  /* Divider: fade in */
   @keyframes fadeIn {
     from { opacity: 0; }
     to   { opacity: 1; }
   }
 
-  /* Buttons + tagline: fade up */
   @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .animate-slide-down {
@@ -94,12 +49,12 @@ const styles = `
   }
 
   .animate-bottom-left-1 {
-    animation: slideFromBottomLeft 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: 1.1s;
   }
 
   .animate-bottom-left-2 {
-    animation: slideFromBottomLeft2 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: 1.3s;
   }
 
@@ -113,12 +68,15 @@ const styles = `
     animation-delay: 1.75s;
   }
 
-  /* Carousel dot indicators */
+  .rotator-line {
+    animation: fadeUp 0.6s ease both;
+  }
+
   .dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.4);
+    background: rgba(243,238,221,0.35);
     border: none;
     cursor: pointer;
     transition: background 0.3s ease, transform 0.3s ease;
@@ -129,6 +87,10 @@ const styles = `
     background: #D4AF37;
     transform: scale(1.3);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-medallion { animation: none; }
+  }
 `;
 
 export function Hero() {
@@ -136,7 +98,7 @@ export function Hero() {
 
     useEffect(() => {
         const timer = setInterval(() => {
-            setCurrent((prev) => (prev + 1) % SLIDES.length);
+            setCurrent((prev) => (prev + 1) % ROTATOR.length);
         }, 5000);
         return () => clearInterval(timer);
     }, []);
@@ -148,23 +110,71 @@ export function Hero() {
             <section
                 id="home"
                 className="relative min-h-screen w-full flex items-center justify-center overflow-hidden"
+                style={{
+                    background: "radial-gradient(circle at 50% 35%, #1B365D 0%, #132743 55%, #0E1F36 100%)",
+                }}
             >
-                {/* Background Carousel Slides */}
-                {SLIDES.map((src, i) => (
-                    <div
-                        key={i}
-                        className={`hero-slide${i === current ? " active" : ""}`}
-                        style={{ backgroundImage: `url('${src}')` }}
-                    />
-                ))}
-
-                {/* Dark overlay */}
+                {/* Rose window medallion — signature element */}
                 <div
-                    className="absolute inset-0 z-0"
-                    style={{ background: "linear-gradient(rgba(0,0,0,0.62), rgba(0,0,0,0.62))" }}
+                    className="absolute pointer-events-none"
+                    style={{
+                        top: "50%",
+                        left: "50%",
+                        transform: "translate(-50%, -50%)",
+                        width: "min(900px, 130vw)",
+                        height: "min(900px, 130vw)",
+                        opacity: 0.16,
+                    }}
+                >
+                    <svg viewBox="0 0 600 600" className="hero-medallion w-full h-full">
+                        <circle cx="300" cy="300" r="280" fill="none" stroke="#D4AF37" strokeWidth="1" />
+                        <circle cx="300" cy="300" r="220" fill="none" stroke="#D4AF37" strokeWidth="1" />
+                        <circle cx="300" cy="300" r="160" fill="none" stroke="#D4AF37" strokeWidth="1" />
+                        <circle cx="300" cy="300" r="100" fill="none" stroke="#D4AF37" strokeWidth="1.5" />
+                        {Array.from({ length: 16 }).map((_, i) => {
+                            const angle = (i * 360) / 16;
+                            return (
+                                <line
+                                    key={i}
+                                    x1="300"
+                                    y1="20"
+                                    x2="300"
+                                    y2="300"
+                                    stroke="#D4AF37"
+                                    strokeWidth="1"
+                                    transform={`rotate(${angle} 300 300)`}
+                                />
+                            );
+                        })}
+                        {Array.from({ length: 8 }).map((_, i) => {
+                            const angle = (i * 360) / 8;
+                            return (
+                                <ellipse
+                                    key={i}
+                                    cx="300"
+                                    cy="120"
+                                    rx="26"
+                                    ry="70"
+                                    fill="none"
+                                    stroke="#D4AF37"
+                                    strokeWidth="1.25"
+                                    transform={`rotate(${angle} 300 300)`}
+                                />
+                            );
+                        })}
+                        <circle cx="300" cy="300" r="6" fill="#D4AF37" />
+                    </svg>
+                </div>
+
+                {/* Subtle vignette so text stays legible over the medallion */}
+                <div
+                    className="absolute inset-0 z-0 pointer-events-none"
+                    style={{
+                        background: "radial-gradient(circle at 50% 45%, rgba(19,39,67,0) 0%, rgba(14,31,54,0.55) 75%)",
+                    }}
                 />
 
-                {/* Slide dot indicators — bottom center */}
+                {/* Rotator indicators — bottom center */}
                 <div
                     style={{
                         position: "absolute",
@@ -176,12 +186,12 @@ export function Hero() {
                         zIndex: 20,
                     }}
                 >
-                    {SLIDES.map((_, i) => (
+                    {ROTATOR.map((_, i) => (
                         <button
                             key={i}
                             className={`dot${i === current ? " dot-active" : ""}`}
                             onClick={() => setCurrent(i)}
-                            aria-label={`Go to slide ${i + 1}`}
+                            aria-label={`Go to line ${i + 1}`}
                         />
                     ))}
                 </div>
@@ -190,21 +200,33 @@ export function Hero() {
                 <div className="relative z-10 container mx-auto px-6 py-20 text-center">
                     <div className="max-w-4xl mx-auto space-y-8">
 
-                        {/* Main Headline — slides down from top */}
+                        <p
+                            className="animate-slide-down"
+                            style={{
+                                fontFamily: "'Inter', system-ui, sans-serif",
+                                fontWeight: 600,
+                                fontSize: "0.8rem",
+                                letterSpacing: "0.35em",
+                                textTransform: "uppercase",
+                                color: "#D4AF37",
+                            }}
+                        >
+                            11th Episcopal District &middot; AME Church
+                        </p>
+
                         <h1
-                            className="text-white leading-tight tracking-tight animate-slide-down"
+                            className="leading-tight tracking-tight animate-slide-down"
                             style={{
                                 fontFamily: "Lora, serif",
                                 fontWeight: "bold",
-                                fontSize: "clamp(3rem, 8vw, 4.5rem)",
+                                fontSize: "clamp(2.75rem, 7vw, 4.25rem)",
                                 textAlign: "center",
-                                color: "white",
+                                color: "#F3EEDD",
                             }}
                         >
                             East Conference Lay Organization
                         </h1>
 
-                        {/* Decorative Divider — fades in */}
                         <div
                             className="animate-fade-in"
                             style={{
@@ -212,52 +234,36 @@ export function Hero() {
                                 alignItems: "center",
                                 justifyContent: "center",
                                 gap: "1rem",
-                                padding: "1rem 0",
+                                padding: "0.5rem 0",
                             }}
                         >
-                            <span style={{ display: "block", width: "80px", borderTop: "2px solid #D4AF37" }} />
+                            <span style={{ display: "block", width: "60px", borderTop: "1px solid #D4AF37" }} />
                             <div
                                 style={{
-                                    height: "12px",
-                                    width: "12px",
+                                    height: "8px",
+                                    width: "8px",
                                     backgroundColor: "#D4AF37",
                                     borderRadius: "50%",
                                     flexShrink: 0,
-                                    boxShadow: "0 0 10px rgba(212, 175, 55, 0.8)",
                                 }}
                             />
-                            <span style={{ display: "block", width: "80px", borderTop: "2px solid #D4AF37" }} />
+                            <span style={{ display: "block", width: "60px", borderTop: "1px solid #D4AF37" }} />
                         </div>
 
-                        {/* Subtitles — slide in from bottom-left */}
                         <p
-                            className="max-w-3xl mx-auto leading-relaxed tracking-wide animate-bottom-left-1"
+                            className="max-w-2xl mx-auto leading-relaxed animate-bottom-left-1"
                             style={{
                                 fontFamily: "'Inter', system-ui, sans-serif",
-                                fontWeight: "500",
-                                fontSize: "clamp(1.1rem, 2.5vw, 1.5rem)",
+                                fontWeight: 400,
+                                fontSize: "clamp(1.05rem, 2.2vw, 1.3rem)",
                                 textAlign: "center",
-                                color: "rgba(255, 255, 255, 0.95)",
-                                marginTop: "1.5rem",
+                                color: "rgba(243, 238, 221, 0.8)",
                             }}
                         >
-                            A Division of the African Methodist Episcopal Church
-                        </p>
-                        <p
-                            className="max-w-3xl mx-auto leading-relaxed tracking-wide animate-bottom-left-2"
-                            style={{
-                                fontFamily: "'Inter', system-ui, sans-serif",
-                                fontWeight: "500",
-                                fontSize: "clamp(1.1rem, 2.5vw, 1.5rem)",
-                                textAlign: "center",
-                                color: "rgba(255, 255, 255, 0.95)",
-                                marginTop: "0.5rem",
-                            }}
-                        >
-                            11th Episcopal District
+                            Equipping the laity of North Central Florida to serve — in worship, leadership, and community.
                         </p>
 
-                        {/* CTA Buttons — fade up */}
+                        {/* CTA Buttons */}
                         <div
                             className="animate-fade-up-buttons"
                             style={{
@@ -266,7 +272,7 @@ export function Hero() {
                                 gap: "1rem",
                                 justifyContent: "center",
                                 alignItems: "center",
-                                paddingTop: "1.5rem",
+                                paddingTop: "1rem",
                             }}
                         >
                             <Link href="/mission">
@@ -276,13 +282,12 @@ export function Hero() {
                                         fontFamily: "'Inter', sans-serif",
                                         fontSize: "1rem",
                                         padding: "1.5rem 2.5rem",
-                                        backgroundColor: "#FFFFFF",
-                                        color: "#1B365D",
+                                        backgroundColor: "#D4AF37",
+                                        color: "#132743",
                                         border: "none",
                                         borderRadius: "0.5rem",
                                         cursor: "pointer",
                                         fontWeight: "600",
-                                        boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
                                     }}
                                 >
                                     Learn More
@@ -297,8 +302,8 @@ export function Hero() {
                                         fontSize: "1rem",
                                         padding: "1.5rem 2.5rem",
                                         backgroundColor: "transparent",
-                                        color: "#FFFFFF",
-                                        border: "2px solid #FFFFFF",
+                                        color: "#F3EEDD",
+                                        border: "2px solid rgba(243,238,221,0.6)",
                                         borderRadius: "0.5rem",
                                         cursor: "pointer",
                                         fontWeight: "600",
@@ -309,20 +314,35 @@ export function Hero() {
                             </Link>
                         </div>
 
-                        {/* Tagline — fade up */}
-                        <div className="animate-fade-up-tagline" style={{ paddingTop: "2rem" }}>
+                        {/* Scripture / mission rotator — replaces image carousel copy */}
+                        <div className="animate-fade-up-tagline" style={{ paddingTop: "1.75rem", minHeight: "3.5rem" }}>
                             <p
+                                key={current}
+                                className="rotator-line"
                                 style={{
                                     fontFamily: "'Lora', serif",
-                                    fontSize: "clamp(1.25rem, 4vw, 1.875rem)",
+                                    fontSize: "clamp(1.05rem, 3vw, 1.3rem)",
                                     fontStyle: "italic",
-                                    letterSpacing: "0.025em",
+                                    letterSpacing: "0.01em",
                                     color: "#D4AF37",
                                     textAlign: "center",
-                                    textShadow: "0px 2px 4px rgba(0,0,0,0.3)",
                                 }}
                             >
-                                Equipping for Excellence, Serving in Faith
+                                &ldquo;{ROTATOR[current].line}&rdquo;
+                                <span
+                                    style={{
+                                        display: "block",
+                                        fontFamily: "'Inter', sans-serif",
+                                        fontStyle: "normal",
+                                        fontSize: "0.75rem",
+                                        letterSpacing: "0.2em",
+                                        textTransform: "uppercase",
+                                        color: "rgba(243, 238, 221, 0.55)",
+                                        marginTop: "0.5rem",
+                                    }}
+                                >
+                                    {ROTATOR[current].ref}
+                                </span>
                             </p>
                         </div>
                     </div>

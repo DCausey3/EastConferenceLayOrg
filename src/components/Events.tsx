@@ -21,6 +21,19 @@ export function Events() {
             featured: false
         },
         {
+            title: "Mount Zion AME Church Lay Annual Day",
+            date: "August 23, 2026",
+            startDate: "2026-08-23",
+            month: "August",
+            time: "3:00 PM",
+            location: "Mt Zion AME Church, 2229 Lake Street, Lawtey, FL 32058",
+            category: "District", // or a "Local Church" category if you want to distinguish it
+            host: "Mount Zion AME Church",
+            description: " 'Laity walking humbly with our God — Micah 6:8,' featuring guest speaker Bro. Nicholas Causey, East Conference Lay President, with Rev. Dr. Jacqueline L. Dupree presiding.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
             title: "Investiture Celebration — Bishop Marvin Clyde Zanders, II",
             date: "June 23, 2026",
             startDate: "2026-06-23",
