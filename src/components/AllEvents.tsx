@@ -152,16 +152,16 @@ export function AllEvents() {
             featured: false
         },
         {
-            title: "11th Episcopal District Planning Convocation",
-            date: "November 18-20, 2026",
-            month: "November",
-            time: "TBD",
-            location: "Venue TBD",
-            category: "Episcopal",
-            host: "Episcopal District",
-            description: "Strategic planning convocation for vision casting, ministry alignment, and district preparation.",
+            title: "Mount Zion AME Church Lay Annual Day",
+            date: "August 23, 2026",
+            month: "August",
+            time: "3:00 PM",
+            location: "Mt Zion AME Church, 2229 Lake Street, Lawtey, FL 32058",
+            category: "District",
+            host: "Mount Zion AME Church",
+            description: "Lay Annual Day themed 'Laity walking humbly with our God — Micah 6:8,' featuring guest speaker Bro. Nicholas Causey, East Conference Lay President, with Rev. Dr. Jacqueline L. Dupree presiding.",
             isRegistrationOpen: false,
-            featured: true
+            featured: false
         },
         {
             title: "3rd Annual Alachua-Central District Lay Convention",
@@ -174,11 +174,39 @@ export function AllEvents() {
             description: "TBD",
             isRegistrationOpen: false,
             featured: false
+        },
+        {
+            title: "11th Episcopal District Planning Convocation",
+            date: "November 18-20, 2026",
+            month: "November",
+            time: "TBD",
+            location: "Venue TBD",
+            category: "Episcopal",
+            host: "Episcopal District",
+            description: "Strategic planning convocation for vision casting, ministry alignment, and district preparation.",
+            isRegistrationOpen: false,
+            featured: true
         }
     ];
 
-    // Helper to group events by month
-    const months = ["March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    // Base month order for the calendar year
+    const allMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+    // Only show months that actually have events, same as before
+    const monthsWithEvents = allMonths.filter(m => events.some(e => e.month === m));
+
+    // Figure out the current month by name (matches the "month" field format used above)
+    const currentMonthName = new Date().toLocaleString('en-US', { month: 'long' });
+
+    // Reorder so the current month leads, followed by the rest of the year in order,
+    // then wrap around to any months earlier in the year that still have events (e.g. past months kept for reference)
+    const months = monthsWithEvents.includes(currentMonthName)
+        ? [
+            currentMonthName,
+            ...monthsWithEvents.filter(m => m !== currentMonthName && allMonths.indexOf(m) > allMonths.indexOf(currentMonthName)),
+            ...monthsWithEvents.filter(m => m !== currentMonthName && allMonths.indexOf(m) < allMonths.indexOf(currentMonthName)),
+        ]
+        : monthsWithEvents;
 
     const categoryStyles: Record<string, string> = {
         Conference: "bg-[#1B365D] text-white",
@@ -222,13 +250,20 @@ export function AllEvents() {
                     const monthlyEvents = events.filter(e => e.month === month);
                     if (monthlyEvents.length === 0) return null;
 
+                    const isCurrentMonth = month === currentMonthName;
+
                     return (
                         <div key={month} className="mb-16">
                             <div className="flex items-center gap-4 mb-8">
-                                <h2 className="text-2xl font-bold text-[#1B365D] tracking-tight uppercase" style={{ fontFamily: 'Inter, sans-serif' }}>
+                                <h2 className={`text-2xl font-bold tracking-tight uppercase ${isCurrentMonth ? 'text-[#D4AF37]' : 'text-[#1B365D]'}`} style={{ fontFamily: 'Inter, sans-serif' }}>
                                     {month}
                                 </h2>
-                                <div className="h-[1px] flex-grow bg-gray-200"></div>
+                                {isCurrentMonth && (
+                                    <Badge className="bg-[#D4AF37] text-[#1B365D] border-0 text-[10px] uppercase tracking-widest">
+                                        Current Month
+                                    </Badge>
+                                )}
+                                <div className={`h-[1px] flex-grow ${isCurrentMonth ? 'bg-[#D4AF37]/40' : 'bg-gray-200'}`}></div>
                             </div>
 
                             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -291,9 +326,9 @@ export function AllEvents() {
                     <h3 className="text-xl font-bold text-[#1B365D] mb-2">Missing an Event?</h3>
                     <p className="text-gray-600 mb-6">If your local church or district has an event that needs to be added to the conference calendar, please contact the PR committee.</p>
                     <Link href="/#contact" >
-                    <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white">
-                        Submit Event Details
-                    </Button>
+                        <Button variant="outline" className="border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white">
+                            Submit Event Details
+                        </Button>
                     </Link>
                 </div>
             </div>
