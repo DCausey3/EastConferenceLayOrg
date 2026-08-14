@@ -248,7 +248,7 @@ export function AlachuaCentral() {
     const documents = [
         {
             title: "Joseph S. Coppock Scholarship",
-            date: "August 16, 2026",
+            date: "August 31, 2026",
             type: "PDF",
             file:"/ACLO/Joseph S Coppock Scholarship.pdf"
         },
