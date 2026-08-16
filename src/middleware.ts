@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 const subdomainMap: Record<string, string> = {
     alachuacentral: '/alachuacentral',
     southdistrict: '/southdistrict',
-    suwannenorth: '/suwanneenorth',
+    suwanneenorth: '/suwanneenorth',
 };
 
 export function middleware(request: NextRequest) {
