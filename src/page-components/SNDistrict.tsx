@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {MapPin, Calendar, Users, Church, GraduationCap, FileText,  Mail} from "lucide-react";
 import styles from './Hero.module.css';
+import { FlyerModal } from "@/components/FlyerModal";
 
 import {
     Carousel,
@@ -32,6 +33,27 @@ export function SuwanneeNorthDistrict() {
         setFormData({ ...formData, [e.target.id]: e.target.value });
     };
 
+
+
+    const getDaysAway = (dateStr: string): number | null => {
+        // isolate the year (text after the last comma) from the date part before it
+        const commaIndex = dateStr.lastIndexOf(",");
+        if (commaIndex === -1) return null;
+
+        const monthDaySegment = dateStr.slice(0, commaIndex).trim(); // "August 29–30" or "August 23"
+        const yearSegment = dateStr.slice(commaIndex + 1).trim();     // "2026"
+        const firstDay = monthDaySegment.split(/[–-]/)[0].trim();     // "August 29" or "August 23"
+
+        const cleanDate = `${firstDay}, ${yearSegment}`;
+        const target = new Date(cleanDate);
+        if (isNaN(target.getTime())) return null;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const diff = Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+        return diff;
+    };
     // 3. Update your submit function to use the state
     const handleSubmit = async (e: { preventDefault: () => void; }) => {
         e.preventDefault();
@@ -93,24 +115,22 @@ export function SuwanneeNorthDistrict() {
     ];
 
     const officers = [
-        {position: "District President", name: "Rhoshonda L. Herring"},
+        {position: "President", name: "Carla F. Blalock"},
         {position: "1st Vice President", name: "Gertie Johnson"},
-        {position: "2nd Vice President", name: "Laura Hamilton"},
-        {position: "3rd Vice President", name: "Bonnie Ward"},
         {position: "Treasurer", name: "Robyne L. Edwards"},
         {position: "Financial Secretary", name: "Gerald DeLoach"},
         {position: "Director of Lay Activities", name: "Carolyn Y. Floyd"},
-        {position: "Director of Public Relations", name: "Carla F. Blalock"},
-        {position: "Young Adult Representative", name: "Garian Cason"}
+        {position: "Young Adult Representative", name: "Dante Buckson"},
+        {position: "Consultant", name: "Rhoshonda Herring"}
     ];
 
     const churches = [
         {
             title: "Greater Grant Memorial AME",
-            location: "5533 Gilchrist Rd, Jacksonville, FL 32219",
+            location: "5533 Gilchrist Road, Jacksonville, FL 32219",
             serviceTime: "Sun: 10:30 AM",
             bibleStudy: "Sun: 9:00 AM",
-            pastor: "Rev. Octavius Smith", //
+            pastor: "Rev. Octavius Smith",
             website: "",
             description: "Focuses on community outreach and spiritual growth."
         },
@@ -119,7 +139,7 @@ export function SuwanneeNorthDistrict() {
             location: "201 E Beaver St, Jacksonville, FL 32202",
             serviceTime: "Sun: 10:00 AM",
             bibleStudy: "Wed: 10:00 AM",
-            pastor: "Rev. Dr. Victor D. Cole", //
+            pastor: "Rev. Dr. Victor D. Cole",
             website: "",
             description: "Historic AME church with deep roots in Jacksonville."
         },
@@ -128,7 +148,7 @@ export function SuwanneeNorthDistrict() {
             location: "1230 Claudia Spencer St, Jacksonville, FL 32206",
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Kennetta C. Carter", //
+            pastor: "Rev. Kennetta C. Carter",
             website: "",
             description: "Active worship and service in the Eastside."
         },
@@ -137,16 +157,16 @@ export function SuwanneeNorthDistrict() {
             location: "1456 Van Buren St, Jacksonville, FL 32206",
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 7:00 PM",
-            pastor: "Rev. Louis C. Kirkland", //
+            pastor: "Rev. Louis Kirkland",
             website: "",
             description: "A historic AME congregation in Jacksonville."
         },
         {
             title: "Ebenezer AME",
-            location: "508 SW 11th St, Live Oak, FL 32064",
+            location: "411 Parsley Street, Live Oak, FL 32064", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Jeffrey Graham", //
+            pastor: "Rev. Jeffrey Graham",
             website: "",
             description: "Part of the Suwannee North cluster serving Live Oak."
         },
@@ -155,25 +175,25 @@ export function SuwanneeNorthDistrict() {
             location: "737 Jessie St, Jacksonville, FL 32206",
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:30 PM",
-            pastor: "Rev. Donald Rocker", //
+            pastor: "Rev. Donald E. Rocker, Sr.",
             website: "",
             description: "Dedicated to teaching and community care."
         },
         {
             title: "Roberts Mount Pisgah AME",
-            location: "115 5th St, Atlantic Beach, FL 32233",
+            location: "1915 Jordan Road, Atlantic Beach, FL 32233", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. LaMone A. Gibson", //
+            pastor: "Rev. LaMone Gibson",
             website: "",
             description: "Serving Atlantic Beach and surrounding communities."
         },
         {
             title: "Greater New Bethel AME",
-            location: "524 Lisle St, Live Oak, FL 32064",
+            location: "542 Lisle St, Live Oak, FL 32064", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:30 PM",
-            pastor: "Rev. Michael Ward", //
+            pastor: "Rev. Michael Ward",
             website: "",
             description: "Cornerstone AME congregation in Live Oak."
         },
@@ -182,7 +202,7 @@ export function SuwanneeNorthDistrict() {
             location: "841 Franklin St, Jacksonville, FL 32206",
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:30 PM",
-            pastor: "Rev. Chauncey Waley", //
+            pastor: "Rev. Chauncey Whaley",
             website: "",
             description: "Tradition-rich congregation in Jacksonville."
         },
@@ -191,16 +211,16 @@ export function SuwanneeNorthDistrict() {
             location: "125 9th St S, Jacksonville Beach, FL 32250",
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 7:00 PM",
-            pastor: "Rev. LaTefonie Gulama", //
+            pastor: "Rev. La'Tefonie Gulama",
             website: "",
             description: "Serving the Jacksonville Beach community."
         },
         {
             title: "Bethlehem AME",
-            location: "16428 Bethlehem Ave, McAlpin, FL 32062",
+            location: "11193 150th Street, McAlpin, FL 32062", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Anthony L. Newton", //
+            pastor: "Rev. Anthony Newton",
             website: "",
             description: "Serving McAlpin and surrounding areas."
         },
@@ -209,171 +229,162 @@ export function SuwanneeNorthDistrict() {
             location: "202 S 9th St, Fernandina Beach, FL 32034",
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 7:00 PM",
-            pastor: "Rev. Christopher Thomas", //
+            pastor: "Rev. Christopher Thomas",
             website: "",
             description: "Historic AME presence in Fernandina Beach."
         },
         {
             title: "Mount Pisgah AME",
-            location: "321 S Water St, Starke, FL 32091",
+            location: "102 SE 44th Avenue, Starke, FL 32091", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Nicole Pledger", //
+            pastor: "Rev. Nicole Pledger",
             website: "",
             description: "Part of the Starke community."
         },
         {
             title: "New Bethel AME (Jasper)",
-            location: "608 6th Ave SW, Jasper, FL 32052",
+            location: "604 SW 6th Avenue, Jasper, FL 32052", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Hardy Jenkins", //
+            pastor: "Rev. Hardy Jenkins",
             website: "",
             description: "Hamilton County AME ministry."
         },
         {
-            title: "New Bethel AME (Jennings)",
-            location: "501 W Orange Ave, Jennings, FL 32053",
+            title: "Bethel AME Church (Jennings)", // renamed per directory
+            location: "903 NW 26th Avenue, Jennings, FL 32053", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Nekeshia S. Harris", //
+            pastor: "Rev. Dr. Nekeshia S. Harris",
             website: "",
             description: "Serving the Jennings area."
         },
         {
             title: "New Bethel AME (White Springs)",
-            location: "16581 SE 113th Blvd, White Springs, FL 32096",
+            location: "16823 Spring Street, White Springs, FL 32096", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Tracey Mills", //
+            pastor: "Rev. Tracey Mills",
             website: "",
             description: "AME ministry in White Springs."
         },
         {
             title: "New Bethel AME (New Berlin)",
-            location: "Live Oak, FL 32064",
+            location: "9864 New Berlin Road, Jacksonville, FL 32226", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Dr. Rita Love", //
+            pastor: "Rev. Dr. Rita R. Love",
             website: "",
             description: "Church serving the New Berlin community within Suwannee North."
         },
         {
             title: "Union Community AME",
-            location: "5020 Shannon Ridge Dr, Jacksonville, FL 32277",
+            location: "1155 West Beaver Street, Jacksonville, FL 32204", // corrected
             serviceTime: "Sun: 10:00 AM",
             bibleStudy: "Wed: 7:00 PM",
-            pastor: "Rev. Stephanie McGhee", //
+            pastor: "Rev. Stephanie Wormack McGhee",
             website: "",
             description: "Urban AME congregation in Jacksonville."
         },
         {
             title: "Allen Chapel AME (Live Oak)",
-            location: "Live Oak, FL 32064",
+            location: "7385 Railroad Street, Live Oak, FL 32060", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Terrell L. Blair, Sr.", //
+            pastor: "Rev. Terrell Blair, Sr.",
             website: "",
             description: "Live Oak AME church presence."
         },
         {
             title: "Mount Zion Olive AME",
-            location: "Live Oak, FL 32060",
+            location: "10569 122nd Street, Live Oak, FL 32060", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Thu: 6:00 PM",
-            pastor: "Rev. Charles Burke*", //
+            pastor: "Rev. Charles R. Burke (Supply)",
             website: "",
             description: "Serving rural Live Oak area."
         },
         {
             title: "Mount Pleasant AME",
-            location: "Jasper, FL 32052",
+            location: "7596 SW CR 158, Jasper, FL 32052", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 5:00 PM",
-            pastor: "Rev. Lisa Darling", //
+            pastor: "Rev. Lisa Darling",
             website: "",
             description: "Rural AME church in Jasper."
         },
         {
             title: "Saint James AME (Live Oak)",
-            location: "Live Oak, FL 32060",
+            location: "6085 89th Road, Live Oak, FL 32060", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:30 PM",
-            pastor: "Rev. Marvin Bouquette", //
+            pastor: "Rev. Marvin Bouquette",
             website: "",
             description: "Part of the Suwannee North cluster."
         },
         {
             title: "Saint James AME (Lake Butler)",
-            location: "2905 SW 2nd Ave, Lake Butler, FL 32054",
+            location: "700 SW 2nd Street, Lake Butler, FL 32054", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 6:00 PM",
-            pastor: "Rev. Willie Williams", //
+            pastor: "Rev. Willie Williams",
             website: "",
             description: "Serving the Lake Butler community."
         },
         {
             title: "Fort Union AME",
-            location: "Live Oak, FL 32060",
+            location: "2296 145th Road, Live Oak, FL 32060", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Tue: 6:00 PM",
-            pastor: "Rev. Charles Burke*", //
+            pastor: "Rev. Charles Burke (Supply)",
             website: "",
             description: "Serving northern Suwannee County."
         },
         {
             title: "Collins Chapel AME",
-            location: "630 Marion St, Baldwin, FL 32234",
+            location: "465 US Highway 90 East, Baldwin, FL 32234", // corrected
             serviceTime: "Sun: 11:00 AM",
             bibleStudy: "Wed: 12:00 PM",
-            pastor: "TBD", //
+            pastor: "TBD (No Assignment)",
             website: "",
             description: "Sunday worship in Baldwin."
         },
         {
             title: "New Bethel AME (Callahan)",
-            location: "Callahan, FL",
+            location: "45133 Page Street, Callahan, FL 32011", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Marva T. Mitchell*", //
+            pastor: "Rev. Marva T. Mitchell (Supply)",
             website: "",
             description: "Serving the Callahan community."
         },
         {
             title: "Mount Zion AME (Lawtey)",
-            location: "Lawtey, FL",
+            location: "2229 Lake Street, Lawtey, FL 32058", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Dr. Jacqueline DuPree", //
+            pastor: "Rev. Dr. Jacqueline Dupree",
             website: "",
             description: "Part of the Suwannee North district in Lawtey."
         },
         {
             title: "Prince Chapel AME (Nassauville)",
-            location: "Nassauville, FL",
+            location: "95189 Hendricks Road, Fernandina Beach, FL 32034", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Karl Brown, Sr.", //
+            pastor: "Rev. Karl A. Brown, Sr. (Supply)",
             website: "",
             description: "Serving the Nassauville community."
         },
         {
             title: "Greater Allen Chapel AME",
-            location: "Starke, FL",
+            location: "746 Pine Street, Starke, FL 32091", // corrected
             serviceTime: "Sun: TBD",
             bibleStudy: "Wed: TBD",
-            pastor: "Rev. Dr. Cynthia Bailey", //
+            pastor: "Rev. Dr. Cynthia J. W. Bailey",
             website: "",
             description: "AME ministry in the Starke area."
-        },
-        {
-            title: "Bethel AME (Bellville)",
-            location: "Jennings, FL",
-            serviceTime: "Sun: TBD",
-            bibleStudy: "Wed: TBD",
-            pastor: "Rev. Nekeshia S. Harris", //
-            website: "",
-            description: "Serving the Bellville/Jennings community."
         }
     ];
     const zoomDetails = {
@@ -381,16 +392,33 @@ export function SuwanneeNorthDistrict() {
         meetingId: "829 3552 9877",
         passcode: "701922"
     };
+
     const events = [
         {
-            title: "District Meetings",
-            date: "Coming Soon",
-            time: "TBD",
-            location: "To be announced",
-            status: "pending"
+            title: "Union Community AME Lay Day 2026",
+            date: "August 29–30, 2026",
+            time: "Workshop Sat 10:00 AM · Worship Sun 10:30 AM",
+            location: "Union Community AME Church, 1155 West Beaver Street, Jacksonville, FL 32204",
+            description: "Theme: \"Knowing Our Story, Owning Our Mission\" (John 8:31-32). Guest Speaker: Bro. Dante Buckson, 11th District Lay Young Adult Representative. Pastor: Rev. Stephanie Wormack McGhee.",
+            status: "confirmed",
+            flyerImage: "/flyers/union-community-lay-day.jpg"
+        },
+        {
+            title: "Mount Zion AME Church Lay Annual Day",
+            date: "August 23, 2026",
+            time: "3:00 PM",
+            location: "Mt Zion AME Church, 2229 Lake Street, Lawtey, FL 32058",
+            description: "Theme: \"Laity Walking Humbly with Our God\" (Micah 6:8). Guest Speaker: Bro. Nicholas Causey, East Conference Lay President. Presiding: Rev. Dr. Jacqueline L. Dupree.",
+            status: "confirmed",
+            flyerImage: "/flyers/mount-zion-annual-day.png"
         }
     ];
 
+    const eventsWithMeta = events
+        .map(e => ({ ...e, daysAway: getDaysAway(e.date) }))
+        .sort((a, b) => (a.daysAway ?? 9999) - (b.daysAway ?? 9999));
+
+    const nextUpTitle = eventsWithMeta[0]?.title;
     const scholarships: any[] = [
     ];
 
@@ -607,34 +635,110 @@ export function SuwanneeNorthDistrict() {
                 </div>
             </section>
 
-            {/* Events & Meeting Times */}
-            {/* Events & Meeting Times */}
-            <section className="py-12">
+            {/* Featured Events — high-visibility, right after hero */}
+            <section className="py-16 bg-gradient-to-b from-[#1B365D] to-[#132846]">
                 <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <Calendar className="h-12 w-12 mx-auto mb-3 text-primary"/>
-                            <h2 className="text-3xl font-semibold text-primary">Events & Meeting Times</h2>
-                        </div>
-                        <div className="max-w-md mx-auto">
-                            {events.map((event, index) => (
-                                <Card key={index} className="border-l-4 border-l-primary">
-                                    <CardHeader>
-                                        <CardTitle className="text-center"> {event.title}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="space-y-4 text-center py-4">
-                                            <p className="text-xl font-medium text-gray-900">
-                                                Meeting details will be posted soon.
-                                            </p>
-                                            <p className="text-gray-600">
-                                                Please check back later for updated dates, times, and locations for the Suwannee-North District.
-                                            </p>
+                    <div className="text-center mb-10">
+                        <p className="uppercase text-[#D4AF37] text-xs tracking-[0.35em] mb-3 font-semibold">
+                            Mark Your Calendar
+                        </p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Lora', serif" }}>
+                            Upcoming District Events
+                        </h2>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        {eventsWithMeta.map((event, index) => {
+                            const isNextUp = event.title === nextUpTitle;
+                            const daysLabel =
+                                event.daysAway === null ? null :
+                                    event.daysAway === 0 ? "Today" :
+                                        event.daysAway === 1 ? "Tomorrow" :
+                                            event.daysAway > 0 ? `${event.daysAway} days away` :
+                                                "Past event";
+
+                            return (
+                                <Card
+                                    key={index}
+                                    className={`relative overflow-hidden flex flex-col h-full bg-white transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${
+                                        isNextUp ? "ring-2 ring-[#D4AF37] shadow-xl" : "shadow-lg"
+                                    }`}
+                                >
+                                    {isNextUp && (
+                                        <div className="absolute top-4 left-4 z-10 bg-[#D4AF37] text-[#1B365D] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-md">
+                                            Next Up
                                         </div>
+                                    )}
+
+                                    {/* Flyer thumbnail — clickable, opens the modal */}
+                                    {event.flyerImage && (
+                                        <FlyerModal
+                                            eventTitle={event.title}
+                                            flyers={[{ src: event.flyerImage, alt: `${event.title} flyer` }]}
+                                            trigger={
+                                                <div className="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-105">
+                                                    <img
+                                                        src={event.flyerImage}
+                                                        alt={`${event.title} flyer`}
+                                                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                                    />
+                                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                                            <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white text-sm font-semibold bg-black/50 px-4 py-2 rounded-full">
+                                                View Full Flyer
+                                            </span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        />
+                                    )}
+
+                                    <CardHeader className="pb-2">
+                                        {daysLabel && (
+                                            <span className="inline-block w-fit text-[10px] font-bold uppercase tracking-widest text-[#1B365D] bg-[#D4AF37]/20 px-2.5 py-1 rounded-full mb-2">
+                                    {daysLabel}
+                                </span>
+                                        )}
+                                        <CardTitle className="text-xl text-[#1B365D] leading-snug">
+                                            {event.title}
+                                        </CardTitle>
+                                    </CardHeader>
+
+                                    <CardContent className="flex-grow space-y-3">
+                                        <div className="space-y-2">
+                                            <div className="flex items-start gap-3 text-sm font-medium text-gray-800">
+                                                <Calendar className="h-4 w-4 mt-0.5 text-[#D4AF37] shrink-0" />
+                                                {event.date}
+                                            </div>
+                                            <div className="flex items-start gap-3 text-sm text-gray-600">
+                                                <Users className="h-4 w-4 mt-0.5 text-gray-400 shrink-0" />
+                                                {event.time}
+                                            </div>
+                                            <div className="flex items-start gap-3 text-sm text-gray-600">
+                                                <MapPin className="h-4 w-4 mt-0.5 text-gray-400 shrink-0" />
+                                                {event.location}
+                                            </div>
+                                        </div>
+                                        <p className="text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                                            {event.description}
+                                        </p>
                                     </CardContent>
+
+                                    {event.flyerImage && (
+                                        <div className="p-6 pt-0 mt-auto">
+                                            <FlyerModal
+                                                eventTitle={event.title}
+                                                flyers={[{ src: event.flyerImage, alt: `${event.title} flyer` }]}
+                                                trigger={
+                                                    <Button className="w-full bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D] transition-colors">
+                                                        View Full Flyer
+                                                    </Button>
+                                                }
+                                            />
+                                        </div>
+                                    )}
                                 </Card>
-                            ))}
-                        </div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
@@ -870,100 +974,104 @@ export function SuwanneeNorthDistrict() {
             </section>
 
 
-                <div className="grid lg:grid-cols-3 gap-8 mb-4">
-                    {/* Form Column */}
-                    <div className="lg:col-span-2">
-                        <Card className="shadow-lg border-t-4 ">
-                            <CardHeader>
-                                <CardTitle className="text-2xl font-bold text-[#1B365D]">
-                                    Contact the Suwannee-North District
-                                </CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <form className="space-y-6" onSubmit={handleSubmit}>
-                                    <div className="grid md:grid-cols-2 gap-4">
-                                        <div>
-                                            <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
-                                                First Name
-                                            </label>
-                                            <Input id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} required />
+            {/* Contact Section */}
+            <section className="py-16 bg-gray-50">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8">
+                        {/* Form Column */}
+                        <div className="lg:col-span-2">
+                            <Card className="shadow-lg border-t-4 border-t-primary">
+                                <CardHeader>
+                                    <CardTitle className="text-2xl font-bold text-[#1B365D]">
+                                        Contact the Suwannee-North District
+                                    </CardTitle>
+                                </CardHeader>
+                                <CardContent>
+                                    <form className="space-y-6" onSubmit={handleSubmit}>
+                                        <div className="grid md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-1">
+                                                    First Name
+                                                </label>
+                                                <Input id="firstName" name="firstName" value={formData.firstName} onChange={handleChange} required />
+                                            </div>
+                                            <div>
+                                                <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
+                                                    Last Name
+                                                </label>
+                                                <Input id="lastName" name="lastName" value={formData.lastName} onChange={handleChange} required />
+                                            </div>
                                         </div>
                                         <div>
-                                            <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-1">
-                                                Last Name
+                                            <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                                                Email Address
                                             </label>
-                                            <Input id="lastName" name="lastName" value={formData.lastName} onChange={handleChange} required />
+                                            <Input id="email" name="email" type="email" placeholder="your.email@example.com" value={formData.email} onChange={handleChange} required />
                                         </div>
-                                    </div>
-                                    <div>
-                                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                                            Email Address
-                                        </label>
-                                        <Input id="email" name="email" type="email" placeholder="your.email@example.com" value={formData.email} onChange={handleChange} required/>
-                                    </div>
-                                    <div>
-                                        <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
-                                            Phone Number
-                                        </label>
-                                        <Input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} required/>
-                                    </div>
-                                    <div>
-                                        <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
-                                            Subject
-                                        </label>
-                                        <Input id="subject" name="subject" placeholder="How can we get involved?" value={formData.subject} onChange={handleChange} required/>
-                                    </div>
-                                    <div>
-                                        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
-                                            Message
-                                        </label>
-                                        <Textarea
-                                            id="message"
-                                            name="message"
-                                            placeholder="Tell us more about how we can help or what you'd like to know..."
-                                            rows={6}
-                                            value={formData.message}
-                                            onChange={handleChange}
-                                            required
-                                        />
-                                    </div>
-                                    <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                                        {isSubmitting ? "Sending..." : "Send Message"}
-                                    </Button>
-                                </form>
-                            </CardContent>
-                        </Card>
-                    </div>
+                                        <div>
+                                            <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                                                Phone Number
+                                            </label>
+                                            <Input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} required />
+                                        </div>
+                                        <div>
+                                            <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-1">
+                                                Subject
+                                            </label>
+                                            <Input id="subject" name="subject" placeholder="How can we get involved?" value={formData.subject} onChange={handleChange} required />
+                                        </div>
+                                        <div>
+                                            <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">
+                                                Message
+                                            </label>
+                                            <Textarea
+                                                id="message"
+                                                name="message"
+                                                placeholder="Tell us more about how we can help or what you'd like to know..."
+                                                rows={6}
+                                                value={formData.message}
+                                                onChange={handleChange}
+                                                required
+                                            />
+                                        </div>
+                                        <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
+                                            {isSubmitting ? "Sending..." : "Send Message"}
+                                        </Button>
+                                    </form>
+                                </CardContent>
+                            </Card>
+                        </div>
 
-                    {/* Sidebar Info */}
-                    <div className="space-y-6">
-                        <Card className="shadow-lg">
-                            <CardHeader>
-                                <CardTitle className="text-[#1B365D]">Contact Information</CardTitle>
-                            </CardHeader>
-                            <CardContent className="space-y-4">
-                                <div className="flex items-start gap-4">
-                                    <Mail className="h-5 w-5 mt-1 shrink-0" />
-                                    <div>
-                                        <h4 className="font-semibold ">Email</h4>
-                                        {/* Note: Update this to the specific Suwannee-North email if different */}
-                                        <a
-                                            href="mailto:suwanneenorthdistrictlay@gmail.com"
-                                            className="text-gray-600 text-sm hover:text-primary underline"
-                                        >
-                                            suwanneenorthdistrictlay@gmail.com
-                                        </a>
-                                        <p className="text-gray-500 text-xs leading-relaxed">
-                                            Suwannee-North District<br />
-                                            East Conference Lay Organization<br />
-                                            11th Episcopal District, AME Church
-                                        </p>
+                        {/* Sidebar Info */}
+                        <div className="space-y-6">
+                            <Card className="shadow-lg">
+                                <CardHeader>
+                                    <CardTitle className="text-[#1B365D]">Contact Information</CardTitle>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="flex items-start gap-4">
+                                        <Mail className="h-5 w-5 mt-1 shrink-0 text-primary" />
+                                        <div>
+                                            <h4 className="font-semibold">Email</h4>
+                                            <a
+                                                href="mailto:suwanneenorthdistrictlay@gmail.com"
+                                                className="text-gray-600 text-sm hover:text-primary underline"
+                                            >
+                                                suwanneenorthdistrictlay@gmail.com
+                                            </a>
+                                            <p className="text-gray-500 text-xs leading-relaxed mt-2">
+                                                Suwannee-North District<br />
+                                                East Conference Lay Organization<br />
+                                                11th Episcopal District, AME Church
+                                            </p>
+                                        </div>
                                     </div>
-                                </div>
-                            </CardContent>
-                        </Card>
+                                </CardContent>
+                            </Card>
+                        </div>
                     </div>
                 </div>
+            </section>
 
 
             {/*/!* Donate Section *!/*/}

@@ -1,4 +1,3 @@
-
 import { SuwanneeNorthDistrict } from '@/page-components/SNDistrict';
 
 export const metadata = {
@@ -21,6 +20,5 @@ export const metadata = {
 }
 
 export default function SuwanneeNorthPage() {
-  return <SuwanneeNorthDistrict />;
+    return <SuwanneeNorthDistrict />;
 }
-

@@ -22,6 +22,18 @@ export function AllEvents() {
             featured: false
         },
         {
+            title: "Union Community AME Lay Day 2026",
+            date: "August 29-30, 2026",
+            month: "August",
+            time: "Sat 10:00 AM / Sun 10:30 AM",
+            location: "Union Community AME Church, 1155 West Beaver Street, Jacksonville, FL 32204",
+            category: "District",
+            host: "Union Community AME Church",
+            description: "'Knowing Our Story, Owning Our Mission' — John 8:31-32, featuring guest speaker Bro. Dante Buckson, 11th District Lay Young Adult Representative, with Rev. Stephanie Wormack McGhee, Pastor.",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
             title: "East Conference Convention",
             date: "March 13-14, 2026",
             month: "March",
@@ -165,10 +177,10 @@ export function AllEvents() {
         },
         {
             title: "3rd Annual Alachua-Central District Lay Convention",
-            date: "August 21-22, 2026",
+            date: "September 21-22, 2026",
             time: "TBD",
-            month: "August",
-            location: "TBD",
+            month: "September",
+            location: "Virtual",
             category: "District",
             host: "District",
             description: "TBD",
