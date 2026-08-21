@@ -234,7 +234,7 @@ export function AlachuaCentral() {
         {
             title: "Joseph S. Coppock, Jr. Scholarship",
             amount: "Varies",
-            deadline: "August 16, 2026",
+            deadline: "August 31, 2026",
             description:
                 "Established by the Alachua-Central District Lay Organization to support academic excellence among AME students."
         },
