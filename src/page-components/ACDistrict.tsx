@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {MapPin, Calendar, Users, Church, GraduationCap, Download, FileText, Mail} from "lucide-react";
 import { ImageWithFallback } from "@/components/figma/ImageWithFallback";
+import { FlyerModal } from "@/components/FlyerModal";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "@/components/ui/carousel";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
@@ -369,25 +370,42 @@ export function AlachuaCentral() {
             { position: "Director of Lay Activities", name: "Delphine Jackson", image: "/Leadership/DelphineJackson.jpg" }
         ];
 
-    const events = [
-        // {
-        //     title: "Alachua-Central District Meeting",
-        //     date: "Saturday, April 25, 2026",
-        //     time: "11:00 AM",
-        //     Church: "Union AME Church",
-        //     Pastor: "Rev. Raynetta L. Pandley",
-        //     location: "357 NW Queen Road, Lake City, FL 32055"
-        // },
-        {
-            title: " ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION Virtual Convention",
-            date: "September 26, 2026",
-            time: "10:00am",
-            Church: "TBD",
-            Pastor: "TBD",
-            location: "Virtual"
-        },
+    const getDaysAway = (dateStr: string): number | null => {
+        const commaIndex = dateStr.lastIndexOf(",");
+        if (commaIndex === -1) return null;
 
+        const monthDaySegment = dateStr.slice(0, commaIndex).trim();
+        const yearSegment = dateStr.slice(commaIndex + 1).trim();
+        const firstDay = monthDaySegment.split(/[–-]/)[0].trim();
+
+        const cleanDate = `${firstDay}, ${yearSegment}`;
+        const target = new Date(cleanDate);
+        if (isNaN(target.getTime())) return null;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const diff = Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+        return diff;
+    };
+
+    const events = [
+        {
+            title: "3rd Annual District Virtual Convention",
+            date: "September 26, 2026",
+            time: "10:00 AM",
+            location: "Virtual — link provided upon registration",
+            description: "Theme: \"Renewing the Mind, Body, and Soul\" (Romans 12:2). Presiding: Sharon Causey, District President. Delphine Jackson, Director of Lay Activities. Register at alachuacentraldistrictlayorgan.regfox.com/alachua-central-district-3rd-convention-virtual.",
+            status: "confirmed",
+            flyerImage: "/ACLO/acd-virtual-convention.png"
+        }
     ];
+
+    const eventsWithMeta = events
+        .map(e => ({ ...e, daysAway: getDaysAway(e.date) }))
+        .sort((a, b) => (a.daysAway ?? 9999) - (b.daysAway ?? 9999));
+
+    const nextUpTitle = eventsWithMeta[0]?.title;
 
     return (
         <div className="min-h-screen bg-gray-50" >
@@ -661,40 +679,109 @@ export function AlachuaCentral() {
 {/*        </div>*/}
 {/*</div>*/}
 {/*</section>*/}
-            {/* Events & Meeting Times */}
-            <section className="py-12">
+            {/* Featured Events — high-visibility, right after hero */}
+            <section className="py-16 bg-gradient-to-b from-[#1B365D] to-[#132846]">
                 <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <Calendar className="h-12 w-12 mx-auto mb-3 text-primary" />
-                            <h2 className="text-3xl font-semibold text-primary">Events & Meeting Times</h2>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {events.map((event, index) => (
-                                <Card key={index} className="border-l-4 border-l-primary">
-                                    <CardHeader>
-                                        <CardTitle>{event.title}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <div className="space-y-2">
-                                            <p className="text-gray-700 flex items-center gap-2">
-                                                <Calendar className="h-4 w-4 text-primary" />
-                                                {event.date}
-                                            </p>
-                                            {event.time && <p className="text-gray-700">Time: {event.time}</p>}
-                                            {event.Pastor && <p className="text-gray-700">Pastor: {event.Pastor}</p>}
-                                            {event.Church && <p className="text-gray-700">Church: {event.Church}</p>}
-                                            {event.location && (
-                                                <p className="text-gray-700 flex items-center gap-2">
-                                                    <MapPin className="h-4 w-4 text-primary" />
-                                                    {event.location}
-                                                </p>
-                                            )}
+                    <div className="text-center mb-10">
+                        <p className="uppercase text-[#D4AF37] text-xs tracking-[0.35em] mb-3 font-semibold">
+                            Mark Your Calendar
+                        </p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white" style={{ fontFamily: "'Lora', serif" }}>
+                            Upcoming District Events
+                        </h2>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        {eventsWithMeta.map((event, index) => {
+                            const isNextUp = event.title === nextUpTitle;
+                            const daysLabel =
+                                event.daysAway === null ? null :
+                                    event.daysAway === 0 ? "Today" :
+                                        event.daysAway === 1 ? "Tomorrow" :
+                                            event.daysAway > 0 ? `${event.daysAway} days away` :
+                                                "Past event";
+
+                            return (
+                                <Card
+                                    key={index}
+                                    className={`relative overflow-hidden flex flex-col h-full bg-white transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 ${
+                                        isNextUp ? "ring-2 ring-[#D4AF37] shadow-xl" : "shadow-lg"
+                                    }`}
+                                >
+                                    {isNextUp && (
+                                        <div className="absolute top-4 left-4 z-10 bg-[#D4AF37] text-[#1B365D] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest shadow-md">
+                                            Next Up
                                         </div>
+                                    )}
+
+                                    {event.flyerImage && (
+                                        <FlyerModal
+                                            eventTitle={event.title}
+                                            flyers={[{ src: event.flyerImage, alt: `${event.title} flyer` }]}
+                                            trigger={
+                                                <div className="w-full h-full object-contain object-top transition-transform duration-500 group-hover:scale-105">
+                                                    <img
+                                                        src={event.flyerImage}
+                                                        alt={`${event.title} flyer`}
+                                                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                                    />
+                                                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                                            <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white text-sm font-semibold bg-black/50 px-4 py-2 rounded-full">
+                                                View Full Flyer
+                                            </span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        />
+                                    )}
+
+                                    <CardHeader className="pb-2">
+                                        {daysLabel && (
+                                            <span className="inline-block w-fit text-[10px] font-bold uppercase tracking-widest text-[#1B365D] bg-[#D4AF37]/20 px-2.5 py-1 rounded-full mb-2">
+                                    {daysLabel}
+                                </span>
+                                        )}
+                                        <CardTitle className="text-xl text-[#1B365D] leading-snug">
+                                            {event.title}
+                                        </CardTitle>
+                                    </CardHeader>
+
+                                    <CardContent className="flex-grow space-y-3">
+                                        <div className="space-y-2">
+                                            <div className="flex items-start gap-3 text-sm font-medium text-gray-800">
+                                                <Calendar className="h-4 w-4 mt-0.5 text-[#D4AF37] shrink-0" />
+                                                {event.date}
+                                            </div>
+                                            <div className="flex items-start gap-3 text-sm text-gray-600">
+                                                <Users className="h-4 w-4 mt-0.5 text-gray-400 shrink-0" />
+                                                {event.time}
+                                            </div>
+                                            <div className="flex items-start gap-3 text-sm text-gray-600">
+                                                <MapPin className="h-4 w-4 mt-0.5 text-gray-400 shrink-0" />
+                                                {event.location}
+                                            </div>
+                                        </div>
+                                        <p className="text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                                            {event.description}
+                                        </p>
                                     </CardContent>
+
+                                    {event.flyerImage && (
+                                        <div className="p-6 pt-0 mt-auto">
+                                            <FlyerModal
+                                                eventTitle={event.title}
+                                                flyers={[{ src: event.flyerImage, alt: `${event.title} flyer` }]}
+                                                trigger={
+                                                    <Button className="w-full bg-[#1B365D] hover:bg-[#D4AF37] hover:text-[#1B365D] transition-colors">
+                                                        View Full Flyer
+                                                    </Button>
+                                                }
+                                            />
+                                        </div>
+                                    )}
                                 </Card>
-                            ))}
-                        </div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>
