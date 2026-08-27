@@ -5,7 +5,7 @@ import { Meetings } from '../components/Meetings'
 import { Events } from '../components/Events'
 import { DocumentCenter } from '../components/ImportantDocs'
 import { Contact } from '../components/Contact'
-import {EventAnnouncementModal} from "@/components/EventModal";
+
 
 export const metadata = {
     title: 'East Conference Lay Organization | AME Church | 11th Episcopal District Florida',
@@ -31,7 +31,7 @@ export default function HomePage() {
 
     return (
         <>
-            <EventAnnouncementModal />
+            {/*<EventAnnouncementModal />*/}
             <Hero />
             <RegionalPresence />
             <Officers />

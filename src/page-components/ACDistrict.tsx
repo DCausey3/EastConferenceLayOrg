@@ -379,9 +379,9 @@ export function AlachuaCentral() {
         //     location: "357 NW Queen Road, Lake City, FL 32055"
         // },
         {
-            title: "3rd Annual District Convention",
-            date: "Spetmeber 21-22, 2026",
-            time: "TBD",
+            title: " ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION Virtual Convention",
+            date: "September 26, 2026",
+            time: "10:00am",
             Church: "TBD",
             Pastor: "TBD",
             location: "Virtual"

@@ -179,15 +179,15 @@ export function Events() {
             featured: false
         },
         {
-            title: "3rd Annual Alachua-Central District Lay Convention",
-            date: "September 21-22, 2026",
-            startDate: "2026-09-21",
+            title: "ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION Virtual Convention",
+            date: "September 26, 2026",
+            startDate: "2026-09-26",
             month: "September",
-            time: "TBD",
+            time: "10:00am",
             location: "Virtual",
             category: "Alachua-Central District",
             description: "TBD",
-            isRegistrationOpen: true,
+            isRegistrationOpen: false,
             featured: false
         },
         {
