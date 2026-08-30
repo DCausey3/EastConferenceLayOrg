@@ -186,8 +186,10 @@ export function Events() {
             time: "10:00am",
             location: "Virtual",
             category: "Alachua-Central District",
-            description: "TBD",
-            isRegistrationOpen: false,
+            description: "Theme: \"Renewing the Mind, Body, and Soul\" (Romans 12:2).",
+            isRegistrationOpen: true,
+            registrationStatus: "open",
+            registrationLink: "https://alachuacentraldistrictlayorgan.regfox.com/alachua-central-district-3rd-convention-virtual",
             featured: false
         },
         {
@@ -321,12 +323,21 @@ export function Events() {
                             {/* Events.jsx button block */}
                             <div className="p-6 pt-0 mt-auto">
                                 {event.registrationStatus === "open" ? (
-                                    <Link href="/registration">
-                                        <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
-                                            Register Now
-                                            <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
-                                        </Button>
-                                    </Link>
+                                    event.registrationLink ? (
+                                        <a href={event.registrationLink} target="_blank" rel="noopener noreferrer">
+                                            <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
+                                                Register Now
+                                                <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                            </Button>
+                                        </a>
+                                    ) : (
+                                        <Link href="/registration">
+                                            <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
+                                                Register Now
+                                                <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                            </Button>
+                                        </Link>
+                                    )
                                 ) : event.registrationStatus === "soon" ? (
                                     <Button variant="secondary" disabled className="w-full bg-gray-100 text-gray-500">
                                         Registration Opening Soon

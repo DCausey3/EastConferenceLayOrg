@@ -610,31 +610,6 @@ export function SuwanneeNorthDistrict() {
                     </div>
                 </div>
             </section>
-
-            {/* Officers Section */}
-            <section className="py-12 bg-white">
-                <div className="container mx-auto px-4">
-                    <div className="max-w-4xl mx-auto">
-                        <div className="text-center mb-8">
-                            <Users className="h-12 w-12 mx-auto mb-3 text-primary"/>
-                            <h2 className="text-3xl font-semibold text-primary text-center">District Officers</h2>
-                        </div>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            {officers.map((officer, index) => (
-                                <Card key={index}>
-                                    <CardHeader>
-                                        <CardTitle className="text-lg">{officer.position}</CardTitle>
-                                    </CardHeader>
-                                    <CardContent>
-                                        <p className="text-gray-700">{officer.name}</p>
-                                    </CardContent>
-                                </Card>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             {/* Featured Events — high-visibility, right after hero */}
             <section className="py-16 bg-gradient-to-b from-[#1B365D] to-[#132846]">
                 <div className="container mx-auto px-4">
@@ -742,6 +717,32 @@ export function SuwanneeNorthDistrict() {
                     </div>
                 </div>
             </section>
+
+            {/* Officers Section */}
+            <section className="py-12 bg-white">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-4xl mx-auto">
+                        <div className="text-center mb-8">
+                            <Users className="h-12 w-12 mx-auto mb-3 text-primary"/>
+                            <h2 className="text-3xl font-semibold text-primary text-center">District Officers</h2>
+                        </div>
+                        <div className="grid md:grid-cols-2 gap-6">
+                            {officers.map((officer, index) => (
+                                <Card key={index}>
+                                    <CardHeader>
+                                        <CardTitle className="text-lg">{officer.position}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-gray-700">{officer.name}</p>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
 
             {/* Community Pictures Carousel */}
             <section className="py-12 bg-white" style={{backgroundColor: '#ffffff', padding: '3rem 0'}}>
