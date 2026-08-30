@@ -33,10 +33,10 @@ export default function HomePage() {
         <>
             {/*<EventAnnouncementModal />*/}
             <Hero />
+            <Events />
+            <Meetings />
             <RegionalPresence />
             <Officers />
-            <Meetings />
-            <Events />
             <DocumentCenter />
             <Contact />
         </>
