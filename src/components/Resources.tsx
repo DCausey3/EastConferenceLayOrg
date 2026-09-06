@@ -155,9 +155,10 @@ export function Resources() {
                         <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-200 aspect-video">
                             <iframe
                                 className="w-full h-full"
-                                src="https://www.youtube.com/embed/live/fJ1EPqKidag"
-                                title="40th Biennial Convention Informational Webinar"
+                                src="https://www.youtube.com/embed/fJ1EPqKidag?si=kNO14_OI-AMW1WC9"
+                                title="YouTube video player"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerPolicy="strict-origin-when-cross-origin"
                                 allowFullScreen
                             />
                         </div>
