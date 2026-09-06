@@ -9,7 +9,8 @@ import {
     MapPin,
     GraduationCap,
     LifeBuoy,
-    HeartPulse
+    HeartPulse,
+    Video
 } from "lucide-react";
 export function Resources() {
     const importantLinks = [
@@ -141,6 +142,50 @@ export function Resources() {
                     <p className="mt-8 text-sm text-gray-500 italic border-t pt-4">
                         Tip: Store these in a waterproof, fireproof "Go-Bag" for quick access during Florida's hurricane season.
                     </p>
+                </section>
+                {/* Biennial Convention Webinar Replay */}
+                <section className="mb-20">
+                    <div className="flex items-center gap-3 mb-8 border-b-2 border-gray-100 pb-4">
+                        <Video className="text-[#1B365D] w-7 h-7" />
+                        <h2 className="text-3xl font-bold text-gray-900">40th Biennial Convention Webinar</h2>
+                    </div>
+
+                    <div className="grid gap-8 lg:grid-cols-2 items-start">
+                        {/* Video Embed */}
+                        <div className="rounded-2xl overflow-hidden shadow-xl border border-gray-200 aspect-video">
+                            <iframe
+                                className="w-full h-full"
+                                src="https://www.youtube.com/embed/fJ1EPqKidag?si=kNO14_OI-AMW1WC9"
+                                title="YouTube video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerPolicy="strict-origin-when-cross-origin"
+                                allowFullScreen
+                            />
+                        </div>
+
+                        {/* Key Facts Recap */}
+                        <Card className="border-l-8 border-l-[#1B365D] shadow-sm">
+                            <CardContent className="p-6 space-y-4">
+                                <h3 className="font-bold text-xl text-[#1B365D]">
+                                    Johannesburg, South Africa — August 8–11, 2027
+                                </h3>
+                                <p className="text-gray-600 text-sm italic">
+                                    Theme: "Exceedingly and Abundantly — We Are Building a Movement"
+                                </p>
+                                <ul className="space-y-2 text-gray-700 text-sm">
+                                    <li>🔹 First-ever CLO Biennial held on African soil</li>
+                                    <li>🔹 Registration: $300 through Feb 28, 2027 → $350 after, through June 30, 2027</li>
+                                    <li>🔹 Venue: Sandton Convention Center, with 3 contracted hotels nearby</li>
+                                    <li>🔹 Delta offers a daily nonstop ATL → Johannesburg flight (~15.5 hrs)</li>
+                                    <li>🔹 South Africa confirmed low-risk for Ebola; on-site medical support provided</li>
+                                    <li>🔹 Delegates register through their Episcopal District registrar</li>
+                                </ul>
+                                <p className="text-xs text-gray-500 pt-2 border-t">
+                                    Watch the full webinar above for detailed health, travel, and booking guidance.
+                                </p>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </section>
                 {/* Connectional Resources */}
                 <section className="mb-20">
@@ -347,6 +392,7 @@ export function Resources() {
                         </Card>
                     </div>
                 </section>
+
 
                 {/* 2026 Election Dates - Styled like a Formal Notice */}
                 <section className="bg-[#1B365D] text-white rounded-3xl p-10 shadow-2xl mb-4">
