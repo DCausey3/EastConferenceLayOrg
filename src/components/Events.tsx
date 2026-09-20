@@ -209,7 +209,7 @@ export function Events() {
             category: "District",
             host: "Flipper Chapel AME Church",
             description: "'The God of More Than Enough' — John 3:16-21, featuring presenter Bro. Nicholas Causey, East Conference Lay President, with Rev. Willie L. Merrick, Pastor.",
-            flyer: "/flyers/lay-awareness-flipper.jpg",
+            flyer: "/flyers/LayawarenesFlipper.png",
             isRegistrationOpen: false,
             featured: false
         },
