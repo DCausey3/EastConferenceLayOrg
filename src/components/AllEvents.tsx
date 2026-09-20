@@ -1,4 +1,5 @@
 'use client';
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -7,6 +8,9 @@ import {Calendar, MapPin,Map, Info} from "lucide-react";
 
 
 export function AllEvents() {
+    // Flyer currently open in the lightbox (null = closed)
+    const [flyer, setFlyer] = useState<{ src: string; title: string } | null>(null);
+
     const events = [
         {
             title: "11th Episcopal District Lay Executive Board",
@@ -176,7 +180,7 @@ export function AllEvents() {
             featured: false
         },
         {
-            title: "ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION Virtual Convention",
+            title: "ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION VIRTUAL CONVENTION",
             date: "September 26, 2026",
             startDate: "2026-09-26",
             month: "September",
@@ -186,8 +190,36 @@ export function AllEvents() {
             category: "District",
             description: "Theme: \"Renewing the Mind, Body, and Soul\" (Romans 12:2).",
             isRegistrationOpen: true,
+            flyer: "/ACLO/acd-virtual-convention.png",
             registrationStatus: "open",
             registrationLink: "https://alachuacentraldistrictlayorgan.regfox.com/alachua-central-district-3rd-convention-virtual",
+            featured: false
+        },
+        {
+            title: "Flipper Chapel AME Lay Awareness Sunday",
+            date: "October 11, 2026",
+            startDate: "2026-10-11",
+            month: "October",
+            time: "11:00 AM",
+            location: "Flipper Chapel AME Church, 708 Osceola Street, Tallahassee, FL 32310",
+            category: "District",
+            host: "Flipper Chapel AME Church",
+            description: "'The God of More Than Enough' — John 3:16-21, featuring presenter Bro. Nicholas Causey, East Conference Lay President, with Rev. Willie L. Merrick, Pastor.",
+            flyer: "/flyers/LayawarenesFlipper.png",
+            isRegistrationOpen: false,
+            featured: false
+        },
+        {
+            title: "East Conference Annual Lay Witness Worship Service",
+            date: "October 29, 2026",
+            startDate: "2026-10-29",
+            month: "October",
+            time: "7:00 PM",
+            location: "Historic Mt. Zion AME Church, Jacksonville, FL",
+            category: "Conference",
+            host: "East Conference Lay Organization",
+            description: "'Leadership, Commitment, and Faith.' Annual worship service of the East Conference Lay Organization, with Bishop Marvin C. Zanders II presiding and Bro. Garien Cason leading worship.",
+            isRegistrationOpen: false,
             featured: false
         },
         {
@@ -229,7 +261,9 @@ export function AllEvents() {
         Episcopal: "bg-gray-800 text-white",
         Lay: "bg-blue-600 text-white",
         Connectional: "bg-purple-600 text-white",
-        AME: "bg-indigo-600 text-white"
+        AME: "bg-indigo-600 text-white",
+        WIM: "bg-pink-600 text-white",
+        "Christian Education": "bg-emerald-600 text-white"
     };
 
     return (
@@ -286,7 +320,7 @@ export function AllEvents() {
                                     <Card key={index} className={`relative flex flex-col h-full border-t-4 border-t-[#D4AF37] transition-all hover:shadow-2xl ${event.featured ? 'ring-2 ring-[#D4AF37]' : ''}`}>
                                         <CardHeader>
                                             <div className="flex justify-between items-start mb-2">
-                                                <Badge className={`${categoryStyles[event.category]} border-0 text-[10px]`}>
+                                                <Badge className={`${categoryStyles[event.category] ?? "bg-gray-200 text-gray-800"} border-0 text-[10px]`}>
                                                     {event.category}
                                                 </Badge>
                                                 <div className="flex items-center gap-1 text-[10px] font-bold text-gray-500 uppercase">
@@ -316,6 +350,15 @@ export function AllEvents() {
                                         </CardContent>
                                         {/* AllEvents.jsx button block */}
                                         <div className="p-6 pt-0 mt-auto">
+                                            {event.flyer && (
+                                                <Button
+                                                    variant="outline"
+                                                    className="w-full rounded-full mb-3 border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white"
+                                                    onClick={() => setFlyer({ src: event.flyer!, title: event.title })}
+                                                >
+                                                    View Flyer
+                                                </Button>
+                                            )}
                                             {event.registrationStatus === "open" ? (
                                                 event.registrationLink ? (
                                                     <a href={event.registrationLink} target="_blank" rel="noopener noreferrer">
@@ -355,6 +398,28 @@ export function AllEvents() {
                     </Link>
                 </div>
             </div>
+
+            {/* Flyer Lightbox */}
+            {flyer && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+                    onClick={() => setFlyer(null)}
+                >
+                    <img
+                        src={flyer.src}
+                        alt={`${flyer.title} flyer`}
+                        className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+                        onClick={(e) => e.stopPropagation()}
+                    />
+                    <button
+                        className="absolute top-4 right-4 text-white text-3xl leading-none"
+                        onClick={() => setFlyer(null)}
+                        aria-label="Close flyer"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
         </section>
     );
 }

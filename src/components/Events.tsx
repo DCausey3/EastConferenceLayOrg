@@ -1,10 +1,15 @@
 'use client';
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { Calendar, Clock, MapPin,  ExternalLink, } from "lucide-react";
 import Link from "next/link";
+
 export function Events() {
+    // Flyer currently open in the lightbox (null = closed)
+    const [flyer, setFlyer] = useState<{ src: string; title: string } | null>(null);
+
     // 1. New Event Structure reflecting actual Conference layers
     const events = [
         {
@@ -179,18 +184,47 @@ export function Events() {
             featured: false
         },
         {
-            title: "ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION Virtual Convention",
+            title: "ALACHUA-CENTRAL DISTRICT LAY ORGANIZATION VIRTUAL CONVENTION",
             date: "September 26, 2026",
             startDate: "2026-09-26",
             month: "September",
             time: "10:00am",
             location: "Virtual",
-            category: "Alachua-Central District",
+            category: "District",
+            host: "Alachua-Central District",
             description: "Theme: \"Renewing the Mind, Body, and Soul\" (Romans 12:2).",
+            flyer: "/ACLO/acd-virtual-convention.png",
             isRegistrationOpen: true,
             registrationStatus: "open",
             registrationLink: "https://alachuacentraldistrictlayorgan.regfox.com/alachua-central-district-3rd-convention-virtual",
+            featured: true
+        },
+        {
+            title: "Flipper Chapel AME Lay Awareness Sunday",
+            date: "October 11, 2026",
+            startDate: "2026-10-11",
+            month: "October",
+            time: "11:00 AM",
+            location: "Flipper Chapel AME Church, 708 Osceola Street, Tallahassee, FL 32310",
+            category: "District",
+            host: "Flipper Chapel AME Church",
+            description: "'The God of More Than Enough' — John 3:16-21, featuring presenter Bro. Nicholas Causey, East Conference Lay President, with Rev. Willie L. Merrick, Pastor.",
+            flyer: "/flyers/lay-awareness-flipper.jpg",
+            isRegistrationOpen: false,
             featured: false
+        },
+        {
+            title: "East Conference Annual Lay Witness Worship Service",
+            date: "October 29, 2026",
+            startDate: "2026-10-29",
+            month: "October",
+            time: "7:00 PM",
+            location: "Historic Mt. Zion AME Church, Jacksonville, FL",
+            category: "Conference",
+            host: "East Conference Lay Organization",
+            description: "'Leadership, Commitment, and Faith.' Annual worship service of the East Conference Lay Organization, with Bishop Marvin C. Zanders II presiding and Bro. Garien Cason leading worship.",
+            isRegistrationOpen: false,
+            featured: true
         },
         {
             title: "11th Episcopal District Planning Convocation",
@@ -203,26 +237,27 @@ export function Events() {
             host: "Episcopal District",
             description: "Strategic planning convocation for vision casting, ministry alignment, and district preparation.",
             isRegistrationOpen: false,
-            featured: true
+            featured: false
         }
     ];
     const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
     const upcomingEvents = events
-        .filter(event => new Date(event.startDate) >= today)
-        .sort(
-            (a, b) =>
-                new Date(a.startDate).getTime() -
-                new Date(b.startDate).getTime()
-        )
+        .filter(event => new Date(`${event.startDate}T00:00:00`) >= today)
+        .sort((a, b) => a.startDate.localeCompare(b.startDate))
         .slice(0, 5);
 
 
     // Colors aligned with your Navy/Gold theme and organizational levels
-    const categoryColors = {
+    const categoryColors: Record<string, string> = {
         Conference: "bg-[#1B365D] text-white", // Conference Navy
         District: "bg-[#D4AF37] text-[#1B365D]", // District Gold
-        Episcopal: "bg-gray-800 text-white"      // Higher Level Dark
+        Episcopal: "bg-gray-800 text-white",     // Higher Level Dark
+        Lay: "bg-blue-600 text-white",
+        Connectional: "bg-purple-600 text-white",
+        WIM: "bg-pink-600 text-white",
+        "Christian Education": "bg-emerald-600 text-white"
     };
 
     return (
@@ -279,73 +314,92 @@ export function Events() {
                 </div>
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                    {upcomingEvents.map((event, index) => (
+                    {upcomingEvents.map((event, index) => {
+                        const isRegOpen = event.registrationStatus === "open";
+                        const isRegSoon = event.registrationStatus === "soon";
+                        const hasActions = !!event.flyer || isRegOpen || isRegSoon;
 
-                        <Card key={index} className={`relative flex flex-col h-full transition-all duration-300 hover:shadow-xl ${event.featured ? 'ring-2 ring-[#D4AF37] shadow-lg' : 'bg-white'}`}>
-                            {event.featured && (
-                                <div className="absolute -top-3 left-4 bg-[#D4AF37] text-[#1B365D] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
-                                    Featured Event
-                                </div>
-                            )}
-
-                            <CardHeader className="pb-2">
-                                <div className="flex justify-between items-start gap-2">
-                                    <Badge className={`${categoryColors[event.category as keyof typeof categoryColors]} border-0 uppercase text-[10px]`}>
-                                        {event.category}
-                                    </Badge>
-                                </div>
-                                <CardTitle className="text-xl mt-3 text-[#1B365D]" style={{ fontFamily: 'Lora, serif' }}>
-                                    {event.title}
-                                </CardTitle>
-                            </CardHeader>
-
-                            <CardContent className="space-y-4 flex-grow">
-                                <div className="space-y-2">
-                                    <div className="flex items-center text-sm font-medium text-gray-700">
-                                        <Calendar className="h-4 w-4 mr-3 text-[#D4AF37]" />
-                                        {event.date}
+                        return (
+                            <Card key={index} className={`relative flex flex-col h-full transition-all duration-300 hover:shadow-xl ${event.featured ? 'ring-2 ring-[#D4AF37] shadow-lg' : 'bg-white'}`}>
+                                {event.featured && (
+                                    <div className="absolute -top-3 left-4 bg-[#D4AF37] text-[#1B365D] text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+                                        Featured Event
                                     </div>
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <Clock className="h-4 w-4 mr-3 text-gray-400" />
-                                        {event.time}
-                                    </div>
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <MapPin className="h-4 w-4 mr-3 text-gray-400" />
-                                        {event.location}
-                                    </div>
-                                </div>
+                                )}
 
-                                <p className="text-gray-600 text-sm leading-relaxed line-clamp-3">
-                                    {event.description}
-                                </p>
-                            </CardContent>
+                                <CardHeader className="pb-2">
+                                    <div className="flex justify-between items-start gap-2">
+                                        <Badge className={`${categoryColors[event.category] ?? "bg-gray-200 text-gray-800"} border-0 uppercase text-[10px]`}>
+                                            {event.category}
+                                        </Badge>
+                                    </div>
+                                    <CardTitle className="text-xl mt-3 text-[#1B365D]" style={{ fontFamily: 'Lora, serif' }}>
+                                        {event.title}
+                                    </CardTitle>
+                                </CardHeader>
 
-                            {/* Events.jsx button block */}
-                            <div className="p-6 pt-0 mt-auto">
-                                {event.registrationStatus === "open" ? (
-                                    event.registrationLink ? (
-                                        <a href={event.registrationLink} target="_blank" rel="noopener noreferrer">
-                                            <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
-                                                Register Now
-                                                <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                <CardContent className="space-y-4 flex-grow">
+                                    <div className="space-y-2">
+                                        <div className="flex items-center text-sm font-medium text-gray-700">
+                                            <Calendar className="h-4 w-4 mr-3 text-[#D4AF37]" />
+                                            {event.date}
+                                        </div>
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <Clock className="h-4 w-4 mr-3 text-gray-400" />
+                                            {event.time}
+                                        </div>
+                                        <div className="flex items-center text-sm text-gray-600">
+                                            <MapPin className="h-4 w-4 mr-3 text-gray-400" />
+                                            {event.location}
+                                        </div>
+                                    </div>
+
+                                    <p className="text-gray-600 text-sm leading-relaxed line-clamp-3">
+                                        {event.description}
+                                    </p>
+                                </CardContent>
+
+                                {/* Actions: flyer + registration sit in one padded row; cards with no actions get no footer */}
+                                {hasActions && (
+                                    <div className="px-6 pb-6 pt-2 mt-auto flex gap-3">
+                                        {event.flyer && (
+                                            <Button
+                                                variant="outline"
+                                                className="flex-1 border-[#1B365D] text-[#1B365D] hover:bg-[#1B365D] hover:text-white"
+                                                onClick={() => setFlyer({ src: event.flyer!, title: event.title })}
+                                            >
+                                                View Flyer
                                             </Button>
-                                        </a>
-                                    ) : (
-                                        <Link href="/registration">
-                                            <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
-                                                Register Now
-                                                <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                        )}
+
+                                        {isRegOpen && (
+                                            event.registrationLink ? (
+                                                <a href={event.registrationLink} target="_blank" rel="noopener noreferrer" className="flex-1">
+                                                    <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
+                                                        Register
+                                                        <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                                    </Button>
+                                                </a>
+                                            ) : (
+                                                <Link href="/registration" className="flex-1">
+                                                    <Button className="w-full bg-[#1B365D] hover:bg-[#152847] text-white group">
+                                                        Register
+                                                        <ExternalLink className="ml-2 h-4 w-4 opacity-70 group-hover:translate-x-1 transition-transform" />
+                                                    </Button>
+                                                </Link>
+                                            )
+                                        )}
+
+                                        {isRegSoon && (
+                                            <Button variant="secondary" disabled className="flex-1 bg-gray-100 text-gray-500">
+                                                Opening Soon
                                             </Button>
-                                        </Link>
-                                    )
-                                ) : event.registrationStatus === "soon" ? (
-                                    <Button variant="secondary" disabled className="w-full bg-gray-100 text-gray-500">
-                                        Registration Opening Soon
-                                    </Button>
-                                ) : null}
-                            </div>
-                        </Card>
-                    ))}
+                                        )}
+                                    </div>
+                                )}
+                            </Card>
+                        );
+                    })}
                 </div>
 
                 {/* 2. Special Call-to-Action for General Convention or Registration Module */}
@@ -361,9 +415,9 @@ export function Events() {
                         </div>
                         <div className="flex flex-wrap justify-center gap-4">
                             <Link href="/alldistricts">
-                            <Button size="lg" className="bg-[#D4AF37] hover:bg-[#B8941F] text-[#1B365D] border-0">
-                                District Toolkits
-                            </Button>
+                                <Button size="lg" className="bg-[#D4AF37] hover:bg-[#B8941F] text-[#1B365D] border-0">
+                                    District Toolkits
+                                </Button>
                             </Link>
                         </div>
                     </div>
@@ -372,6 +426,28 @@ export function Events() {
                     <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#D4AF37]/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
                 </div>
             </div>
+
+            {/* Flyer Lightbox */}
+            {flyer && (
+                <div
+                    className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+                    onClick={() => setFlyer(null)}
+                >
+                    <img
+                        src={flyer.src}
+                        alt={`${flyer.title} flyer`}
+                        className="max-h-[90vh] max-w-full rounded-lg shadow-2xl"
+                        onClick={(e) => e.stopPropagation()}
+                    />
+                    <button
+                        className="absolute top-4 right-4 text-white text-3xl leading-none"
+                        onClick={() => setFlyer(null)}
+                        aria-label="Close flyer"
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
         </section>
     );
 }

@@ -7,30 +7,42 @@ export function Meetings() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    function getFifthSundays(year: number) {
-        const fifthSundays: Date[] = [];
+    // Meetings default to the 5th Sunday of the month. Add a month here (0 = Jan ... 11 = Dec)
+    // when a meeting is held on a different Sunday instead.
+    const sundayOverrides: Record<number, number> = {
+        10: 4, // November: Allen Chapel meets on the 4th Sunday
+    };
 
-        for (let month = 0; month < 12; month++) {
-            let sundayCount = 0;
+    // Returns the nth Sunday of a month, or null if that month doesn't have one
+    function getNthSunday(year: number, month: number, n: number): Date | null {
+        let sundayCount = 0;
 
-            for (let day = 1; day <= 31; day++) {
-                const date = new Date(year, month, day);
-                if (date.getMonth() !== month) break;
+        for (let day = 1; day <= 31; day++) {
+            const date = new Date(year, month, day);
+            if (date.getMonth() !== month) break;
 
-                if (date.getDay() === 0) {
-                    sundayCount++;
-                    if (sundayCount === 5) {
-                        fifthSundays.push(date);
-                        break;
-                    }
-                }
+            if (date.getDay() === 0) {
+                sundayCount++;
+                if (sundayCount === n) return date;
             }
         }
 
-        return fifthSundays;
+        return null;
     }
 
-    const fifthSundays = getFifthSundays(year);
+    function getMeetingDates(year: number) {
+        const dates: { date: Date; nth: number }[] = [];
+
+        for (let month = 0; month < 12; month++) {
+            const nth = sundayOverrides[month] ?? 5;
+            const date = getNthSunday(year, month, nth);
+            if (date) dates.push({ date, nth });
+        }
+
+        return dates;
+    }
+
+    const meetingDates = getMeetingDates(year);
 
     const locationByMonth: Record<number, { name: string; address: string; mapsUrl: string }> = {
         2: {
@@ -49,22 +61,25 @@ export function Meetings() {
             mapsUrl: "https://maps.google.com/?q=1230+E+23rd+St,+Jacksonville,+FL+32206",
         },
         10: {
-            name: "Location TBD",
-            address: "",
-            mapsUrl: "",
+            name: "Allen Chapel AME Church (Swan Street)",
+            address: "529 Swan St, Jacksonville, FL 32204",
+            mapsUrl: "https://maps.google.com/?q=529+Swan+St,+Jacksonville,+FL+32204",
         },
     };
 
-    const rawMeetings = fifthSundays.map((date) => {
+    const rawMeetings = meetingDates.map(({ date, nth }) => {
         const loc = locationByMonth[date.getMonth()];
         const isPast = date < today;
         return {
-            title: "Quarterly 5th Sunday Lay Meeting",
+            title: "Quarterly Lay Meeting",
             date,
             dateString: date.toDateString(),
             time: "3:30 PM",
             location: loc ?? { name: "Location TBD", address: "", mapsUrl: "" },
-            description: "District-wide Lay Organization meeting held on every 5th Sunday.",
+            description:
+                nth === 5
+                    ? "District-wide Lay Organization meeting held on every 5th Sunday."
+                    : `District-wide Lay Organization meeting, held on the ${nth}th Sunday this quarter.`,
             isPast,
         };
     });
@@ -145,15 +160,15 @@ export function Meetings() {
                                     <p className="text-gray-600 text-sm">{meeting.description}</p>
                                     {meeting.location.mapsUrl && (
                                         <a
-                                        href={meeting.location.mapsUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
+                                            href={meeting.location.mapsUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
                                         >
-                                        <Navigation className="h-4 w-4" />
-                                        Get Directions
+                                            <Navigation className="h-4 w-4" />
+                                            Get Directions
                                         </a>
-                                        )}
+                                    )}
                                 </CardContent>
                             </Card>
                         );
