@@ -1,6 +1,6 @@
 'use client';
 import { Button } from "./ui/button";
-import { Menu, ChevronDown } from "lucide-react";
+import { Menu, ChevronDown, X } from "lucide-react";
 import Link from "next/link";
 import {
     DropdownMenu,
@@ -19,6 +19,8 @@ export function Header() {
 
     const districtBase = isSubdomain ? 'https://eastconferencelay.org' : '';
 
+    const closeMenu = () => setMobileOpen(false);
+
     useEffect(() => {
         const hostname = window.location.hostname;
         const parts = hostname.split('.');
@@ -34,27 +36,26 @@ export function Header() {
         }
     }, []);
 
+    // Close the mobile menu if the window is resized to desktop width
     useEffect(() => {
-        const script = document.createElement('script');
-        script.src = "https://js.stripe.com/v3/buy-button.js";
-        script.async = true;
-        document.body.appendChild(script);
-
-        return () => {
-            if (document.body.contains(script)) {
-                document.body.removeChild(script);
-            }
+        const onResize = () => {
+            if (window.innerWidth >= 768) setMobileOpen(false);
         };
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
     }, []);
+
+    // Prevent the page from scrolling behind the open menu
+    useEffect(() => {
+        document.body.style.overflow = mobileOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [mobileOpen]);
 
     const stripeDonationLink = "https://donate.stripe.com/dRm00jbAQdgp4A61Kv2Ji00";
 
     const handleDonateClick = () => {
         window.open(stripeDonationLink, '_blank', 'noopener,noreferrer');
     };
-
-    const stripeID = "buy_btn_1T1XYdHPcSs8VTYdLzgbhRd1";
-    const stripeKey = "pk_live_51SyJCjHPcSs8VTYda2PMtrm0RhKTl2gapMTWQPNdDwG6ysfAhwJOAgz6UVGANDX6xRPvUGs6gZVae7q73KAivdtB00dbalrUyV";
 
     return (
         <>
@@ -179,67 +180,102 @@ export function Header() {
                             variant="ghost"
                             size="icon"
                             className="md:hidden"
+                            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+                            aria-expanded={mobileOpen}
                             onClick={() => setMobileOpen(!mobileOpen)}
                         >
-                            <Menu className="h-6 w-6" />
+                            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                         </Button>
                     </div>
                 </div>
 
-                {/* Mobile Menu */}
+                {/* Mobile Menu Overlay */}
                 {mobileOpen && (
-                    <div className="md:hidden mt-4 space-y-4 pb-4 border-t pt-4 px-4">
+                    <>
+                        {/* Backdrop: tap to close */}
+                        <div
+                            className="md:hidden fixed inset-0 top-[81px] bg-black/40 -z-10"
+                            onClick={closeMenu}
+                            aria-hidden="true"
+                        />
 
-                        <Link
-                            href={isSubdomain ? homeUrl : '/'}
-                            onClick={() => setMobileOpen(false)}
-                            className="block text-lg text-gray-700"
-                        >
-                            Home
-                        </Link>
+                        {/* Panel */}
+                        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-t shadow-lg px-4 py-4 space-y-4 max-h-[calc(100dvh-5rem)] overflow-y-auto">
 
-                        {/* About Accordion */}
-                        <button
-                            onClick={() => setAboutOpen(!aboutOpen)}
-                            className="flex justify-between items-center w-full text-lg text-gray-700"
-                        >
-                            About Us
-                            <ChevronDown className={`h-4 w-4 transition-transform ${aboutOpen ? "rotate-180" : ""}`} />
-                        </button>
-                        {aboutOpen && (
-                            <div className="pl-4 space-y-2">
-                                <Link href={`${districtBase}/about`} onClick={() => setMobileOpen(false)} className="block text-gray-600">Beliefs of AME Church</Link>
-                                <Link href={`${districtBase}/mission`} onClick={() => setMobileOpen(false)} className="block text-gray-600">Lay Mission</Link>
-                                <Link href={`${districtBase}/constitution`} onClick={() => setMobileOpen(false)} className="block text-gray-600">East Conference Constitution</Link>
-                                <Link href={`${districtBase}/churchnearyou`} onClick={() => setMobileOpen(false)} className="block text-gray-600">Our Churches</Link>
+                            <Link
+                                href={isSubdomain ? homeUrl : '/#home'}
+                                onClick={closeMenu}
+                                className="block text-lg text-gray-700"
+                            >
+                                Home
+                            </Link>
+
+                            {/* About Accordion */}
+                            <button
+                                onClick={() => setAboutOpen(!aboutOpen)}
+                                aria-expanded={aboutOpen}
+                                className="flex justify-between items-center w-full text-lg text-gray-700"
+                            >
+                                About Us
+                                <ChevronDown className={`h-4 w-4 transition-transform ${aboutOpen ? "rotate-180" : ""}`} />
+                            </button>
+                            {aboutOpen && (
+                                <div className="pl-4 space-y-2">
+                                    <Link href={`${districtBase}/about`} onClick={closeMenu} className="block text-gray-600">About AME Church</Link>
+                                    <Link href={`${districtBase}/mission`} onClick={closeMenu} className="block text-gray-600">Lay Mission</Link>
+                                    <Link href={`${districtBase}/constitution`} onClick={closeMenu} className="block text-gray-600">East Conference Constitution</Link>
+                                    <Link href={`${districtBase}/churchnearyou`} onClick={closeMenu} className="block text-gray-600">Our Churches</Link>
+                                </div>
+                            )}
+
+                            {/* Districts Accordion */}
+                            <button
+                                onClick={() => setDistrictOpen(!districtOpen)}
+                                aria-expanded={districtOpen}
+                                className="flex justify-between items-center w-full text-lg text-gray-700"
+                            >
+                                Districts
+                                <ChevronDown className={`h-4 w-4 transition-transform ${districtOpen ? "rotate-180" : ""}`} />
+                            </button>
+                            {districtOpen && (
+                                <div className="pl-4 space-y-2">
+                                    <Link href={`${districtBase}/alldistricts`} onClick={closeMenu} className="block text-gray-600">View All Districts</Link>
+                                    <Link href={`${districtBase}/alachuacentral`} onClick={closeMenu} className="block text-gray-600">Alachua-Central District</Link>
+                                    <Link href={`${districtBase}/suwanneenorth`} onClick={closeMenu} className="block text-gray-600">Suwannee-North District</Link>
+                                    <Link href={`${districtBase}/southdistrict`} onClick={closeMenu} className="block text-gray-600">South District</Link>
+                                </div>
+                            )}
+
+                            {/* Resources */}
+                            <Link href={`${districtBase}/resources`} onClick={closeMenu} className="block text-lg text-gray-700">Resources</Link>
+                            <Link href={`${districtBase}/gallery`} onClick={closeMenu} className="block text-lg text-gray-700">Gallery</Link>
+
+                            {/* Section links, same as desktop */}
+                            {["Officers", "Meetings", "Events", "Contact"].map((item) => (
+                                <Link
+                                    key={item}
+                                    href={isSubdomain ? `${homeUrl}/#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
+                                    onClick={closeMenu}
+                                    className="block text-lg text-gray-700"
+                                >
+                                    {item}
+                                </Link>
+                            ))}
+
+                            <div className="flex gap-3 pt-2">
+                                <Link href={`${districtBase}/#contact`} onClick={closeMenu} className="w-full">
+                                    <Button size="sm" variant="outline" className="w-full">Join Us</Button>
+                                </Link>
+                                <Button
+                                    size="sm"
+                                    className="w-full"
+                                    onClick={() => { handleDonateClick(); closeMenu(); }}
+                                >
+                                    Give to ECL
+                                </Button>
                             </div>
-                        )}
-
-                        {/* Districts Accordion */}
-                        <button
-                            onClick={() => setDistrictOpen(!districtOpen)}
-                            className="flex justify-between items-center w-full text-lg text-gray-700"
-                        >
-                            Districts
-                            <ChevronDown className={`h-4 w-4 transition-transform ${districtOpen ? "rotate-180" : ""}`} />
-                        </button>
-                        {districtOpen && (
-                            <div className="pl-4 space-y-2">
-                                <Link href={`${districtBase}/alldistricts`} onClick={() => setMobileOpen(false)} className="block text-gray-600">View All Districts</Link>
-                                <Link href={`${districtBase}/alachuacentral`} onClick={() => setMobileOpen(false)} className="block text-gray-600">Alachua-Central District</Link>
-                                <Link href={`${districtBase}/suwanneenorth`} onClick={() => setMobileOpen(false)} className="block text-gray-600">Suwannee-North District</Link>
-                                <Link href={`${districtBase}/southdistrict`} onClick={() => setMobileOpen(false)} className="block text-gray-600">South District</Link>
-                            </div>
-                        )}
-
-                        <Link href={`${districtBase}/contact`} onClick={() => setMobileOpen(false)} className="block text-lg text-gray-700">Contact</Link>
-                        <Link href={`${districtBase}/resources`} onClick={() => setMobileOpen(false)} className="block text-lg text-gray-700">Resources</Link>
-
-                        <div className="flex gap-3 pt-2">
-                            <Button size="sm" className="w-full">Join Us</Button>
-                            <Button size="sm" className="w-full" onClick={handleDonateClick}>Donate</Button>
                         </div>
-                    </div>
+                    </>
                 )}
             </header>
         </>
