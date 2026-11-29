@@ -265,23 +265,15 @@ export function Hero() {
 
                         {/* CTA Buttons */}
                         <div
-                            className="animate-fade-up-buttons"
-                            style={{
-                                display: "flex",
-                                flexDirection: "row",
-                                gap: "1rem",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                paddingTop: "1rem",
-                            }}
+                            className="animate-fade-up-buttons flex flex-col items-center justify-center gap-3 pt-4 sm:flex-row sm:gap-4"
                         >
-                            <Link href="/mission">
+                            <Link href="/mission" className="w-full max-w-xs sm:w-auto">
                                 <Button
                                     size="lg"
+                                    className="h-auto w-full px-5 py-6 sm:w-auto sm:px-10"
                                     style={{
                                         fontFamily: "'Inter', sans-serif",
                                         fontSize: "1rem",
-                                        padding: "1.5rem 2.5rem",
                                         backgroundColor: "#D4AF37",
                                         color: "#132743",
                                         border: "none",
@@ -293,14 +285,14 @@ export function Hero() {
                                     Learn More
                                 </Button>
                             </Link>
-                            <Link href="#Docs">
+                            <Link href="#Docs" className="w-full max-w-xs sm:w-auto">
                                 <Button
                                     size="lg"
                                     variant="outline"
+                                    className="h-auto w-full px-5 py-6 sm:w-auto sm:px-10"
                                     style={{
                                         fontFamily: "'Inter', sans-serif",
                                         fontSize: "1rem",
-                                        padding: "1.5rem 2.5rem",
                                         backgroundColor: "transparent",
                                         color: "#F3EEDD",
                                         border: "2px solid rgba(243,238,221,0.6)",
