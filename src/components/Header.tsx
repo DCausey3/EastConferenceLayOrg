@@ -14,6 +14,8 @@ export function Header() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [aboutOpen, setAboutOpen] = useState(false);
     const [districtOpen, setDistrictOpen] = useState(false);
+    const [resourcesOpen, setResourcesOpen] = useState(false);
+    const [exploreOpen, setExploreOpen] = useState(false);
     const [homeUrl, setHomeUrl] = useState('/');
     const [isSubdomain, setIsSubdomain] = useState(false);
 
@@ -149,15 +151,20 @@ export function Header() {
                             </DropdownMenu>
 
                             {/* Section links — only relevant on main domain */}
-                            {["Officers", "Meetings", "Events", "Contact"].map((item) => (
-                                <Link
-                                    key={item}
-                                    href={isSubdomain ? `${homeUrl}/#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
-                                    className="text-xl font-medium text-gray-700 hover:text-primary transition-colors"
-                                >
-                                    {item}
-                                </Link>
-                            ))}
+                            <DropdownMenu>
+                                <DropdownMenuTrigger className="flex items-center gap-1 text-xl font-medium text-gray-700 hover:text-primary transition-colors outline-none">
+                                    Explore <ChevronDown className="h-4 w-4 text-gray-500" />
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="start" className="w-48">
+                                    {["Officers", "Meetings", "Events", "Contact"].map((item) => (
+                                        <DropdownMenuItem key={item} asChild>
+                                            <Link href={isSubdomain ? `${homeUrl}/#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}>
+                                                {item}
+                                            </Link>
+                                        </DropdownMenuItem>
+                                    ))}
+                                </DropdownMenuContent>
+                            </DropdownMenu>
                         </nav>
 
                         {/* Action Buttons */}
@@ -246,21 +253,45 @@ export function Header() {
                                 </div>
                             )}
 
-                            {/* Resources */}
-                            <Link href={`${districtBase}/resources`} onClick={closeMenu} className="block text-lg text-gray-700">Resources</Link>
-                            <Link href={`${districtBase}/gallery`} onClick={closeMenu} className="block text-lg text-gray-700">Gallery</Link>
+                            {/* Resources Accordion */}
+                            <button
+                                onClick={() => setResourcesOpen(!resourcesOpen)}
+                                aria-expanded={resourcesOpen}
+                                className="flex justify-between items-center w-full text-lg text-gray-700"
+                            >
+                                Resources
+                                <ChevronDown className={`h-4 w-4 transition-transform ${resourcesOpen ? "rotate-180" : ""}`} />
+                            </button>
+                            {resourcesOpen && (
+                                <div className="pl-4 space-y-2">
+                                    <Link href={`${districtBase}/resources`} onClick={closeMenu} className="block text-gray-600">View All Resources</Link>
+                                    <Link href={`${districtBase}/gallery`} onClick={closeMenu} className="block text-gray-600">Gallery</Link>
+                                </div>
+                            )}
 
                             {/* Section links, same as desktop */}
-                            {["Officers", "Meetings", "Events", "Contact"].map((item) => (
-                                <Link
-                                    key={item}
-                                    href={isSubdomain ? `${homeUrl}/#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
-                                    onClick={closeMenu}
-                                    className="block text-lg text-gray-700"
-                                >
-                                    {item}
-                                </Link>
-                            ))}
+                            <button
+                                onClick={() => setExploreOpen(!exploreOpen)}
+                                aria-expanded={exploreOpen}
+                                className="flex justify-between items-center w-full text-lg text-gray-700"
+                            >
+                                Explore
+                                <ChevronDown className={`h-4 w-4 transition-transform ${exploreOpen ? "rotate-180" : ""}`} />
+                            </button>
+                            {exploreOpen && (
+                                <div className="pl-4 space-y-2">
+                                    {["Officers", "Meetings", "Events", "Contact"].map((item) => (
+                                        <Link
+                                            key={item}
+                                            href={isSubdomain ? `${homeUrl}/#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
+                                            onClick={closeMenu}
+                                            className="block text-gray-600"
+                                        >
+                                            {item}
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
 
                             <div className="flex gap-3 pt-2">
                                 <Link href={`${districtBase}/#contact`} onClick={closeMenu} className="w-full">
