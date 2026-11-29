@@ -5,6 +5,7 @@ import { User } from "lucide-react";
 interface Officer {
   title: string;
   name: string;
+  district?: string;
   isVacant?: boolean;
     image?: string; // Optional image URL for the officer
     imagePosition?: string; // e.g. "center", "top", "bottom", "30% 20%"
@@ -27,9 +28,9 @@ const officers: Officer[] = [
   { title: "Director of Lay Benevolent", name: "Maria Pearson Cole", image:'/Leadership/MariaCole.jpg',  imagePosition: '50% 5%' },
   { title: "Young Adult Representative", name: "Vacant" , isVacant: true , image:'/AMELogo.png',  imagePosition: '50% 10%'},
   { title: "Registrar", name: "Jacqueline Bryant" },
-    { title: "Suwannee-North District President", name: "Carla Blalock" },
-    { title: "Alachua-Central District President", name: "Sharon Causey", image:'/Leadership/SharonCausey.jpg',  imagePosition: '50% 10%' },
-    { title: "South District President", name: "LuCretia McBride", image:'/Leadership/LuCretia.jpg',  imagePosition: '50% 15%' },
+  { district: "Suwannee-North", title: "District President", name: "Carla Blalock" },
+  { district: "Alachua-Central", title: "District President", name: "Sharon Causey", image:'/Leadership/SharonCausey.jpg',  imagePosition: '50% 10%' },
+  { district: "South", title: "District President", name: "LuCretia McBride", image:'/Leadership/LuCretia.jpg',  imagePosition: '50% 15%' },
 ];
 
 export function Officers() {
@@ -68,6 +69,11 @@ export function Officers() {
                   )}
 
                   <CardHeader className="pb-2">
+                      {officer.district && (
+                          <p className="mb-1 text-center text-sm font-medium text-gray-500">
+                              {officer.district} District
+                          </p>
+                      )}
                       <CardTitle className={`text-center text-lg ${officer.isVacant ? 'text-gray-500' : 'text-gray-900'}`}>
                           {officer.title}
                       </CardTitle>

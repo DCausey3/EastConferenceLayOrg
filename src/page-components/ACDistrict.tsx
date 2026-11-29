@@ -709,12 +709,12 @@ export function AlachuaCentral() {
                                 >
                                     {/* Portrait image fills top */}
                                     {officer.image ? (
-                                        <div className="w-full aspect-[3/4] overflow-hidden bg-gray-100">
+                                        <div className={`w-full aspect-[3/4] overflow-hidden ${officer.image === "/AMELogo.png" ? "bg-white" : "bg-gray-100"}`}>
                                             <img
                                                 src={officer.image}
                                                 alt={officer.name}
-                                                className="w-full h-full object-cover"
-                                                style={{ objectPosition: officer.imagePosition ?? 'center top' }}
+                                                className={`w-full h-full ${officer.image === "/AMELogo.png" ? "object-contain p-4" : "object-cover"}`}
+                                                style={{ objectPosition: officer.imagePosition ?? (officer.image === "/AMELogo.png" ? 'center' : 'center top') }}
                                             />
                                         </div>
                                     ) : (
