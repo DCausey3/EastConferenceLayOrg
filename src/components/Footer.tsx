@@ -63,7 +63,7 @@ export function Footer() {
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8">
-,m          <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
+        <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
             <p className="text-sm text-gray-400">
               &copy; {new Date().getFullYear()} East Conference Lay Organization — AME Church. All rights reserved.
             </p>

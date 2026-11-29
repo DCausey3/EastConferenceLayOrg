@@ -293,13 +293,13 @@ export function Header() {
                                 </div>
                             )}
 
-                            <div className="flex gap-3 pt-2">
-                                <Link href={`${districtBase}/#contact`} onClick={closeMenu} className="w-full">
+                            <div className="flex flex-col items-center gap-3 pt-2">
+                                <Link href={`${districtBase}/#contact`} onClick={closeMenu} className="w-full max-w-xs">
                                     <Button size="sm" variant="outline" className="w-full">Join Us</Button>
                                 </Link>
                                 <Button
                                     size="sm"
-                                    className="w-full"
+                                    className="w-full max-w-xs"
                                     onClick={() => { handleDonateClick(); closeMenu(); }}
                                 >
                                     Give to ECL
