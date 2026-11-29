@@ -63,38 +63,21 @@ export function Footer() {
         </div>
         
         <div className="border-t border-gray-800 mt-8 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center space-x-1 text-gray-400 text-sm mt-4 md:mt-0">
-                <p style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: '0.9rem',
-                    color: '#6b7280',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px'
-                }}>
-                    <span>&copy; {new Date().getFullYear()} East Conference Lay Organization — AME Church. All rights reserved.</span>
-                    <span style={{ color: '#1B365D', fontWeight: 700 }}>Causeyinnovations</span>
-                    <span style={{ color: '#e5e7eb' }}>|</span>
-                    <span>Built by</span>
-                    <a
-                        href="https://causeyinnovations.com"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                            color: '#D4AF37',
-                            textDecoration: 'none',
-                            fontWeight: 600,
-                            transition: 'color 0.2s ease'
-                        }}
-                        onMouseOver={(e) => e.currentTarget.style.color = '#B8941F'}
-                        onMouseOut={(e) => e.currentTarget.style.color = '#D4AF37'}
-                    >
-                        CauseyInnovations
-                    </a>
-                </p>
-            </div>
+,m          <div className="flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
+            <p className="text-sm text-gray-400">
+              &copy; {new Date().getFullYear()} East Conference Lay Organization — AME Church. All rights reserved.
+            </p>
+            <p className="text-sm text-gray-400">
+              Website by{" "}
+              <a
+                href="https://causeyinnovations.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="whitespace-nowrap font-semibold text-[#D4AF37] transition-colors hover:text-[#B8941F]"
+              >
+                Causey Innovations
+              </a>
+            </p>
           </div>
         </div>
       </div>
