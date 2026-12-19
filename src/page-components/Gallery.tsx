@@ -18,6 +18,41 @@ const CATEGORIES = [
 // src: path relative to /public  e.g. "/gallery/convention-2025-01.jpg"
 // span: "tall" | "wide" | "normal" — controls masonry visual weight
 const photos = [
+    {
+        src: "/EastConferencePresident.jpg",
+        category: "eastconf",
+        label: "East Conference",
+        title: "President Nicholas Causey at the Alachua County Sleeping Bag Giveaway",
+        span: "normal"
+    },
+    {
+        src: "/EastConferenceFiancialSecretary.jpg",
+        category: "eastconf",
+        label: "East Conference",
+        title: "Alachua County Community Sleeping Bag Giveaway",
+        span: "normal"
+    },
+    {
+        src: "/EastConferenceFinacialSeceratry.jpg",
+        category: "eastconf",
+        label: "East Conference",
+        title: "Financial Secretary Filicia Fair Serves the Community",
+        span: "normal"
+    },
+    {
+        src: "/AlachuaCentralPresidentReciviengAward.png",
+        category: "leadership",
+        label: "Leadership",
+        title: "Alachua Central President Sharon Causey Receives an Award",
+        span: "normal"
+    },
+    {
+        src: "/AlachuaCentralPresidentAwarded.png",
+        category: "leadership",
+        label: "Leadership",
+        title: "Award Recognizing Sharon Causey’s Dedicated Support",
+        span: "normal"
+    },
     {src: "/convention1.jpg", category: "convention", label: "Lay Convention", title: "Opening Worship", span: "tall"},
     {
         src: "/convention2.jpg",

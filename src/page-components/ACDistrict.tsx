@@ -830,6 +830,46 @@ export function AlachuaCentral() {
                 </div>
             </section>
 
+            <section className="py-16 bg-gray-50">
+                <div className="container mx-auto px-4 max-w-5xl">
+                    <div className="text-center mb-10">
+                        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B8941F] mb-3">
+                            Celebrating Faithful Service
+                        </p>
+                        <h2 className="text-3xl font-semibold text-[#1B365D]">
+                            Honoring President Sharon Causey
+                        </h2>
+                        <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
+                            President Sharon Causey is recognized for her dedicated support to the Conference President and each level she serves.
+                        </p>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                        <figure className="bg-white rounded-lg overflow-hidden shadow-md">
+                            <img
+                                src="/AlachuaCentralPresidentReciviengAward.png"
+                                alt="Alachua Central President Sharon Causey receiving her award"
+                                className="w-full h-96 object-cover object-top"
+                                loading="lazy"
+                            />
+                            <figcaption className="p-4 text-center text-sm font-medium text-gray-700">
+                                President Sharon Causey receives her award
+                            </figcaption>
+                        </figure>
+                        <figure className="bg-white rounded-lg overflow-hidden shadow-md">
+                            <img
+                                src="/AlachuaCentralPresidentAwarded.png"
+                                alt="Plaque presented to Sharon Causey for dedicated support to the Conference President and each level she serves"
+                                className="w-full h-96 object-contain bg-gray-100 p-4"
+                                loading="lazy"
+                            />
+                            <figcaption className="p-4 text-center text-sm font-medium text-gray-700">
+                                The award recognizing her dedicated support
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
+
             {/* Churches in District */}
             <section className="py-20 bg-gray-50">
                 <div className="container mx-auto px-4">
