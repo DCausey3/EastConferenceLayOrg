@@ -1,7 +1,7 @@
 'use client';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { MapPin, Calendar, Users, Church, Heart, GraduationCap, FileText, Download } from "lucide-react";
+import { MapPin, Users, Church, Heart, GraduationCap, FileText, Download } from "lucide-react";
 import styles from './Hero.module.css';
 
 import {useEffect} from "react";
@@ -260,21 +260,6 @@ export function SouthDistrict() {
         }
     ];
 
-
-    const events = [
-        {
-            title: "Monthly District Meeting",
-            date: "First Saturday of each month",
-            time: "10:00 AM",
-            location: "Rotating among district churches"
-        },
-        {
-            title: "Quarterly Fellowship",
-            date: "Quarterly",
-            time: "3:00 PM",
-            location: "To Be Announced"
-        }
-    ];
 
     const scholarships = [
         {
@@ -535,40 +520,6 @@ export function SouthDistrict() {
             {/*                        </CardHeader>*/}
             {/*                        <CardContent>*/}
             {/*                            <p className="text-gray-700">{officer.name}</p>*/}
-            {/*                        </CardContent>*/}
-            {/*                    </Card>*/}
-            {/*                ))}*/}
-            {/*            </div>*/}
-            {/*        </div>*/}
-            {/*    </div>*/}
-            {/*</section>*/}
-
-            {/*/!* Events & Meeting Times *!/*/}
-            {/*<section className="py-12">*/}
-            {/*    <div className="container mx-auto px-4">*/}
-            {/*        <div className="max-w-4xl mx-auto">*/}
-            {/*            <div className="text-center mb-8">*/}
-            {/*                <Calendar className="h-12 w-12 mx-auto mb-3 text-primary" />*/}
-            {/*                <h2 className="text-3xl font-semibold text-primary">Events & Meeting Times</h2>*/}
-            {/*            </div>*/}
-            {/*            <div className="grid md:grid-cols-2 gap-6">*/}
-            {/*                {events.map((event, index) => (*/}
-            {/*                    <Card key={index} className="border-l-4 border-l-primary">*/}
-            {/*                        <CardHeader>*/}
-            {/*                            <CardTitle>{event.title}</CardTitle>*/}
-            {/*                        </CardHeader>*/}
-            {/*                        <CardContent>*/}
-            {/*                            <div className="space-y-2">*/}
-            {/*                                <p className="text-gray-700 flex items-center gap-2">*/}
-            {/*                                    <Calendar className="h-4 w-4 text-primary" />*/}
-            {/*                                    {event.date}*/}
-            {/*                                </p>*/}
-            {/*                                <p className="text-gray-700">Time: {event.time}</p>*/}
-            {/*                                <p className="text-gray-700 flex items-center gap-2">*/}
-            {/*                                    <MapPin className="h-4 w-4 text-primary" />*/}
-            {/*                                    {event.location}*/}
-            {/*                                </p>*/}
-            {/*                            </div>*/}
             {/*                        </CardContent>*/}
             {/*                    </Card>*/}
             {/*                ))}*/}

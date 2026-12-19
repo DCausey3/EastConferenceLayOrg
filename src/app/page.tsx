@@ -1,11 +1,12 @@
 import { Hero } from '@/components/Hero'
+import { AdventSeason } from '@/components/AdventSeason'
+import { HomeGallery } from '@/components/HomeGallery'
 import { RegionalPresence } from '../components/RegionalPresence'
-import { Officers } from '../components/Officers'
 import { Meetings } from '../components/Meetings'
 import { Events } from '../components/Events'
 import { DocumentCenter } from '../components/ImportantDocs'
 import { Contact } from '../components/Contact'
-
+import { LeadershipPreview } from '@/components/LeadershipPreview'
 
 export const metadata = {
     title: 'East Conference Lay Organization | AME Church | 11th Episcopal District Florida',
@@ -24,21 +25,21 @@ export const metadata = {
             }
         ],
     },
-
 }
 
-export default function HomePage() {
+export const revalidate = 3600;
 
-    return (
-        <>
-            {/*<EventAnnouncementModal />*/}
-            <Hero />
-            <Events />
-            <Meetings />
-            <RegionalPresence />
-            <Officers />
-            <DocumentCenter />
-            <Contact />
-        </>
-    )
+export default function HomePage() {
+  return (
+    <>
+      <Hero seasonalContent={<AdventSeason />} />
+      <Events />
+      <HomeGallery />
+      <LeadershipPreview />
+      <Meetings />
+      <RegionalPresence />
+      <DocumentCenter />
+      <Contact />
+    </>
+  )
 }

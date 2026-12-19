@@ -1,5 +1,4 @@
 import { AlachuaCentral } from '@/page-components/ACDistrict';
-import { EldersAppreciationModal } from '@/page-components/EldersAppreciationModal';
 
 export const metadata = {
     title: 'Alachua-Central District | East Conference Lay Organization',

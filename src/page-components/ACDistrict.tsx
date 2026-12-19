@@ -8,6 +8,7 @@ import { FlyerModal } from "@/components/FlyerModal";
 import {Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious} from "@/components/ui/carousel";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
+import { events as siteEvents, getDaysUntilEvent, getUpcomingEvents } from "@/data/events";
 import { useState} from "react";
 import styles from './Hero.module.css';
 
@@ -370,43 +371,8 @@ export function AlachuaCentral() {
             { position: "Director of Lay Activities", name: "Delphine Jackson", image: "/Leadership/DelphineJackson.jpg" }
         ];
 
-    const getDaysAway = (dateStr: string): number | null => {
-        const commaIndex = dateStr.lastIndexOf(",");
-        if (commaIndex === -1) return null;
-
-        const monthDaySegment = dateStr.slice(0, commaIndex).trim();
-        const yearSegment = dateStr.slice(commaIndex + 1).trim();
-        const firstDay = monthDaySegment.split(/[–-]/)[0].trim();
-
-        const cleanDate = `${firstDay}, ${yearSegment}`;
-        const target = new Date(cleanDate);
-        if (isNaN(target.getTime())) return null;
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const diff = Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-        return diff;
-    };
-
-    const events = [
-
-        {
-            title: "3rd Annual District Virtual Convention",
-            date: "September 26, 2026",
-            time: "10:00 AM",
-            location: "Virtual — link provided upon registration",
-            description: "Theme: \"Renewing the Mind, Body, and Soul\" (Romans 12:2). Presiding: Sharon Causey, District President. Delphine Jackson, Director of Lay Activities.",
-            status: "confirmed",
-            flyerImage: "/ACLO/acd-virtual-convention.png",
-            registrationLink: "https://alachuacentraldistrictlayorgan.regfox.com/alachua-central-district-3rd-convention-virtual"
-        }
-    ];
-
-
-    const eventsWithMeta = events
-        .map(e => ({ ...e, daysAway: getDaysAway(e.date) }))
-        .sort((a, b) => (a.daysAway ?? 9999) - (b.daysAway ?? 9999));
+    const eventsWithMeta = getUpcomingEvents(siteEvents.filter(event => event.district === "alachua-central"))
+        .map(event => ({ ...event, daysAway: getDaysUntilEvent(event.startDate), flyerImage: event.flyer }));
 
     const nextUpTitle = eventsWithMeta[0]?.title;
 
@@ -590,6 +556,12 @@ export function AlachuaCentral() {
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        {eventsWithMeta.length === 0 && (
+                            <div className="col-span-full rounded-2xl border border-white/20 bg-white/10 p-8 text-center text-white">
+                                <p className="text-lg font-semibold">New district event dates are being finalized.</p>
+                                <p className="mt-2 text-white/75">Upcoming dates will be posted here when confirmed.</p>
+                            </div>
+                        )}
                         {eventsWithMeta.map((event, index) => {
                             const isNextUp = event.title === nextUpTitle;
                             const daysLabel =
@@ -676,13 +648,6 @@ export function AlachuaCentral() {
                                                 }
                                             />
                                         )}
-                                        {event.registrationLink && (
-                                            <a href={event.registrationLink} target="_blank" rel="noopener noreferrer">
-                                                <Button className="w-full bg-[#D4AF37] text-[#1B365D] hover:bg-[#1B365D] hover:text-white transition-colors">
-                                                    Register Now
-                                                </Button>
-                                            </a>
-                                        )}
                                     </div>
 
                                 </Card>
@@ -740,64 +705,6 @@ export function AlachuaCentral() {
                     </div>
                 </div>
             </section>
-            {/* Elder's Appreciation Promo */}
-{/*            <section className="py-12 bg-white">*/}
-{/*                <div className="container mx-auto px-4">*/}
-{/*                    <div className="max-w-5xl mx-auto">*/}
-{/*                        <Card className="overflow-hidden border-none shadow-xl">*/}
-{/*                            <div className="grid md:grid-cols-2">*/}
-{/*                                /!* Flyer Image *!/*/}
-{/*                                <div className="relative bg-[#1B365D]">*/}
-{/*                                    <img*/}
-{/*                                        src="/ACLO/EldersAppreciationPhoto.png"*/}
-{/*                                        alt="Presiding Elder Tony D. Hansberry and Consultant Kathi S. Hansberry"*/}
-{/*                                        className="w-full h-full object-cover"*/}
-{/*                                        style={{ minHeight: '360px', objectPosition: 'center' }}*/}
-{/*                                    />*/}
-{/*                                </div>*/}
-
-{/*                                /!* Details & CTA *!/*/}
-{/*                                <div className="p-8 md:p-10 flex flex-col justify-center bg-white">*/}
-{/*                                    <p className="uppercase text-[#D4AF37] text-sm tracking-widest font-semibold mb-2">*/}
-{/*                                        Special Event*/}
-{/*                                    </p>*/}
-{/*                                    <h2 className="text-3xl font-bold text-[#1B365D] mb-4">*/}
-{/*                                        Elder's Appreciation*/}
-{/*                                    </h2>*/}
-{/*                                    <p className="text-gray-700 leading-relaxed mb-6">*/}
-{/*                                        Join us as we honor our elder of the Alachua-Central District for their*/}
-{/*                                        years of faithful service and leadership. Registration includes General*/}
-{/*                                        Admission and Sponsorship options.*/}
-{/*                                    </p>*/}
-
-{/*                                    <div className="space-y-2 mb-6 text-sm text-gray-600">*/}
-{/*                                        <p className="flex items-center gap-2">*/}
-{/*                                            <Calendar className="h-4 w-4 text-primary" />*/}
-{/*                                            Saturday, August 15, 2026 · 5:00 PM EST*/}
-{/*                                        </p>*/}
-{/*                                        <p className="flex items-center gap-2">*/}
-{/*                                            <MapPin className="h-4 w-4 text-primary" />*/}
-{/*                                            SpringHill Missionary Baptist Church, 120 SE Williston Rd, Gainesville, FL 32641*/}
-{/*                                        </p>*/}
-{/*                                    </div>*/}
-
-
-{/*                                   <a href="https://alachuacentraldistrictlayorgan.regfox.com/elders-appreciation"*/}
-{/*                                    target="_blank"*/}
-{/*                                    rel="noopener noreferrer"*/}
-{/*                                    >*/}
-{/*                                    <Button size="lg" className="w-full md:w-auto px-8">*/}
-{/*                                        Register Now*/}
-{/*                                    </Button>*/}
-{/*                                </a>*/}
-{/*                            </div>*/}
-{/*                    </div>*/}
-{/*                </Card>*/}
-{/*        </div>*/}
-{/*</div>*/}
-{/*</section>*/}
-
-
             {/* Community Pictures Carousel */}
             <section className="py-12 bg-white" style={{ backgroundColor: '#ffffff', padding: '3rem 0' }}>
                 <div className="container mx-auto px-4" style={{ maxWidth: '50rem', margin: '0 auto', padding: '0 1rem' }}>
@@ -826,6 +733,46 @@ export function AlachuaCentral() {
                             <CarouselPrevious className="left-4" style={{ left: '1rem' }}/>
                             <CarouselNext className="right-4"  style={{ right: '1rem' }}/>
                         </Carousel>
+                    </div>
+                </div>
+            </section>
+
+            <section className="py-16 bg-gray-50">
+                <div className="container mx-auto px-4 max-w-5xl">
+                    <div className="text-center mb-10">
+                        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B8941F] mb-3">
+                            Celebrating Faithful Service
+                        </p>
+                        <h2 className="text-3xl font-semibold text-[#1B365D]">
+                            Honoring President Sharon Causey
+                        </h2>
+                        <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
+                            President Sharon Causey is recognized for her dedicated support to the Conference President and each level she serves.
+                        </p>
+                    </div>
+                    <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                        <figure className="bg-white rounded-lg overflow-hidden shadow-md">
+                            <img
+                                src="/AlachuaCentralPresidentReciviengAward.png"
+                                alt="Alachua Central President Sharon Causey receiving her award"
+                                className="w-full h-96 object-cover object-top"
+                                loading="lazy"
+                            />
+                            <figcaption className="p-4 text-center text-sm font-medium text-gray-700">
+                                President Sharon Causey receives her award
+                            </figcaption>
+                        </figure>
+                        <figure className="bg-white rounded-lg overflow-hidden shadow-md">
+                            <img
+                                src="/AlachuaCentralPresidentAwarded.png"
+                                alt="Plaque presented to Sharon Causey for dedicated support to the Conference President and each level she serves"
+                                className="w-full h-96 object-contain bg-gray-100 p-4"
+                                loading="lazy"
+                            />
+                            <figcaption className="p-4 text-center text-sm font-medium text-gray-700">
+                                The award recognizing her dedicated support
+                            </figcaption>
+                        </figure>
                     </div>
                 </div>
             </section>
@@ -920,7 +867,11 @@ export function AlachuaCentral() {
                             <p className="text-gray-600 mt-2">Investing in the future of our youth through education</p>
                         </div>
                         <div className="grid md:grid-cols-2 gap-6">
-                            {scholarships.map((scholarship, index) => (
+                            {scholarships.map((scholarship, index) => {
+                                const deadline = new Date(`${scholarship.deadline} 23:59:59`);
+                                const applicationOpen = deadline >= new Date();
+
+                                return (
                                 <Card key={index} className="border-t-4 border-t-primary">
                                     <CardHeader>
                                         <CardTitle>{scholarship.title}</CardTitle>
@@ -936,13 +887,20 @@ export function AlachuaCentral() {
                                                 <span className="font-semibold text-gray-900">{scholarship.deadline}</span>
                                             </div>
                                             <p className="text-gray-700 text-sm mt-3">{scholarship.description}</p>
-                                            <a href="/ACLO/Joseph S Coppock Scholarship.pdf" target="_blank" rel="noopener noreferrer">
-                                            <Button className="w-full mt-4">Apply Now</Button>
+                                            {applicationOpen ? (
+                                                <a href="/ACLO/Joseph S Coppock Scholarship.pdf" target="_blank" rel="noopener noreferrer">
+                                                    <Button className="w-full mt-4">Apply Now</Button>
                                                 </a>
+                                            ) : (
+                                                <p className="mt-4 text-center text-sm font-medium text-gray-500">
+                                                    The 2026 application deadline has passed.
+                                                </p>
+                                            )}
                                         </div>
                                     </CardContent>
                                 </Card>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
                 </div>

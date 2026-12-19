@@ -200,3 +200,18 @@
 html {
   font-size: var(--font-size);
 }
+
+@keyframes advent-flicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+  50% { transform: scale(1.08) rotate(1deg); opacity: 0.9; }
+}
+
+.advent-flame {
+  animation: advent-flicker 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advent-flame {
+    animation: none;
+  }
+}

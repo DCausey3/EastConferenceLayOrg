@@ -23,7 +23,7 @@ export function DocumentCenter() {
                     </div>
                     <h3 className="text-xl font-semibold">ECLO Constitution and Bylaws</h3>
                     <a href="/pdfs/East Conference Lay Constitution and Bylaws.pdf" target="_blank" rel="noopener noreferrer">
-                        View Letter of Intent (PDF)
+                        View Constitution &amp; Bylaws (PDF)
                     </a>
                 </CardContent>
             </Card>
@@ -33,9 +33,9 @@ export function DocumentCenter() {
               <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto">
                 <FileDown className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-xl font-semibold">ECLO Letter of Intent</h3>
+              <h3 className="text-xl font-semibold">ECLO Letter of Intent (2025 Archive)</h3>
                 <a href="/pdfs/ECLO Letter of Intent 2025.pdf" target="_blank" rel="noopener noreferrer">
-                    View Letter of Intent (PDF)
+                    View 2025 Letter of Intent (PDF)
                 </a>
             </CardContent>
           </Card>
