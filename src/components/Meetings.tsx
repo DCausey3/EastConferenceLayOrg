@@ -42,7 +42,7 @@ export function Meetings() {
         return dates;
     }
 
-    const meetingDates = getMeetingDates(year);
+    const meetingDates = [...getMeetingDates(year), ...getMeetingDates(year + 1)];
 
     const locationByMonth: Record<number, { name: string; address: string; mapsUrl: string }> = {
         2: {
@@ -84,95 +84,75 @@ export function Meetings() {
         };
     });
 
-    // Separate upcoming and past, then sort each group
-    const upcoming = rawMeetings.filter((m) => !m.isPast).sort((a, b) => a.date.getTime() - b.date.getTime());
-    const past = rawMeetings.filter((m) => m.isPast).sort((a, b) => a.date.getTime() - b.date.getTime());
-
-    // Upcoming first, then past ones rotate to the end
-    const meetings = [...upcoming, ...past];
-
-    // The first upcoming meeting gets the highlight
-    const nextMeetingIndex = meetings.findIndex((m) => !m.isPast);
+    const nextMeeting = rawMeetings
+        .filter((meeting) => !meeting.isPast)
+        .sort((a, b) => a.date.getTime() - b.date.getTime())[0];
 
     return (
-        <section id="meetings" className="py-20 bg-white">
+        <section id="meetings" className="bg-gray-50 py-16">
             <div className="container mx-auto px-4">
-                <div className="text-center mb-16">
-                    <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-                        Connect With Us
+                <div className="text-center mb-10">
+                    <h2 className="text-3xl lg:text-4xl font-bold text-[#1B365D] mb-4">
+                        Next Quarterly Lay Meeting
                     </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                        We gather as a conference every fifth Sunday to discuss our mission, ministry, and the work of the Lay Organization.
+                    <p className="text-gray-600 max-w-3xl mx-auto">
+                        Join East Conference members for fellowship, planning, and the work of the Lay Organization.
                     </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                    {meetings.map((meeting, index) => {
-                        const isNext = index === nextMeetingIndex;
-                        const isPast = meeting.isPast;
-
-                        return (
-                            <Card
-                                key={index}
-                                className={`relative hover:shadow-lg transition-shadow
-                                    ${isNext ? "border-2 border-primary shadow-md" : ""}
-                                    ${isPast ? "opacity-60 grayscale-[30%]" : ""}
-                                `}
-                            >
-                                {/* Next Meeting badge */}
-                                {isNext && (
-                                    <div className="absolute -top-3 left-4 flex items-center gap-1 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
-                                        <Star className="h-3 w-3 fill-white" />
-                                        Next Meeting
+                <div className="mx-auto max-w-2xl">
+                    {nextMeeting ? (
+                        <Card className="border-2 border-[#D4AF37] shadow-md">
+                            <div className="flex items-center gap-2 px-6 pt-6 text-sm font-semibold text-[#1B365D]">
+                                <Star className="h-4 w-4 fill-[#D4AF37] text-[#D4AF37]" />
+                                Next Meeting
+                            </div>
+                            <CardHeader>
+                                <CardTitle className="text-xl text-[#1B365D]">{nextMeeting.title}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-3">
+                                <div className="flex items-center text-sm text-gray-600">
+                                    <Calendar className="h-4 w-4 mr-2 text-primary" />
+                                    {nextMeeting.dateString}
+                                </div>
+                                <div className="flex items-center text-sm text-gray-600">
+                                    <Clock className="h-4 w-4 mr-2 text-primary" />
+                                    {nextMeeting.time}
+                                </div>
+                                <div className="flex items-start text-sm text-gray-600">
+                                    <MapPin className="h-4 w-4 mr-2 mt-0.5 text-primary shrink-0" />
+                                    <div>
+                                        {nextMeeting.location.name !== "Location TBD" ? (
+                                            <>
+                                                <p className="font-medium text-gray-800">{nextMeeting.location.name}</p>
+                                                {nextMeeting.location.address && (
+                                                    <p className="text-gray-500">{nextMeeting.location.address}</p>
+                                                )}
+                                            </>
+                                        ) : (
+                                            <p className="font-medium text-gray-800">Meeting location to be announced</p>
+                                        )}
                                     </div>
+                                </div>
+                                <p className="text-gray-600 text-sm">{nextMeeting.description}</p>
+                                {nextMeeting.location.mapsUrl && (
+                                    <a
+                                        href={nextMeeting.location.mapsUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
+                                    >
+                                        <Navigation className="h-4 w-4" />
+                                        Get Directions
+                                    </a>
                                 )}
-
-                                {/* Past badge */}
-                                {isPast && (
-                                    <div className="absolute -top-3 left-4 bg-gray-400 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">
-                                        Past
-                                    </div>
-                                )}
-
-                                <CardHeader>
-                                    <CardTitle className="text-lg">{meeting.title}</CardTitle>
-                                </CardHeader>
-                                <CardContent className="space-y-3">
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <Calendar className="h-4 w-4 mr-2 text-primary" />
-                                        {meeting.dateString}
-                                    </div>
-                                    <div className="flex items-center text-sm text-gray-600">
-                                        <Clock className="h-4 w-4 mr-2 text-primary" />
-                                        {meeting.time}
-                                    </div>
-                                    <div className="flex items-start text-sm text-gray-600">
-                                        <MapPin className="h-4 w-4 mr-2 mt-0.5 text-primary shrink-0" />
-                                        <div>
-                                            {meeting.location.name && (
-                                                <p className="font-medium text-gray-800">{meeting.location.name}</p>
-                                            )}
-                                            {meeting.location.address && (
-                                                <p className="text-gray-500">{meeting.location.address}</p>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <p className="text-gray-600 text-sm">{meeting.description}</p>
-                                    {meeting.location.mapsUrl && (
-                                        <a
-                                            href={meeting.location.mapsUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 mt-2 text-sm font-medium text-primary hover:underline"
-                                        >
-                                            <Navigation className="h-4 w-4" />
-                                            Get Directions
-                                        </a>
-                                    )}
-                                </CardContent>
-                            </Card>
-                        );
-                    })}
+                            </CardContent>
+                        </Card>
+                    ) : (
+                        <p className="rounded-xl bg-white p-8 text-center text-gray-600 shadow-sm">
+                            The next quarterly meeting date is being finalized.
+                        </p>
+                    )}
                 </div>
             </div>
         </section>

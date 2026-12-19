@@ -12,6 +12,7 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/components/ui/carousel";
+import { events as siteEvents, getDaysUntilEvent, getUpcomingEvents } from "@/data/events";
 import {useState} from "react";
 import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
@@ -35,25 +36,6 @@ export function SuwanneeNorthDistrict() {
 
 
 
-    const getDaysAway = (dateStr: string): number | null => {
-        // isolate the year (text after the last comma) from the date part before it
-        const commaIndex = dateStr.lastIndexOf(",");
-        if (commaIndex === -1) return null;
-
-        const monthDaySegment = dateStr.slice(0, commaIndex).trim(); // "August 29–30" or "August 23"
-        const yearSegment = dateStr.slice(commaIndex + 1).trim();     // "2026"
-        const firstDay = monthDaySegment.split(/[–-]/)[0].trim();     // "August 29" or "August 23"
-
-        const cleanDate = `${firstDay}, ${yearSegment}`;
-        const target = new Date(cleanDate);
-        if (isNaN(target.getTime())) return null;
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const diff = Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-        return diff;
-    };
     // 3. Update your submit function to use the state
     const handleSubmit = async (e: { preventDefault: () => void; }) => {
         e.preventDefault();
@@ -393,30 +375,8 @@ export function SuwanneeNorthDistrict() {
         passcode: "701922"
     };
 
-    const events = [
-        {
-            title: "Union Community AME Lay Day 2026",
-            date: "August 29–30, 2026",
-            time: "Workshop Sat 10:00 AM · Worship Sun 10:30 AM",
-            location: "Union Community AME Church, 1155 West Beaver Street, Jacksonville, FL 32204",
-            description: "Theme: \"Knowing Our Story, Owning Our Mission\" (John 8:31-32). Guest Speaker: Bro. Dante Buckson, 11th District Lay Young Adult Representative. Pastor: Rev. Stephanie Wormack McGhee.",
-            status: "confirmed",
-            flyerImage: "/flyers/union-community-lay-day.jpg"
-        },
-        {
-            title: "Mount Zion AME Church Lay Annual Day",
-            date: "August 23, 2026",
-            time: "3:00 PM",
-            location: "Mt Zion AME Church, 2229 Lake Street, Lawtey, FL 32058",
-            description: "Theme: \"Laity Walking Humbly with Our God\" (Micah 6:8). Guest Speaker: Bro. Nicholas Causey, East Conference Lay President. Presiding: Rev. Dr. Jacqueline L. Dupree.",
-            status: "confirmed",
-            flyerImage: "/flyers/mount-zion-annual-day.png"
-        }
-    ];
-
-    const eventsWithMeta = events
-        .map(e => ({ ...e, daysAway: getDaysAway(e.date) }))
-        .sort((a, b) => (a.daysAway ?? 9999) - (b.daysAway ?? 9999));
+    const eventsWithMeta = getUpcomingEvents(siteEvents.filter(event => event.district === "suwannee-north"))
+        .map(event => ({ ...event, daysAway: getDaysUntilEvent(event.startDate), flyerImage: event.flyer }));
 
     const nextUpTitle = eventsWithMeta[0]?.title;
     const scholarships: any[] = [
@@ -623,6 +583,12 @@ export function SuwanneeNorthDistrict() {
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                        {eventsWithMeta.length === 0 && (
+                            <div className="col-span-full rounded-2xl border border-white/20 bg-white/10 p-8 text-center text-white">
+                                <p className="text-lg font-semibold">New district event dates are being finalized.</p>
+                                <p className="mt-2 text-white/75">Upcoming dates will be posted here when confirmed.</p>
+                            </div>
+                        )}
                         {eventsWithMeta.map((event, index) => {
                             const isNextUp = event.title === nextUpTitle;
                             const daysLabel =

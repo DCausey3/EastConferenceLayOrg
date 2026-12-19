@@ -1,11 +1,11 @@
 import { Registrations } from '@/components/Registrations';
 
 export const metadata = {
-    title: 'Registration | East Conference Lay Organization',
-    description: 'Register for East Conference events, conventions, and district meetings.',
+    title: 'Registration Updates | East Conference Lay Organization',
+    description: 'Check current event registration availability for the East Conference Lay Organization.',
     openGraph: {
-        title: 'Registration | East Conference Lay Organization',
-        description: 'Register for East Conference events and gatherings.',
+        title: 'Registration Updates | East Conference Lay Organization',
+        description: 'Check current event registration availability for the East Conference Lay Organization.',
         type: 'website',
         url: 'https://eastconferencelay.org/registration',
         images: [

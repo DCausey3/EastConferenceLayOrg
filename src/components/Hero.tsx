@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "../components/ui/button";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 const ROTATOR = [
     { line: "Ye are a chosen generation, a royal priesthood... that ye should shew forth the praises of him who hath called you.", ref: "1 Peter 2:9" },
@@ -93,7 +94,7 @@ const styles = `
   }
 `;
 
-export function Hero() {
+export function Hero({ seasonalContent }: { seasonalContent?: ReactNode }) {
     const [current, setCurrent] = useState(0);
 
     useEffect(() => {
@@ -109,7 +110,7 @@ export function Hero() {
 
             <section
                 id="home"
-                className="relative min-h-screen w-full flex items-center justify-center overflow-hidden"
+                className="relative min-h-[85vh] w-full flex items-center justify-center overflow-hidden"
                 style={{
                     background: "radial-gradient(circle at 50% 35%, #1B365D 0%, #132743 55%, #0E1F36 100%)",
                 }}
@@ -263,6 +264,8 @@ export function Hero() {
                             Equipping the laity of North Central Florida to serve — in worship, leadership, and community.
                         </p>
 
+                        {seasonalContent}
+
                         {/* CTA Buttons */}
                         <div
                             className="animate-fade-up-buttons flex flex-col items-center justify-center gap-3 pt-4 sm:flex-row sm:gap-4"
@@ -285,7 +288,7 @@ export function Hero() {
                                     Learn More
                                 </Button>
                             </Link>
-                            <Link href="#Docs" className="w-full max-w-xs sm:w-auto">
+                            <Link href="#events" className="w-full max-w-xs sm:w-auto">
                                 <Button
                                     size="lg"
                                     variant="outline"
@@ -301,7 +304,7 @@ export function Hero() {
                                         fontWeight: "600",
                                     }}
                                 >
-                                    Conference Resources
+                                    Upcoming Events
                                 </Button>
                             </Link>
                         </div>

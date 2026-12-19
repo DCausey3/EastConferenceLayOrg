@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, SetStateAction} from "react";
 import {X, ChevronLeft, ChevronRight, Upload} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import Link from "next/link";
-
+import { photos } from "@/data/gallery";
 
 const CATEGORIES = [
     {key: "all", label: "All Photos"},
@@ -13,90 +13,6 @@ const CATEGORIES = [
     {key: "leadership", label: "Leadership"},
     {key: "youth", label: "Youth"},
 ];
-
-// ─── Add your real photos here ───────────────────────────────────────────────
-// src: path relative to /public  e.g. "/gallery/convention-2025-01.jpg"
-// span: "tall" | "wide" | "normal" — controls masonry visual weight
-const photos = [
-    {
-        src: "/EastConferencePresident.jpg",
-        category: "eastconf",
-        label: "East Conference",
-        title: "President Nicholas Causey at the Alachua County Sleeping Bag Giveaway",
-        span: "normal"
-    },
-    {
-        src: "/EastConferenceFiancialSecretary.jpg",
-        category: "eastconf",
-        label: "East Conference",
-        title: "Alachua County Community Sleeping Bag Giveaway",
-        span: "normal"
-    },
-    {
-        src: "/EastConferenceFinacialSeceratry.jpg",
-        category: "eastconf",
-        label: "East Conference",
-        title: "Financial Secretary Filicia Fair Serves the Community",
-        span: "normal"
-    },
-    {
-        src: "/AlachuaCentralPresidentReciviengAward.png",
-        category: "leadership",
-        label: "Leadership",
-        title: "Alachua Central President Sharon Causey Receives an Award",
-        span: "normal"
-    },
-    {
-        src: "/AlachuaCentralPresidentAwarded.png",
-        category: "leadership",
-        label: "Leadership",
-        title: "Award Recognizing Sharon Causey’s Dedicated Support",
-        span: "normal"
-    },
-    {src: "/convention1.jpg", category: "convention", label: "Lay Convention", title: "Opening Worship", span: "tall"},
-    {
-        src: "/convention2.jpg",
-        category: "convention",
-        label: "Lay Convention",
-        title: "Day 1 of Lay Convention",
-        span: "tall"
-    },
-    {src: "/convention3.jpg", category: "convention", label: "Lay Convention", title: "firesideChat", span: "tall"},
-    {src: "/convention4.jpg", category: "convention", label: "Lay Convention", title: "firesideChat", span: "tall"},
-    {
-        src: "/convention5.jpg",
-        category: "convention",
-        label: "Lay Convention",
-        title: "Day 1 of Lay Convention",
-        span: "tall"
-    },
-    {src: "/convention6.jpg", category: "convention", label: "Lay Convention", title: "Members of Lay", span: "tall"},
-    {src: "/convention7.jpg", category: "convention", label: "Lay Convention", title: "Opening Worship", span: "tall"},
-    {src: "/convention8.jpg", category: "convention", label: "Lay Convention", title: "Opening Worship", span: "tall"},
-    {src: "/convention9.jpg", category: "convention", label: "Lay Convention", title: "Opening Worship", span: "tall"},
-    {
-        src: "/convention10.jpg",
-        category: "convention",
-        label: "Lay Convention",
-        title: "Opening Worship Presiding Elder Yates",
-        span: "tall"
-    }
-
-
-//     { src: "/gallery/placeholder.jpg", category: "worship",    label: "Worship",          title: "Sunday Morning Service",               span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "eastconf",   label: "East Conference",  title: "Convention Delegates",                 span: "tall" },
-//     { src: "/gallery/placeholder.jpg", category: "leadership", label: "Leadership",       title: "Bishop Zanders Addresses the District",span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "youth",      label: "Youth",            title: "Youth Leadership Workshop",            span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "convention", label: "Lay Convention",   title: "Workshop Session",                     span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "worship",    label: "Worship",          title: "Mass Choir Performance",               span: "tall" },
-//     { src: "/gallery/placeholder.jpg", category: "eastconf",   label: "East Conference",  title: "Fireside Chat with Presiding Elders",  span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "leadership", label: "Leadership",       title: "Executive Board Meeting",              span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "youth",      label: "Youth",            title: "Youth Praise Dance",                   span: "tall" },
-//     { src: "/gallery/placeholder.jpg", category: "convention", label: "Lay Convention",   title: "Delegate Roll Call",                   span: "normal" },
-//     { src: "/gallery/placeholder.jpg", category: "worship",    label: "Worship",          title: "Prayer Service",                       span: "normal" },
-];
-
-// ─────────────────────────────────────────────────────────────────────────────
 
 export function Gallery() {
     const [activeFilter, setActiveFilter] = useState("all");

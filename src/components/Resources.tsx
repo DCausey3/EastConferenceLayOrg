@@ -88,7 +88,7 @@ export function Resources() {
         },
     ];
 
-    const upcomingDates = [
+    const electionDates = [
         { event: "Primary Election Voter Registration Deadline", date: "July 20, 2026" },
         { event: "Florida Primary Election", date: "August 18, 2026" },
         { event: "General Election Voter Registration Deadline", date: "October 5, 2026" },
@@ -394,17 +394,17 @@ export function Resources() {
                 </section>
 
 
-                {/* 2026 Election Dates - Styled like a Formal Notice */}
+                {/* Historical election dates retained for reference */}
                 <section className="bg-[#1B365D] text-white rounded-3xl p-10 shadow-2xl mb-4">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
                         <div>
-                            <h2 className="text-3xl font-bold">2026 Civic Engagement Calendar</h2>
-                            <p className="text-blue-100">Plan ahead for the 2026 Florida Election Cycle.</p>
+                            <h2 className="text-3xl font-bold">2026 Civic Engagement Calendar (Archive)</h2>
+                            <p className="text-blue-100">These election dates have passed. Visit the Florida Division of Elections for current information.</p>
                         </div>
                         <Vote className="w-12 h-12 text-blue-300 opacity-50 hidden md:block" />
                     </div>
                     <div className="grid gap-4">
-                        {upcomingDates.map((item, index) => (
+                        {electionDates.map((item, index) => (
                             <div key={index} className="flex justify-between items-center bg-white/10 p-5 rounded-xl backdrop-blur-sm border border-white/20">
                                 <span className="font-semibold text-lg">{item.event}</span>
                                 <span className="bg-white text-[#1B365D] px-4 py-1 rounded-lg font-black text-sm">

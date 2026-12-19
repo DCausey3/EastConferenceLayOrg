@@ -106,6 +106,9 @@ export function Header() {
                                         <Link href={`${districtBase}/mission`}>Lay Mission</Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem asChild>
+                                        <Link href={`${districtBase}/leadership`}>Leadership</Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem asChild>
                                         <Link href={`${districtBase}/constitution`}>East Conference Constitution</Link>
                                     </DropdownMenuItem>
                                     <DropdownMenuItem asChild>
@@ -230,6 +233,7 @@ export function Header() {
                                 <div className="pl-4 space-y-2">
                                     <Link href={`${districtBase}/about`} onClick={closeMenu} className="block text-gray-600">About AME Church</Link>
                                     <Link href={`${districtBase}/mission`} onClick={closeMenu} className="block text-gray-600">Lay Mission</Link>
+                                    <Link href={`${districtBase}/leadership`} onClick={closeMenu} className="block text-gray-600">Leadership</Link>
                                     <Link href={`${districtBase}/constitution`} onClick={closeMenu} className="block text-gray-600">East Conference Constitution</Link>
                                     <Link href={`${districtBase}/churchnearyou`} onClick={closeMenu} className="block text-gray-600">Our Churches</Link>
                                 </div>
