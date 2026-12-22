@@ -1,5 +1,4 @@
 import { Hero } from '@/components/Hero'
-import { AdventSeason } from '@/components/AdventSeason'
 import { HomeGallery } from '@/components/HomeGallery'
 import { RegionalPresence } from '../components/RegionalPresence'
 import { Meetings } from '../components/Meetings'
@@ -32,7 +31,7 @@ export const revalidate = 3600;
 export default function HomePage() {
   return (
     <>
-      <Hero seasonalContent={<AdventSeason />} />
+      <Hero />
       <Events />
       <HomeGallery />
       <LeadershipPreview />
