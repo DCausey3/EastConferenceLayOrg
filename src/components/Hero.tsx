@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "../components/ui/button";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { AdventSeason } from "@/components/AdventSeason";
 
 const ROTATOR = [
     { line: "Ye are a chosen generation, a royal priesthood... that ye should shew forth the praises of him who hath called you.", ref: "1 Peter 2:9" },
@@ -94,7 +94,7 @@ const styles = `
   }
 `;
 
-export function Hero({ seasonalContent }: { seasonalContent?: ReactNode }) {
+export function Hero() {
     const [current, setCurrent] = useState(0);
 
     useEffect(() => {
@@ -264,7 +264,7 @@ export function Hero({ seasonalContent }: { seasonalContent?: ReactNode }) {
                             Equipping the laity of North Central Florida to serve — in worship, leadership, and community.
                         </p>
 
-                        {seasonalContent}
+                        <AdventSeason />
 
                         {/* CTA Buttons */}
                         <div

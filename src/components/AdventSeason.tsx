@@ -1,4 +1,7 @@
-import { getSeason } from "@/lib/liturgical";
+'use client';
+
+import { useEffect, useState } from "react";
+import { getSeason, type Season } from "@/lib/liturgical";
 
 const THEMES = [
     { name: "Hope", color: "bg-purple-400" },
@@ -8,7 +11,16 @@ const THEMES = [
 ];
 
 export function AdventSeason() {
-    const season = getSeason();
+    const [season, setSeason] = useState<Season>(null);
+
+    useEffect(() => {
+        const updateSeason = () => setSeason(getSeason());
+        updateSeason();
+
+        const timer = window.setInterval(updateSeason, 60 * 60 * 1000);
+        return () => window.clearInterval(timer);
+    }, []);
+
     if (!season) return null;
 
     const isAdvent = season.name === "advent";
