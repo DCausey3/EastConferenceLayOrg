@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "../components/ui/button";
 import Link from "next/link";
-import { AdventSeason } from "@/components/AdventSeason";
 
 const ROTATOR = [
     { line: "Ye are a chosen generation, a royal priesthood... that ye should shew forth the praises of him who hath called you.", ref: "1 Peter 2:9" },
@@ -263,8 +262,6 @@ export function Hero() {
                         >
                             Equipping the laity of North Central Florida to serve — in worship, leadership, and community.
                         </p>
-
-                        <AdventSeason />
 
                         {/* CTA Buttons */}
                         <div
